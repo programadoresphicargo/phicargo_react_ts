@@ -624,7 +624,6 @@ export const CreateIncidentForm = ({
                         prefix="descuento"
                         control={control}
                         disabled={
-                          isDirectionReport ||
                           criticalDisabled ||
                           (isEditing && !isEditingEnabled)
                         }
