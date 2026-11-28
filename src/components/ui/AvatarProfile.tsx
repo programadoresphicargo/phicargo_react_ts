@@ -80,7 +80,7 @@ const AvatarProfile = () => {
                 size: "sm",
                 src: "https://cdn-icons-png.flaticon.com/512/3177/3177440.png",
                 className:
-                  "ring-2 ring-primary-400 ring-offset-2 ring-offset-background",
+                  "ring-2 ring-danger-400 ring-offset-2 ring-offset-background",
               }}
               description={session?.user.role || ""}
               name={`${session?.user.name || ""}`}
