@@ -38,7 +38,8 @@ const SelectedVisitantesTable = ({ id_empresa }: Props) => {
 
             <div className="flex flex-wrap gap-4 items-center mb-4">
                 <Button
-                    radius='full'
+                    radius='md'
+                    size='sm'
                     onPress={abrirVisitantes}
                     color={disabledForm ? "default" : "primary"}
                     isDisabled={disabledForm}>
@@ -48,6 +49,7 @@ const SelectedVisitantesTable = ({ id_empresa }: Props) => {
                 <Input
                     startContent={<i className="bi bi-search"></i>}
                     color='primary'
+                    size='sm'
                     className="max-w-xs"
                     placeholder="Buscar por nombre"
                     value={filtroNombre}

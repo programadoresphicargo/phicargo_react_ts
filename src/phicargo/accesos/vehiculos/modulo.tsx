@@ -38,10 +38,11 @@ const ModuloVehiculo = () => {
                     </Grid>
                     <Grid item>
                         <Button
-                            color="primary"
+                            color="danger"
                             onPress={handleClick}
                             isDisabled={disabledForm}
-                            radius='full'
+                            radius='md'
+                            size="sm"
                         >
                             Añadir vehículo
                         </Button>

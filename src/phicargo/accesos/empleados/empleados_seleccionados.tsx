@@ -35,7 +35,8 @@ const SelectedEmpleadosTable = ({ }) => {
             <div className="flex flex-wrap gap-4 items-center mb-4">
 
                 <Button
-                    radius='full'
+                    radius='md'
+                    size='sm'
                     onPress={abrirVisitantes}
                     color={disabledForm ? "default" : "secondary"}
                     isDisabled={disabledForm}
@@ -45,6 +46,7 @@ const SelectedEmpleadosTable = ({ }) => {
 
                 <Input
                     startContent={<i className="bi bi-search"></i>}
+                    size='sm'
                     color='primary'
                     className="max-w-xs"
                     placeholder="Buscar por nombre"
