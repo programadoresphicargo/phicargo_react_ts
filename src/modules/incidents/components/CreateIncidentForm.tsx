@@ -582,7 +582,7 @@ export const CreateIncidentForm = ({
                     isSelected={createDiscount}
                     checked={createDiscount}
                     onValueChange={handleDiscountToggle}
-                    isDisabled={isDirectionReport || criticalDisabled || (isEditing && createDiscount) || (isEditing && !isEditingEnabled)}
+                    isDisabled={criticalDisabled || (isEditing && createDiscount) || (isEditing && !isEditingEnabled)}
                   >
                     Registrar Descuento
                   </Checkbox>
