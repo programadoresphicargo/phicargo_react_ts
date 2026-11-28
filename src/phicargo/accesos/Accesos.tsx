@@ -39,7 +39,7 @@ const accessTheme: Record<
         indicator: '#ffcc80',
     },
     '5': {
-        gradient: 'linear-gradient(90deg, #37474f 0%, #455a64 100%)',
+        gradient: 'linear-gradient(90deg, #002887 0%, #0059b3 100%)',
         indicator: '#b0bec5',
     },
     '6': {
