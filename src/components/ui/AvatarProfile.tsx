@@ -19,7 +19,7 @@ import { Lottie } from "lottie-react";
 
 // Cargar las imágenes disponibles
 const images = Object.entries(
-  import.meta.glob("/src/assets/halloween/*.{png,jpg,jpeg,webp}", {
+  import.meta.glob("/src/assets/navidad/*.{png,jpg,jpeg,webp}", {
     eager: true,
     query: "?url",
     import: "default",
@@ -31,7 +31,7 @@ const images = Object.entries(
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
-const DEFAULT_IMAGE = "Jack-o-lantern-01.png";
+const DEFAULT_IMAGE = "SANTA.png";
 const STORAGE_KEY = "phicargo-avatar";
 
 // Obtener el avatar guardado o el predeterminado
@@ -78,7 +78,7 @@ const AvatarProfile = () => {
             <User
               avatarProps={{
                 size: "sm",
-                src: "https://cdn-icons-png.flaticon.com/512/3177/3177440.png",
+                src: image,
                 className:
                   "ring-2 ring-danger-400 ring-offset-2 ring-offset-background",
               }}
@@ -96,7 +96,7 @@ const AvatarProfile = () => {
           </div>
         </DropdownTrigger>
 
-        <DropdownMenu disabledKeys={["change-avatar"]}
+        <DropdownMenu disabledKeys={[]}
           aria-label="Profile Actions"
           variant="faded"
           className="min-w-56"
