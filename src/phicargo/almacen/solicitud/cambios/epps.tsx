@@ -2,8 +2,6 @@
 import {
   Avatar,
   Box,
-  Chip,
-  Divider,
   Stack,
   Typography,
 } from '@mui/material';
