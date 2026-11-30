@@ -21,6 +21,7 @@ const dialogProps: DialogProps = {
   disableEnforceFocus: true,
   disableScrollLock: true,
   open: true,
+  maxWidth: "sm",
   sx: {
     '& .MuiPaper-root': {
       borderRadius: 4,
