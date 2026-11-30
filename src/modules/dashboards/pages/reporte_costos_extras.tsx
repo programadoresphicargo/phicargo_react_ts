@@ -9,9 +9,8 @@ import { ContactsSearchInputMatch } from "@/modules/contacts/components/inputs/C
 import { SelectInput } from "@/components/inputs";
 
 export const conceptos = [
- { key: "Facturacion", value: "Facturación" },
  { key: "Sucursal", value: "Sucursal" },
- { key: "Ejecutivo", value: "Ejecutivo" },
+ { key: "Ejecutivo", value: "Ejecutivo (Apartir de Julio 2026)" },
  { key: "Ejecutivo1", value: "Ejecutivo (Antigua Version)" },
  { key: "Ruta", value: "Ruta" },
  { key: "TipoServicio", value: "Tipo de servicio" },
