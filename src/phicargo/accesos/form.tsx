@@ -21,7 +21,7 @@ import Swal from 'sweetalert2';
 import AppCamara from "./archivos";
 import SelectedEmpleadosTable from "./empleados/empleados_seleccionados";
 import SelectedVisitantesTable from "./visitantes/visitantes";
-import { AutocompleteInput, NumberInput, TextInput, TextareaInput } from "@/components/inputs";
+import { AutocompleteInput, TextInput, TextareaInput } from "@/components/inputs";
 import { Controller, useForm } from "react-hook-form";
 import { Empresa } from "./types/types";
 import HistorialCambios from "../almacen/solicitud/cambios/epps";
