@@ -66,7 +66,7 @@ const MaintenanceReportTable = (props: MaintenanceReportTableProps) => {
     isLoading,
     refetchFn: refetch,
     tableId: 'maintenance-report-table',
-    containerHeight: 'calc(100vh - 270px)',
+    containerHeight: 'calc(100vh - 285px)',
     enableRowActions: true,
     showGlobalFilter: true,
     positionGlobalFilter: "right",
