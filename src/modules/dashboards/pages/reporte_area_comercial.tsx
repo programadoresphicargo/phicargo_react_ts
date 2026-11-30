@@ -13,7 +13,7 @@ export const conceptos = [
  { key: "Viaje", value: "Viaje" },
  { key: "Facturacion", value: "Facturación" },
  { key: "Sucursal", value: "Sucursal" },
- { key: "Ejecutivo", value: "Ejecutivo" },
+ { key: "Ejecutivo", value: "Ejecutivo (Apartir de Julio 2026)" },
  { key: "Ejecutivo1", value: "Ejecutivo (Antigua Version)" },
  { key: "Ruta", value: "Ruta" },
  { key: "TipoServicio", value: "Tipo de servicio" },
