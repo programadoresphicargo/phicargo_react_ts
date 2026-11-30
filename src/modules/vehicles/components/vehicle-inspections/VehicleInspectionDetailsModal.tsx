@@ -184,7 +184,7 @@ export const VehicleInspectionDetailModal = ({
             </div>
 
             <div>
-              <h2 className="text-base font-semibold text-gray-800">
+              <h2 className="text-base font-semibold text-white">
                 Detalle de inspección
               </h2>
               <p className="text-xs text-gray-500 mt-0.5">
@@ -197,15 +197,15 @@ export const VehicleInspectionDetailModal = ({
             <Chip
               label={`Revisión #${inspection?.id ?? 'N/A'}`}
               size="small"
-              variant="outlined"
-              sx={{ fontWeight: 600, borderRadius: '6px' }}
+              variant="filled"
+              sx={{ fontWeight: 500, borderRadius: '6px', fontFamily: 'Inter', color: 'white' }}
             />
 
             <Chip
               label={isConfirmed ? 'Confirmada' : 'Borrador'}
               size="small"
               color={isConfirmed ? 'success' : 'warning'}
-              sx={{ fontWeight: 600, borderRadius: '6px' }}
+              sx={{ fontWeight: 500, borderRadius: '6px', fontFamily: 'Inter' }}
             />
           </div>
         </div>
