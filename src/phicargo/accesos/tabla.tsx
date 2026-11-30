@@ -349,7 +349,7 @@ const TablaAccesos: React.FC<TablaAccesosProps> = ({
           >
             <CloseIcon />
           </IconButton>
-          <Typography sx={{ ml: 2, flex: 1 }} variant="h6" component="div">
+          <Typography sx={{ ml: 2, flex: 1 }} variant="h6" component="div" fontFamily={"Inter"}>
             Acceso
           </Typography>
           <Button autoFocus onPress={handleClose} radius="full" size="sm">

@@ -441,40 +441,163 @@ const AccesoForm = ({ id_acceso, onClose }: { id_acceso: number | null, onClose:
                 />
             )}
 
-            <Stack spacing={2} direction="row" style={{ padding: '20px' }}>
-                {id_acceso && (
-                    <Typography variant="h4" style={{ marginTop: '20px' }}>
-                        A-{id_acceso}
-                    </Typography>
-                )}
-                {!id_acceso && (
-                    <Button radius='md' onPress={() => handleSubmit(registrarAcceso)()} style={{ marginTop: '20px' }} color='primary' isLoading={isLoading} size="sm"><i className="bi bi-floppy"></i> Registrar</Button>
-                )}
-                {estado_acceso !== 'archivado' && disabledForm && id_acceso && (
-                    <Button radius='md' onPress={EditarForm} style={{ marginTop: '20px' }} color='primary' isDisabled={isLoading} size="sm"><i className="bi bi-pen"></i> Editar</Button>
-                )}
-                {id_acceso && !disabledForm && (
-                    <Button radius='md' onPress={() => handleSubmit(actualizar_acceso)()} style={{ marginTop: '20px' }} isLoading={isLoading} color="success" className="text-white" size="sm"><i className="bi bi-floppy2-fill"></i> Guardar</Button>
-                )}
-                {(estado_acceso === 'espera' || estado_acceso === 'autorizado') && (
-                    <Button
-                        radius='md'
-                        onPress={handleClickOpenValidador}
-                        style={{ marginTop: '20px' }}
-                        color="primary"
-                        size="sm"
-                    >
-                        Validar {tipo_movimiento}
-                    </Button>
-                )}
-                {session?.user?.permissions?.includes(510) && id_acceso && (estado_acceso === 'espera' || estado_acceso === 'espera_validacion') && (
-                    <Button radius='md' onPress={() => autorizarAcceso()} style={{ marginTop: '20px' }} color='danger' isDisabled={autorizado_por_id ? true : false} size="sm">Autorizar {tipo_movimiento}</Button>
-                )}
-                {(estado_acceso === 'validado' || estado_acceso === 'rechazado') && (
-                    < Button radius='md' onPress={handleClickOpenValidador} style={{ marginTop: '20px' }} color='primary' size="sm"><i className="bi bi-folder-plus"></i> Archivar / Finalizar acceso</Button>
-                )}
-            </Stack >
             <Grid container spacing={2} style={{ padding: '20px' }}>
+
+                <Grid item xs={12} sm={12} md={12}>
+                    <Stack
+                        direction="row"
+                        alignItems="center"
+                        justifyContent="space-between"
+                        flexWrap="wrap"
+                        gap={2}
+                        sx={{
+                            border: '1px solid #E2E8F0',
+                            borderRadius: 3.5,
+                            boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
+                            padding: '20px'
+                        }}
+                    >
+                        {/* Identificador */}
+                        {id_acceso ? (
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                                <Box
+                                    sx={{
+                                        width: 42,
+                                        height: 42,
+                                        borderRadius: 2,
+                                        display: 'grid',
+                                        placeItems: 'center',
+                                        bgcolor: '#EAF1FF',
+                                        color: '#2457A6',
+                                    }}
+                                >
+                                    <i className="bi bi-clipboard2-check fs-5" />
+                                </Box>
+
+                                <Box>
+                                    <Typography
+                                        sx={{
+                                            fontSize: '0.68rem',
+                                            fontWeight: 700,
+                                            color: '#64748B',
+                                            letterSpacing: 1,
+                                            fontFamily: "Inter"
+                                        }}
+                                    >
+                                        REGISTRO DE ACCESO
+                                    </Typography>
+                                    <Typography
+                                        sx={{
+                                            fontSize: '1.15rem',
+                                            fontWeight: 800,
+                                            color: '#1E293B',
+                                            lineHeight: 1.3,
+                                            fontFamily: "Inter"
+                                        }}
+                                    >
+                                        A-{id_acceso}
+                                    </Typography>
+                                </Box>
+                            </Box>
+                        ) : (
+                            <Box>
+                                <Typography fontWeight={700} color="text.primary" fontFamily={"Inter"}>
+                                    Nuevo registro de acceso
+                                </Typography>
+                                <Typography variant="caption" color="text.secondary" fontFamily={"Inter"}>
+                                    Completa la información para registrar el acceso
+                                </Typography>
+                            </Box>
+                        )}
+
+                        {/* Acciones */}
+                        <Stack direction="row" alignItems="center" flexWrap="wrap" gap={1}>
+                            {!id_acceso && (
+                                <Button
+                                    radius="md"
+                                    color="primary"
+                                    size="sm"
+                                    isLoading={isLoading}
+                                    onPress={() => handleSubmit(registrarAcceso)()}
+                                    startContent={<i className="bi bi-floppy" />}
+                                >
+                                    Registrar
+                                </Button>
+                            )}
+
+                            {id_acceso && estado_acceso !== 'archivado' && disabledForm && (
+                                <Button
+                                    radius="md"
+                                    color="primary"
+                                    variant="flat"
+                                    size="sm"
+                                    isDisabled={isLoading}
+                                    onPress={EditarForm}
+                                    startContent={<i className="bi bi-pencil-square" />}
+                                >
+                                    Editar
+                                </Button>
+                            )}
+
+                            {id_acceso && !disabledForm && (
+                                <Button
+                                    radius="md"
+                                    color="success"
+                                    size="sm"
+                                    className="text-white"
+                                    isLoading={isLoading}
+                                    onPress={() => handleSubmit(actualizar_acceso)()}
+                                    startContent={<i className="bi bi-floppy2-fill" />}
+                                >
+                                    Guardar cambios
+                                </Button>
+                            )}
+
+                            {(estado_acceso === 'espera' || estado_acceso === 'autorizado') && (
+                                <Button
+                                    radius="md"
+                                    color="primary"
+                                    variant="bordered"
+                                    size="sm"
+                                    onPress={handleClickOpenValidador}
+                                    startContent={<i className="bi bi-shield-check" />}
+                                >
+                                    Validar {tipo_movimiento}
+                                </Button>
+                            )}
+
+                            {session?.user?.permissions?.includes(510) &&
+                                id_acceso &&
+                                (estado_acceso === 'espera' || estado_acceso === 'espera_validacion') && (
+                                    <Button
+                                        radius="md"
+                                        color="danger"
+                                        variant="flat"
+                                        size="sm"
+                                        isDisabled={Boolean(autorizado_por_id) || isLoading}
+                                        onPress={autorizarAcceso}
+                                        startContent={<i className="bi bi-shield-lock" />}
+                                    >
+                                        Autorizar {tipo_movimiento}
+                                    </Button>
+                                )}
+
+                            {(estado_acceso === 'validado' || estado_acceso === 'rechazado') && (
+                                <Button
+                                    radius="md"
+                                    color="success"
+                                    variant="flat"
+                                    size="sm"
+                                    onPress={handleClickOpenValidador}
+                                    startContent={<i className="bi bi-archive" />}
+                                >
+                                    Archivar / Finalizar
+                                </Button>
+                            )}
+                        </Stack>
+                    </Stack>
+                </Grid>
+
                 <Grid item xs={12} sm={4} md={8}>
 
                     {((id_empresa === 1 && tipo_movimiento == "salida") || (vehiculosActuales.length > 0)) && (
