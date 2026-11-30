@@ -632,11 +632,6 @@ const AccesoForm = ({ id_acceso, onClose }: { id_acceso: number | null, onClose:
                                             isDisabled={disabledForm}>
                                             <i className="bi bi-search"></i>
                                         </Button>
-                                        <NumberInput
-                                            control={control}
-                                            label="Empresa"
-                                            name="id_empresa"
-                                        />
                                         <TextInput
                                             readOnly
                                             control={control}
