@@ -13,7 +13,16 @@ import { MuiCloseButton, MuiSaveButton } from '@/components/ui';
 import { SubmitHandler, useForm, Controller } from 'react-hook-form';
 import dayjs, { Dayjs } from 'dayjs';
 import { useMaintenanceRecord, useVehicles, useWorkshop } from '../hooks';
-import { Button, Textarea, Select, SelectItem, Autocomplete, AutocompleteItem, Input, DatePicker } from '@heroui/react';
+import {
+  Button,
+  Textarea,
+  Select,
+  SelectItem,
+  Autocomplete,
+  AutocompleteItem,
+  Input,
+  DatePicker,
+} from '@heroui/react';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { useState } from 'react';
 import AddWorkshop from './AddWorkshop';
@@ -52,6 +61,24 @@ interface Props {
   type: 'tractocamion' | 'remolques';
   onClose: () => void;
 }
+
+// Convierte la selección de HeroUI en un valor primitivo.
+const getSelectedValue = (
+  keys: 'all' | Set<React.Key>,
+): string => {
+  if (keys === 'all') return '';
+
+  return Array.from(keys)[0]?.toString() ?? '';
+};
+
+// Convierte un valor en un Set compatible con HeroUI.
+const toSelectedKeys = (
+  value: string | number | null | undefined,
+): Set<string> => {
+  return value !== undefined && value !== null && value !== ''
+    ? new Set([String(value)])
+    : new Set();
+};
 
 export const CreateRecordForm = ({ type, onClose }: Props) => {
   const [addWorkshop, setAddWorkshop] = useState(false);
@@ -228,13 +255,9 @@ export const CreateRecordForm = ({ type, onClose }: Props) => {
                     isRequired
                     isInvalid={!!fieldState.error}
                     errorMessage={fieldState.error?.message}
-                    selectedKeys={
-                      field.value ? [field.value] : []
-                    }
-                    onSelectionChange={(key) => {
-                      field.onChange(
-                        key === 'all' ? '' : String(key),
-                      );
+                    selectedKeys={toSelectedKeys(field.value)}
+                    onSelectionChange={(keys) => {
+                      field.onChange(getSelectedValue(keys));
                     }}
                   >
                     {REPORT_TYPES.map((option) => (
@@ -324,13 +347,9 @@ export const CreateRecordForm = ({ type, onClose }: Props) => {
                     isRequired
                     isInvalid={!!fieldState.error}
                     errorMessage={fieldState.error?.message}
-                    selectedKeys={
-                      field.value ? [field.value] : []
-                    }
-                    onSelectionChange={(key) => {
-                      field.onChange(
-                        key === 'all' ? '' : String(key),
-                      );
+                    selectedKeys={toSelectedKeys(field.value)}
+                    onSelectionChange={(keys) => {
+                      field.onChange(getSelectedValue(keys));
                     }}
                   >
                     {SUPERVISORS.map((supervisor) => (
@@ -422,17 +441,11 @@ export const CreateRecordForm = ({ type, onClose }: Props) => {
                       isDisabled={loadingWorkshops}
                       isInvalid={!!fieldState.error}
                       errorMessage={fieldState.error?.message}
-                      selectedKeys={
-                        field.value
-                          ? [String(field.value)]
-                          : []
-                      }
-                      onSelectionChange={(key) => {
-                        field.onChange(
-                          key && key !== 'all'
-                            ? Number(key)
-                            : '',
-                        );
+                      selectedKeys={toSelectedKeys(field.value)}
+                      onSelectionChange={(keys) => {
+                        const value = getSelectedValue(keys);
+
+                        field.onChange(value ? Number(value) : '');
                       }}
                     >
                       {(workshops ?? []).map((workshop) => (
