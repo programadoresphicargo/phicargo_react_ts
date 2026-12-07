@@ -1,44 +1,30 @@
 import { Button, Chip } from '@heroui/react';
 import {
   MRT_Cell,
+  MRT_ColumnDef,
   MaterialReactTable,
   useMaterialReactTable,
 } from 'material-react-table';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import Box from '@mui/material/Box';
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
-import odooApi from '@/api/odoo-api';
 import { exportToCSV } from '@/phicargo/utils/export';
-
-type Asignaciones = {
-  id_departamento: number;
-}
+import { useAsignaciones } from './hooks/useAsignaciones';
+import { Asignaciones } from './types/asignaciones';
 
 const ContactosCelularesEmpleados = () => {
 
-  const [isLoading, setLoading] = useState(false);
-  const [data, setData] = useState<Asignaciones[]>([]);
+  const { data, isLoading, refetch, isFetching, isError } = useAsignaciones();
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const response = await odooApi.get<Asignaciones[]>('/inventarioti/asignaciones/tipo/celular');
-      const filteredData = response.data.filter(item => ![1, 12, 13, 14].includes(item.id_departamento));
-      setData(filteredData);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error al obtener los datos:', error);
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const columns = useMemo(
+  const columns = useMemo<MRT_ColumnDef<Asignaciones>[]>(
     () => [
-      { accessorKey: 'nombre_empleado', header: 'Nombre del empleado' },
+      {
+        accessorKey: 'nombre_empleado',
+        header: 'Empleado',
+        Cell: ({ cell }) => (
+          <strong>{String(cell.getValue() ?? '').toUpperCase()}</strong>
+        ),
+      },
       { accessorKey: 'departamento', header: 'Departamento' },
       { accessorKey: 'puesto', header: 'Puesto' },
       {
@@ -48,7 +34,7 @@ const ContactosCelularesEmpleados = () => {
           const numero = cell.getValue<number>();
 
           return (
-            <Chip color="primary" size="sm">
+            <Chip color="success" size="sm" className='text-white'>
               {numero}
             </Chip>
           );
@@ -60,12 +46,12 @@ const ContactosCelularesEmpleados = () => {
 
   const table = useMaterialReactTable({
     columns,
-    data,
+    data: data ?? [],
     enableGrouping: true,
     enableGlobalFilter: true,
     enableFilters: true,
     localization: MRT_Localization_ES,
-    state: { showProgressBars: isLoading },
+    state: { showProgressBars: isFetching && !isLoading, showAlertBanner: isError, },
     initialState: {
       showGlobalFilter: true,
       density: 'compact',
@@ -129,10 +115,19 @@ const ContactosCelularesEmpleados = () => {
           color='success'
           className='text-white'
           startContent={<i className="bi bi-file-earmark-excel"></i>}
-          onPress={() => exportToCSV(data, columns, "lineas.csv")}
+          onPress={() => exportToCSV(data ?? [], columns, "lineas_empleados.csv")}
           radius='md'
           size='sm'
         >Exportar
+        </Button>
+        <Button
+          color='primary'
+          className='text-white'
+          startContent={<i className="bi bi-arrow-clockwise"></i>}
+          onPress={() => refetch()}
+          radius='md'
+          size='sm'
+        >Refrescar
         </Button>
       </Box>
     ),

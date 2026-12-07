@@ -31,7 +31,7 @@ const FleetPage = lazy(
   () => import('../pages/FleetPage'),
 );
 const ContactosEmpleados = lazy(
-  () => import('@/phicargo/inventarioti/celulares/contactos_empleados'),
+  () => import('@/phicargo/inventarioti/celulares/contactos/contactos_empleados'),
 );
 const SucursalActual = lazy(
   () => import('@/phicargo/reportes/sucursal_actual/sucursal'),
