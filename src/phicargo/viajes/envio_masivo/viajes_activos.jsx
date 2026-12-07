@@ -66,7 +66,7 @@ const ViajesActivosMasivo = ({ }) => {
       const response = await odooApi.get('/estatus_operativos/tipo',
         {
           params: {
-            "tipo": "maniobra",
+            "tipo": "viaje",
             "campo": "monitoreo"
           }
         });
@@ -239,7 +239,7 @@ const ViajesActivosMasivo = ({ }) => {
         id: 'actions',
         header: 'Acciones',
         Cell: ({ row }) => (
-          <Button color="danger" onClick={() => handleRowDelete(row.index)}>
+          <Button color="danger" onClick={() => handleRowDelete(row.index)} size="sm" radius="md">
             Eliminar
           </Button>
         ),
@@ -293,7 +293,11 @@ const ViajesActivosMasivo = ({ }) => {
     },
     muiTableBodyCellProps: ({ row }) => ({
       sx: {
-        backgroundColor: row.subRows?.length ? '#0456cf' : '#FFFFFF',
+        backgroundColor: row.subRows?.length
+          ? '#0456cf'
+          : row.index % 2 === 0
+            ? '#FFFFFF'
+            : '#F8F9FA',
         fontFamily: 'Inter',
         fontWeight: 'normal',
         fontSize: '14px',
@@ -309,11 +313,17 @@ const ViajesActivosMasivo = ({ }) => {
           flexWrap: 'wrap',
         }}
       >
-        <Button onPress={handleExportData} color="primary" isLoading={isLoading} radius="full">
+        <h1
+          className="font-semibold lg:text-2xl"
+        >
+          Envíos masivos
+        </h1>
+
+        <Button onPress={handleExportData} color="success" isLoading={isLoading} radius="md" size="sm" className="text-white">
           <i class="bi bi-send"></i> Enviar estatus
         </Button>
 
-        <Button onPress={() => fetchData()} color="primary" isLoading={isLoading} radius="full">
+        <Button onPress={() => fetchData()} color="primary" isLoading={isLoading} radius="md" size="sm">
           Refrescar
         </Button>
 

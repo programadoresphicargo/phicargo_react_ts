@@ -544,7 +544,7 @@ const ViajesActivos = ({ }) => {
             </IconButton>
             <Typography sx={{ ml: 2, flex: 1, color: 'black' }} variant="h6" component="div">
             </Typography>
-            <Button autoFocus color="primary" onPress={handleClose2}>
+            <Button autoFocus color="primary" onPress={handleClose2} size='sm' radius='md'>
               Salir
             </Button>
           </Toolbar>
