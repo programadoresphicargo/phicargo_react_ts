@@ -14,7 +14,7 @@ import { Asignaciones } from './types/asignaciones';
 
 const ContactosCelularesEmpleados = () => {
 
-  const { data, isLoading, refetch, isFetching, isError } = useAsignaciones();
+  const { data, refetch, isFetching, isError } = useAsignaciones();
 
   const columns = useMemo<MRT_ColumnDef<Asignaciones>[]>(
     () => [
