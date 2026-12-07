@@ -1,28 +1,20 @@
 import {
   MRT_Cell,
+  MRT_ColumnDef,
   MaterialReactTable,
   useMaterialReactTable,
 } from 'material-react-table';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Box } from '@mui/material';
 import { Button } from '@heroui/react';
 import { Chip } from "@heroui/react";
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
-import { exportToCSV } from '../../utils/export';
-import odooApi from '@/api/odoo-api';
-import { toast } from 'react-toastify';
+import { exportToCSV } from '../../../utils/export';
 import { DateRangePicker } from 'rsuite';
-import NavbarTravel from '../navbar_viajes';
-import Travel from '../control/viaje';
-
-type ViajeFinalizado = {
-  id_viaje: number | null;
-  fecha_inicio: string;
-  fecha_finalizado: string;
-  pod_enviado: string;
-  tipo_armado: string;
-  tipo: string;
-};
+import NavbarTravel from '../../navbar_viajes';
+import Travel from '../../control/viaje';
+import { useCompletedTravels } from './hooks/useFinalizados';
+import { CompletedTravel } from './type/type';
 
 const ViajesFinalizados = ({ }) => {
 
@@ -42,26 +34,7 @@ const ViajesFinalizados = ({ }) => {
     setOpen(false);
   };
 
-  const [data, setData] = useState([]);
-  const [isLoading, setLoading] = useState(false);
-
-  const fetchData = async () => {
-    if (!range) return;
-    try {
-      setLoading(true);
-      const response = await odooApi.get('/tms_travel/completed_travels/', {
-        params: {
-          date_start: range[0].toISOString().slice(0, 10),
-          date_end: range[1].toISOString().slice(0, 10)
-        }
-      });
-      setData(response.data);
-      setLoading(false);
-    } catch (error) {
-      toast.error('Error al obtener los datos:' + error);
-      setLoading(false);
-    }
-  };
+  const { data = [], isLoading, isFetching, refetch, isError } = useCompletedTravels(range);
 
   const formatFecha = (fechaISO: string) => {
     if (!fechaISO) return "";
@@ -75,11 +48,7 @@ const ViajesFinalizados = ({ }) => {
     });
   };
 
-  useEffect(() => {
-    fetchData();
-  }, [range]);
-
-  const columns = useMemo(
+  const columns = useMemo<MRT_ColumnDef<CompletedTravel>[]>(
     () => [
       {
         accessorKey: 'empresa',
@@ -100,12 +69,12 @@ const ViajesFinalizados = ({ }) => {
       {
         accessorKey: 'fecha_inicio',
         header: 'Fecha de inicio',
-        Cell: ({ cell }: { cell: MRT_Cell<ViajeFinalizado> }) => formatFecha(cell.getValue<string>()),
+        Cell: ({ cell }: { cell: MRT_Cell<CompletedTravel> }) => formatFecha(cell.getValue<string>()),
       },
       {
         accessorKey: 'fecha_finalizado',
         header: 'Fecha finalización',
-        Cell: ({ cell }: { cell: MRT_Cell<ViajeFinalizado> }) => formatFecha(cell.getValue<string>()),
+        Cell: ({ cell }: { cell: MRT_Cell<CompletedTravel> }) => formatFecha(cell.getValue<string>()),
       },
       {
         accessorKey: 'duracion',
@@ -138,7 +107,7 @@ const ViajesFinalizados = ({ }) => {
       {
         accessorKey: 'pod_enviado',
         header: 'POD',
-        Cell: ({ cell }: { cell: MRT_Cell<ViajeFinalizado> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<CompletedTravel> }) => {
           var valor = cell.getValue<string>();
 
           return (
@@ -167,7 +136,7 @@ const ViajesFinalizados = ({ }) => {
       {
         accessorKey: 'tipo_armado',
         header: 'Armado',
-        Cell: ({ cell }: { cell: MRT_Cell<ViajeFinalizado> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<CompletedTravel> }) => {
           const tipoMovimiento = cell.getValue<string>();
           let badgeClass = 'badge rounded-pill text-white ';
 
@@ -189,7 +158,7 @@ const ViajesFinalizados = ({ }) => {
       {
         accessorKey: 'tipo',
         header: 'Modalidad',
-        Cell: ({ cell }: { cell: MRT_Cell<ViajeFinalizado> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<CompletedTravel> }) => {
           const tipoMovimiento = cell.getValue<string>();
           let badgeClass = 'badge rounded-pill text-white ';
 
@@ -218,7 +187,10 @@ const ViajesFinalizados = ({ }) => {
     enableGrouping: true,
     enableGlobalFilter: true,
     enableFilters: true,
-    state: { showProgressBars: isLoading },
+    state: {
+      showProgressBars: isFetching,
+      showAlertBanner: isError,
+    },
     groupedColumnMode: 'remove',
     positionToolbarAlertBanner: "bottom",
     enableColumnPinning: true,
@@ -335,7 +307,7 @@ const ViajesFinalizados = ({ }) => {
           color='primary'
           className='text-white'
           startContent={<i className="bi bi-arrow-clockwise"></i>}
-          onPress={() => fetchData()}
+          onPress={() => refetch()}
           radius='md'
           size='sm'>
           Recargar

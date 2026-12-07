@@ -44,7 +44,7 @@ const ControlViajesProgramados = lazy(
   () => import('../phicargo/viajes/viajes/programados'),
 );
 const ControlViajesFinalizados = lazy(
-  () => import('../phicargo/viajes/viajes/finalizados'),
+  () => import('../phicargo/viajes/viajes/finalizados/finalizados.tsx'),
 );
 const ControlPDV = lazy(
   () => import('../phicargo/viajes/viajes/pdv'),

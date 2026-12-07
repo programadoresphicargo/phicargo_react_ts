@@ -51,7 +51,7 @@ const ContactosCelularesEmpleados = () => {
     enableGlobalFilter: true,
     enableFilters: true,
     localization: MRT_Localization_ES,
-    state: { showProgressBars: isFetching && !isLoading, showAlertBanner: isError, },
+    state: { showProgressBars: isFetching, showAlertBanner: isError, },
     initialState: {
       showGlobalFilter: true,
       density: 'compact',
