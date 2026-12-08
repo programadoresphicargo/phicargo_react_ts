@@ -47,7 +47,7 @@ const ControlViajesFinalizados = lazy(
   () => import('../phicargo/viajes/viajes/pages/completedTravels.tsx'),
 );
 const ControlPDV = lazy(
-  () => import('../phicargo/viajes/viajes/pages/pdv.tsx'),
+  () => import('../phicargo/viajes/viajes/pages/pdvTravels.tsx'),
 );
 const ControlEstatusOperativos = lazy(
   () => import('../phicargo/control_estatus/ControlEstatusOperativos'),
