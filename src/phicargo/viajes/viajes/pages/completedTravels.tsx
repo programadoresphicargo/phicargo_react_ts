@@ -13,8 +13,8 @@ import { exportToCSV } from '../../../utils/export';
 import { DateRangePicker } from 'rsuite';
 import NavbarTravel from '../../navbar_viajes';
 import Travel from '../../control/viaje';
-import { useCompletedTravels } from './hooks/useFinalizados';
-import { CompletedTravel } from './type/type';
+import { useCompletedTravels } from '../hooks/useCompletedTravels';
+import { CompletedTravel } from '../type/type';
 
 const ViajesFinalizados = ({ }) => {
 

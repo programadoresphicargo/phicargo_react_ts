@@ -5,48 +5,39 @@ import {
   useMaterialReactTable,
 } from 'material-react-table';
 import { useDisclosure } from "@heroui/react";
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import AppBar from '@mui/material/AppBar';
 import { Box } from '@mui/material';
 import { Button } from "@heroui/react"
 import { Chip } from "@heroui/react";
 import CloseIcon from '@mui/icons-material/Close';
-import DetencionesViajesActivos from '../detenciones/detenciones_modal';
+import DetencionesViajesActivos from '../../detenciones/detenciones_modal';
 import Dialog from '@mui/material/Dialog';
-import EstatusDropdown from '../estatus/resumen_estatus';
+import EstatusDropdown from '../../estatus/resumen_estatus';
 import IconButton from '@mui/material/IconButton';
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
 import Toolbar from '@mui/material/Toolbar';
-import Travel from '../control/viaje';
+import Travel from '../../control/viaje';
 import Typography from '@mui/material/Typography';
-import ViajesActivosMasivo from '../envio_masivo/viajes_activos';
-import { exportToCSV } from '../../utils/export';
+import ViajesActivosMasivo from '../../envio_masivo/viajes_activos';
+import { exportToCSV } from '../../../utils/export';
 import odooApi from '@/api/odoo-api';
 import { toast } from 'react-toastify';
-import EstatusChipInicioViaje from '../componentes/status_chip_inicio';
-import EstatusChipLlegadaPlanta from '../componentes/status_chip_planta';
-import NavbarTravel from '../navbar_viajes';
+import EstatusChipInicioViaje from '../../componentes/status_chip_inicio';
+import EstatusChipLlegadaPlanta from '../../componentes/status_chip_planta';
+import NavbarTravel from '../../navbar_viajes';
 import WebSocketWithToast from '@/phicargo/websocket/websocket';
-import { createActionColumn } from '../cuenta_espejo/column';
-import { copiarHTML } from '../cuenta_espejo/cuenta_espejo';
-
-export type Viaje = {
-  id_viaje: number;
-  x_status_viaje: string;
-  name: string;
-  ejecutivo: string;
-  ultimo_envio_ejecutivo: string;
-  codigo_postal: number;
-  distancia_km: number;
-  tiempo_estimado_horas: number;
-  observacion_ubicacion: string;
-};
+import { createActionColumn } from '../../cuenta_espejo/column';
+import { copiarHTML } from '../../cuenta_espejo/cuenta_espejo';
+import { ActiveTravel } from '../type/type';
+import { useActiveTravel } from '../hooks/useActiveTravels';
 
 const ViajesActivos = ({ }) => {
 
   const [open, setOpen] = React.useState(false);
   const [openMasivo, setMasivoOpen] = React.useState(false);
   const [idViaje, setIDViaje] = React.useState<number | null>(null);
+  const { data = [], isFetching, refetch } = useActiveTravel();
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -54,26 +45,12 @@ const ViajesActivos = ({ }) => {
 
   const handleClose = () => {
     setOpen(false);
-    fetchData();
+    refetch();
   };
 
   const handleClose2 = () => {
     setMasivoOpen(false);
-    fetchData();
-  };
-
-  const [data, setData] = useState([]);
-  const [isLoading, setLoading] = useState(false);
-
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const response = await odooApi.get('/tms_travel/active_travels/');
-      setData(response.data);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error al obtener los datos:', error);
-    }
+    refetch();
   };
 
   const conexionSMTP = async () => {
@@ -113,7 +90,7 @@ const ViajesActivos = ({ }) => {
   };
 
   useEffect(() => {
-    fetchData();
+    refetch();
     conexionSMTP();
     updateCP();
   }, []);
@@ -124,7 +101,7 @@ const ViajesActivos = ({ }) => {
 
   const columns = useMemo(
     () => [
-      createActionColumn<Viaje>(CuentaEspejo),
+      createActionColumn<ActiveTravel>(CuentaEspejo),
       {
         accessorKey: 'empresa',
         header: 'Empresa',
@@ -136,7 +113,7 @@ const ViajesActivos = ({ }) => {
       {
         accessorKey: 'name',
         header: 'Referencia',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ActiveTravel> }) => {
           const Referencia = cell.getValue();
 
           return (
@@ -161,7 +138,7 @@ const ViajesActivos = ({ }) => {
       {
         accessorKey: 'x_status_viaje',
         header: 'Estado',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ActiveTravel> }) => {
           const estatus = cell.getValue<string>();
 
           let badgeClass: "default" | "primary" | "success" | "warning" | "secondary" | "danger" = "default";
@@ -190,7 +167,7 @@ const ViajesActivos = ({ }) => {
       {
         accessorKey: 'modo',
         header: 'Modalidad',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ActiveTravel> }) => {
           const tipoMovimiento = cell.getValue<string>() || '';
 
           return (
@@ -203,7 +180,7 @@ const ViajesActivos = ({ }) => {
       {
         accessorKey: 'ultimo_estatus_enviado',
         header: 'Último estatus',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => (
+        Cell: ({ cell }: { cell: MRT_Cell<ActiveTravel> }) => (
           <EstatusDropdown
             data={cell.row.original}
           />
@@ -213,7 +190,7 @@ const ViajesActivos = ({ }) => {
         accessorKey: 'vehiculo',
         header: 'Vehiculo',
         id: 'vehiculo',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ActiveTravel> }) => {
           const vehiculo = cell.getValue<string>() || '';
 
           return (
@@ -226,7 +203,7 @@ const ViajesActivos = ({ }) => {
       {
         accessorKey: 'operador',
         header: 'Operador',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ActiveTravel> }) => {
           const value = cell.getValue<string>();
 
           return (
@@ -241,7 +218,7 @@ const ViajesActivos = ({ }) => {
       {
         accessorKey: 'codigo_postal',
         header: 'Distancia al punto de carga/descarga (50km/h)',
-        Cell: ({ row }: { row: MRT_Row<Viaje> }) => {
+        Cell: ({ row }: { row: MRT_Row<ActiveTravel> }) => {
           const estado = row.original.x_status_viaje;
           const distancia = row.original.distancia_km;
           const tiempo_estimado_horas = row.original.tiempo_estimado_horas;
@@ -271,7 +248,7 @@ const ViajesActivos = ({ }) => {
       {
         accessorKey: 'mensaje_inicio_programado',
         header: 'Resultado',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => <EstatusChipInicioViaje valor={cell.getValue<string>()}></EstatusChipInicioViaje>
+        Cell: ({ cell }: { cell: MRT_Cell<ActiveTravel> }) => <EstatusChipInicioViaje valor={cell.getValue<string>()}></EstatusChipInicioViaje>
       },
       {
         accessorKey: 'llegada_planta_programada',
@@ -284,7 +261,7 @@ const ViajesActivos = ({ }) => {
       {
         accessorKey: 'mensaje_llegada_planta',
         header: 'Resultado',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => <EstatusChipLlegadaPlanta valor={cell.getValue<string>()}></EstatusChipLlegadaPlanta>
+        Cell: ({ cell }: { cell: MRT_Cell<ActiveTravel> }) => <EstatusChipLlegadaPlanta valor={cell.getValue<string>()}></EstatusChipLlegadaPlanta>
       },
       {
         accessorKey: 'nombre_cliente',
@@ -301,7 +278,7 @@ const ViajesActivos = ({ }) => {
       {
         accessorKey: 'tipo_armado',
         header: 'Armado',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ActiveTravel> }) => {
           const value = cell.getValue<string>() || '';
 
           return (
@@ -318,7 +295,7 @@ const ViajesActivos = ({ }) => {
       {
         accessorKey: 'estado_estadia',
         header: 'Estado estadias',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ActiveTravel> }) => {
           const estado = cell.getValue<string>();
 
           return (
@@ -339,14 +316,14 @@ const ViajesActivos = ({ }) => {
     enableGlobalFilter: true,
     enableFilters: true,
     positionToolbarAlertBanner: "bottom",
-    state: { showProgressBars: isLoading },
+    state: { showProgressBars: isFetching },
     enableColumnPinning: true,
     enableStickyHeader: true,
     positionGlobalFilter: "right",
     localization: MRT_Localization_ES,
     groupedColumnMode: 'remove',
     muiSearchTextFieldProps: {
-      placeholder: `Buscar en ${data.length} viajes`,
+      placeholder: `Buscar en ${data?.length} viajes`,
       sx: { minWidth: '300px' },
       variant: 'outlined',
     },
@@ -474,7 +451,7 @@ const ViajesActivos = ({ }) => {
           color='primary'
           isDisabled={false}
           onPress={() => {
-            fetchData();
+            refetch();
             conexionSMTP();
             updateCP();
           }}

@@ -1,0 +1,24 @@
+import odooApi from "@/api/odoo-api";
+import { ActiveTravel, CompletedTravel } from "../type/type";
+
+export const getActiveTravels = async (): Promise<ActiveTravel[]> => {
+ const { data } = await odooApi.get<ActiveTravel[]>('/tms_travel/active_travels/');
+ return data;
+}
+
+export const getCompletedTravels = async (
+ dateStart: string,
+ dateEnd: string
+): Promise<CompletedTravel[]> => {
+ const { data } = await odooApi.get<CompletedTravel[]>(
+  '/tms_travel/completed_travels/',
+  {
+   params: {
+    date_start: dateStart,
+    date_end: dateEnd,
+   },
+  }
+ );
+
+ return data;
+};

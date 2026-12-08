@@ -1,6 +1,5 @@
-import odooApi from "@/api/odoo-api"
 import { useQuery } from "@tanstack/react-query"
-import { CompletedTravel } from "../type/type";
+import { getCompletedTravels } from "../services/travelService";
 
 export const useCompletedTravels = (
  range: [Date, Date] | null
@@ -10,21 +9,10 @@ export const useCompletedTravels = (
 
  return useQuery({
   queryKey: ['completed-travels', dateStart, dateEnd],
-
-  queryFn: async () => {
-   const response = await odooApi.get<CompletedTravel[]>(
-    '/tms_travel/completed_travels/',
-    {
-     params: {
-      date_start: dateStart,
-      date_end: dateEnd,
-     },
-    }
-   );
-
-   return response.data;
-  },
-
+  queryFn: () => getCompletedTravels(dateStart!, dateEnd!),
   enabled: !!dateStart && !!dateEnd,
+  staleTime: 0,
+  gcTime: 0,
+  refetchOnWindowFocus: 'always',
  });
 };

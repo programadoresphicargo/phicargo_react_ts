@@ -10,14 +10,14 @@ import { Box } from '@mui/material';
 import { Button, Tooltip } from '@heroui/react';
 import { Chip } from "@heroui/react";
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
-import { exportToCSV } from '../../utils/export';
+import { exportToCSV } from '../../../utils/export';
 import odooApi from '@/api/odoo-api';
 import { DateRangePicker } from 'rsuite';
-import NavbarTravel from '../navbar_viajes';
-import Travel from '../control/viaje';
+import NavbarTravel from '../../navbar_viajes';
+import Travel from '../../control/viaje';
 import { Stack } from '@mui/material';
-import { createActionColumn } from '../cuenta_espejo/column';
-import { copiarHTML } from '../cuenta_espejo/cuenta_espejo';
+import { createActionColumn } from '../../cuenta_espejo/column';
+import { copiarHTML } from '../../cuenta_espejo/cuenta_espejo';
 
 type PDV = {
   id_viaje: number;

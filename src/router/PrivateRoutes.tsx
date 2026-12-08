@@ -39,15 +39,15 @@ const PreciosManiobras = lazy(
 const Terminales = lazy(
   () => import('../phicargo/maniobras/maniobras/terminales/registros.tsx'),
 );
-const ControlViajesActivos = lazy(() => import('../phicargo/viajes/viajes/activos'));
+const ControlViajesActivos = lazy(() => import('../phicargo/viajes/viajes/pages/activeTravels.tsx'));
 const ControlViajesProgramados = lazy(
-  () => import('../phicargo/viajes/viajes/programados'),
+  () => import('../phicargo/viajes/viajes/pages/programados.tsx'),
 );
 const ControlViajesFinalizados = lazy(
-  () => import('../phicargo/viajes/viajes/finalizados/finalizados.tsx'),
+  () => import('../phicargo/viajes/viajes/pages/completedTravels.tsx'),
 );
 const ControlPDV = lazy(
-  () => import('../phicargo/viajes/viajes/pdv'),
+  () => import('../phicargo/viajes/viajes/pages/pdv.tsx'),
 );
 const ControlEstatusOperativos = lazy(
   () => import('../phicargo/control_estatus/ControlEstatusOperativos'),
