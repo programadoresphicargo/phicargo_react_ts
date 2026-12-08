@@ -30,14 +30,14 @@ import WebSocketWithToast from '@/phicargo/websocket/websocket';
 import { createActionColumn } from '../../cuenta_espejo/column';
 import { copiarHTML } from '../../cuenta_espejo/cuenta_espejo';
 import { ActiveTravel } from '../type/type';
-import { useActiveTravel } from '../hooks/useActiveTravels';
+import { useActiveTravels } from '../hooks/useActiveTravels';
 
 const ViajesActivos = ({ }) => {
 
   const [open, setOpen] = React.useState(false);
   const [openMasivo, setMasivoOpen] = React.useState(false);
   const [idViaje, setIDViaje] = React.useState<number | null>(null);
-  const { data = [], isFetching, refetch } = useActiveTravel();
+  const { data = [], isFetching, refetch } = useActiveTravels();
 
   const handleClickOpen = () => {
     setOpen(true);

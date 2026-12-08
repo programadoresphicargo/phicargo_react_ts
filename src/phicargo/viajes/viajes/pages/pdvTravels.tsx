@@ -11,19 +11,14 @@ import { Button, Tooltip } from '@heroui/react';
 import { Chip } from "@heroui/react";
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
 import { exportToCSV } from '../../../utils/export';
-import odooApi from '@/api/odoo-api';
 import { DateRangePicker } from 'rsuite';
 import NavbarTravel from '../../navbar_viajes';
 import Travel from '../../control/viaje';
 import { Stack } from '@mui/material';
 import { createActionColumn } from '../../cuenta_espejo/column';
 import { copiarHTML } from '../../cuenta_espejo/cuenta_espejo';
-
-type PDV = {
-  id_viaje: number;
-  x_comentarios_maniobra?: string;
-  date_order: string;
-};
+import { PDV } from "../type/type";
+import { usePDVTravels } from '../hooks/usePDVTravels';
 
 const PDV = ({ }) => {
 
@@ -32,7 +27,7 @@ const PDV = ({ }) => {
   const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
   const [range, setRange] = useState<[Date, Date] | null>([firstDay, lastDay]);
   const [grouping, setGrouping] = useState(['sucursal', 'date_order']);
-
+  const { data = [], isFetching, refetch } = usePDVTravels(range);
   const [open, setOpen] = React.useState(false);
   const [idViaje, setIDViaje] = React.useState<number | null>(null);
 
@@ -42,31 +37,11 @@ const PDV = ({ }) => {
 
   const handleClose = () => {
     setOpen(false);
-    fetchData();
-  };
-
-  const [data, setData] = useState([]);
-  const [isLoading, setLoading] = useState(false);
-
-  const fetchData = async () => {
-    if (!range) return;
-    try {
-      setLoading(true);
-      const response = await odooApi.get('/tms_waybill/pdv/', {
-        params: {
-          date_start: range[0].toISOString().slice(0, 10),
-          date_end: range[1].toISOString().slice(0, 10)
-        }
-      });
-      setData(response.data);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error al obtener los datos:', error);
-    }
+    refetch();
   };
 
   useEffect(() => {
-    fetchData();
+    refetch();
   }, [range]);
 
   const CuentaEspejo = (id: number) => {
@@ -250,7 +225,7 @@ const PDV = ({ }) => {
     enableFilters: true,
     state: {
       grouping,
-      showProgressBars: isLoading,
+      showProgressBars: isFetching,
     },
     onGroupingChange: setGrouping,
     groupedColumnMode: "remove",
@@ -390,10 +365,10 @@ const PDV = ({ }) => {
           onChange={(value) => setRange(value)}
           placeholder="Selecciona un rango de fechas"
           format="yyyy-MM-dd"
-          loading={isLoading}
+          loading={isFetching}
           size='sm'
         />
-        <Button color='primary' startContent={<i className="bi bi-arrow-clockwise"></i>} onPress={() => fetchData()} radius='md' size='sm'>Actualizar</Button>
+        <Button color='primary' startContent={<i className="bi bi-arrow-clockwise"></i>} onPress={() => refetch()} radius='md' size='sm'>Actualizar</Button>
         <Button color='success' size='sm' className='text-white' startContent={<i className="bi bi-file-earmark-excel"></i>} onPress={() => exportToCSV(data, columns, "programacion_viajes.csv")} radius='md'>Exportar</Button>
       </Box >
     ),

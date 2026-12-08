@@ -1,5 +1,5 @@
 import odooApi from "@/api/odoo-api";
-import { ActiveTravel, CompletedTravel } from "../type/type";
+import { ActiveTravel, CompletedTravel, PDV } from "../type/type";
 
 export const getActiveTravels = async (): Promise<ActiveTravel[]> => {
  const { data } = await odooApi.get<ActiveTravel[]>('/tms_travel/active_travels/');
@@ -22,3 +22,17 @@ export const getCompletedTravels = async (
 
  return data;
 };
+
+export const getPDVTravels = async (
+ dateStart: string,
+ dateEnd: string
+): Promise<PDV[]> => {
+ const { data } = await odooApi.get<PDV[]>('/tms_waybill/pdv/', {
+  params: {
+   date_start: dateStart,
+   date_end: dateEnd,
+  }
+ });
+
+ return data;
+}

@@ -18,3 +18,9 @@ export type ActiveTravel = {
  tiempo_estimado_horas: number;
  observacion_ubicacion: string;
 };
+
+export type PDV = {
+ id_viaje: number;
+ x_comentarios_maniobra?: string;
+ date_order: string;
+};
