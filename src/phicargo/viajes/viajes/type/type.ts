@@ -19,7 +19,7 @@ export type ActiveTravel = {
  observacion_ubicacion: string;
 };
 
-export type PDV = {
+export type PDVTravel = {
  id_viaje: number;
  x_comentarios_maniobra?: string;
  date_order: string;

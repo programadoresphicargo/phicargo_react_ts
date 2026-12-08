@@ -17,7 +17,7 @@ import Travel from '../../control/viaje';
 import { Stack } from '@mui/material';
 import { createActionColumn } from '../../cuenta_espejo/column';
 import { copiarHTML } from '../../cuenta_espejo/cuenta_espejo';
-import { PDV } from "../type/type";
+import { PDVTravel } from "../type/type";
 import { usePDVTravels } from '../hooks/usePDVTravels';
 
 const PDV = ({ }) => {
@@ -48,7 +48,7 @@ const PDV = ({ }) => {
     copiarHTML(id);
   };
 
-  const columns: MRT_ColumnDef<PDV>[] = [
+  const columns: MRT_ColumnDef<PDVTravel>[] = [
     createActionColumn(CuentaEspejo),
     {
       accessorKey: 'vehiculo',
@@ -61,7 +61,7 @@ const PDV = ({ }) => {
     {
       accessorKey: 'x_comentarios_maniobra',
       header: 'Comentarios maniobra',
-      Cell: ({ cell }: { cell: MRT_Cell<PDV> }) => {
+      Cell: ({ cell }: { cell: MRT_Cell<PDVTravel> }) => {
 
         const value = cell.getValue<string>();
 
@@ -84,7 +84,7 @@ const PDV = ({ }) => {
     {
       accessorKey: "x_status_bel",
       header: "Estatus",
-      Cell: ({ cell }: { cell: MRT_Cell<PDV> }) => {
+      Cell: ({ cell }: { cell: MRT_Cell<PDVTravel> }) => {
         const value = cell.getValue<string>();
 
         type StatusKey =
@@ -145,7 +145,7 @@ const PDV = ({ }) => {
     {
       accessorKey: 'x_reference_owr',
       header: 'Referencia OW/RT',
-      Cell: ({ cell }: { cell: MRT_Cell<PDV> }) => {
+      Cell: ({ cell }: { cell: MRT_Cell<PDVTravel> }) => {
         const value = cell.getValue<string>();
 
         return (
