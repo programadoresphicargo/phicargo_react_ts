@@ -25,7 +25,7 @@ export const UserInformationModal = ({ open, onClose, user }: Props) => {
           Usuario: <span className="font-bold">{user.name}</span>
         </h2>
       }
-      size="3xl"
+      size="5xl"
     >
       <Tabs
         aria-label="driver-sections"

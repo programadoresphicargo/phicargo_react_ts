@@ -6,8 +6,12 @@ import { Permission } from '../models';
 import { useDebounce } from '@/hooks';
 
 const searchPermissions = (permissions: Permission[], searchTerm: string) => {
-  return permissions.filter((perm) =>
-    perm.name.toLowerCase().includes(searchTerm.toLowerCase()),
+  const term = searchTerm.toLowerCase().trim();
+
+  return permissions.filter(
+    (perm) =>
+      perm.name.toLowerCase().includes(term) ||
+      perm.id.toString().includes(term),
   );
 };
 

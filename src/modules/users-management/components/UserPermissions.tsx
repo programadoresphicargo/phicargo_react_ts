@@ -61,71 +61,104 @@ const UserPermissions = ({ user }: Props) => {
     setSelectedPermissions(userPermissions.map((perm) => perm.permissionId));
   }, [userPermissions]);
 
+
   return (
     <>
-      <Card
-        classNames={{
-          base: 'shadow-none',
-          header: 'bg-gray-100 px-4 py-2',
-          body: 'overflow-y-auto h-[420px]',
-        }}
-        radius="md"
-      >
-        <CardHeader className="flex items-center justify-between">
-          <div className="flex justify-between items-center w-full">
-            <div className="flex space-x-4">
-              <div className="bg-blue-100 rounded-full hover:bg-blue-600">
-                <Tooltip
-                  content="Marcar Todo"
-                  placement="top"
-                  color="primary"
-                  showArrow
-                >
-                  <IconButton aria-label="select-all" onClick={selectAll}>
-                    <RiCheckboxFill className="text-blue-500" />
-                  </IconButton>
-                </Tooltip>
-              </div>
 
-              <div className="bg-blue-100 rounded-full hover:bg-blue-600">
-                <Tooltip
-                  content="Marcar Todo"
-                  placement="top"
-                  color="warning"
-                  showArrow
-                >
-                  <IconButton aria-label="unselect-all" onClick={deselectAll}>
-                    <RiCheckboxIndeterminateFill className="text-orange-400" />
-                  </IconButton>
-                </Tooltip>
+      <Card
+        radius="md"
+        shadow="none"
+        classNames={{
+          base: "border border-default-200 bg-content1",
+          header: "px-4 py-3 border-b border-default-200",
+          body: "p-0",
+          footer: "px-4 py-3 border-t border-default-200",
+        }}
+      >
+        <CardHeader>
+          <div className="w-full space-y-3">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-semibold text-default-900">
+                  Administración de permisos
+                </h3>
+                <p className="text-xs text-default-500 mt-1">
+                  Gestiona los accesos asignados al usuario.
+                </p>
               </div>
             </div>
-            <PermissionsSearchBar
-              permissions={permissions || []}
-              setAllPermissions={setAllPermissions}
-            />
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <Tooltip content="Seleccionar todos">
+                  <IconButton
+                    aria-label="select-all"
+                    size="small"
+                    color="primary"
+                    onClick={selectAll}
+                  >
+                    <RiCheckboxFill size={18} />
+                  </IconButton>
+                </Tooltip>
+
+                <Tooltip content="Deseleccionar todos">
+                  <IconButton
+                    aria-label="unselect-all"
+                    size="small"
+                    color="default"
+                    onClick={deselectAll}
+                  >
+                    <RiCheckboxIndeterminateFill size={18} />
+                  </IconButton>
+                </Tooltip>
+
+                <span className="text-xs text-default-500">
+                  Selección
+                </span>
+              </div>
+
+              <div className="flex-1 min-w-[220px] max-w-sm">
+                <PermissionsSearchBar
+                  permissions={permissions || []}
+                  setAllPermissions={setAllPermissions}
+                />
+              </div>
+            </div>
           </div>
         </CardHeader>
+
         <CardBody>
-          {isFetchingPermissions || isFetchingUserPermissions ? (
-            <LoadingSpinner />
-          ) : (
-            <PermissionsList
-              permissionsList={allPermissions}
-              selectedPermissions={selectedPermissions}
-              togglePermission={togglePermission}
-            />
-          )}
+          <div className="h-[420px] overflow-y-auto p-3">
+            {isFetchingPermissions || isFetchingUserPermissions ? (
+              <div className="h-full flex items-center justify-center">
+                <LoadingSpinner />
+              </div>
+            ) : (
+              <PermissionsList
+                permissionsList={allPermissions}
+                selectedPermissions={selectedPermissions}
+                togglePermission={togglePermission}
+              />
+            )}
+          </div>
         </CardBody>
-        <CardFooter className="pt-0">
-          <SaveButton
-            onPress={onSubmit}
-            className="w-full uppercase"
-            isLoading={isPending}
-            variant="flat"
-          >
-            Guardar
-          </SaveButton>
+
+        <CardFooter>
+          <div className="w-full flex items-center justify-between gap-3">
+            <span className="text-xs text-default-500">
+              {selectedPermissions.length} permisos seleccionados
+            </span>
+
+            <SaveButton
+              onPress={onSubmit}
+              className="min-w-32 font-medium"
+              isLoading={isPending}
+              size="sm"
+              variant="solid"
+            >
+              Guardar cambios
+            </SaveButton>
+          </div>
         </CardFooter>
       </Card>
 
