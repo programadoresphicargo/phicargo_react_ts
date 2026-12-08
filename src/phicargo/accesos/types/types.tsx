@@ -28,3 +28,8 @@ export type Empleado =
   jefe: string;
   puesto: string;
  }
+
+export type Acceso = {
+ id_acceso: number;
+ empresa: string;
+};

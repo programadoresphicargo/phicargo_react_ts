@@ -15,8 +15,9 @@ import IconButton from '@mui/material/IconButton';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
-import odooApi from '@/api/odoo-api';
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
+import { Acceso } from "./types/types";
+import { useAccess } from "./hooks/useAccess";
 
 type EstadoAcceso = 'espera' | 'validado' | 'autorizado' | 'rechazado';
 
@@ -35,11 +36,6 @@ const iconMap: Record<EstadoAcceso | 'default', string> = {
   default: 'bi-info-circle',
 };
 
-type Acceso = {
-  id_acceso: number;
-  empresa: string;
-};
-
 type TablaAccesosProps = {
   title: string;
   tipo: string;
@@ -54,8 +50,7 @@ const TablaAccesos: React.FC<TablaAccesosProps> = ({
 
   const [open, setOpen] = React.useState(false);
   const [id_acceso, setIDAcceso] = useState<number | null>(null);
-  const [data, setData] = useState<Acceso[]>([]);
-  const [isLoading, setLoading] = useState(false);
+  const { data = [], isFetching, refetch } = useAccess(tipo);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -63,7 +58,7 @@ const TablaAccesos: React.FC<TablaAccesosProps> = ({
 
   const handleClose = () => {
     setOpen(false);
-    fetchData();
+    refetch();
   };
 
   const NuevoAcceso = () => {
@@ -71,19 +66,8 @@ const TablaAccesos: React.FC<TablaAccesosProps> = ({
     setIDAcceso(null);
   };
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const response = await odooApi.get('/accesos/tipo_acceso/' + tipo);
-      setData(response.data);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error al obtener los datos:', error);
-    }
-  };
-
   useEffect(() => {
-    fetchData();
+    refetch();
   }, []);
 
   const columns = useMemo(
@@ -206,7 +190,7 @@ const TablaAccesos: React.FC<TablaAccesosProps> = ({
     enableGrouping: true,
     enableGlobalFilter: true,
     enableFilters: true,
-    state: { showProgressBars: isLoading },
+    state: { showProgressBars: isFetching },
     enableColumnPinning: true,
     enableStickyHeader: true,
     columnResizeMode: "onEnd",
@@ -317,7 +301,7 @@ const TablaAccesos: React.FC<TablaAccesosProps> = ({
           color='success'
           className="text-white"
           onPress={() =>
-            fetchData()
+            refetch()
           }
         >
           <i className="bi bi-arrow-clockwise"></i> Recargar
