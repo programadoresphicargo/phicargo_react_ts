@@ -27,12 +27,13 @@ export const getPDVTravels = async (
  dateStart: string,
  dateEnd: string
 ): Promise<PDVTravel[]> => {
- const { data } = await odooApi.get<PDVTravel[]>('/tms_waybill/pdv/', {
-  params: {
-   date_start: dateStart,
-   date_end: dateEnd,
-  }
- });
+ const { data } = await odooApi.get<PDVTravel[]>('/tms_waybill/pdv/',
+  {
+   params: {
+    date_start: dateStart,
+    date_end: dateEnd,
+   }
+  });
 
  return data;
 }
