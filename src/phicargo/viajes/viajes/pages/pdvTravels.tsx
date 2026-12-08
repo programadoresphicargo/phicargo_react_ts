@@ -27,9 +27,9 @@ const PDV = ({ }) => {
   const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
   const [range, setRange] = useState<[Date, Date] | null>([firstDay, lastDay]);
   const [grouping, setGrouping] = useState(['sucursal', 'date_order']);
-  const { data = [], isFetching, refetch } = usePDVTravels(range);
   const [open, setOpen] = React.useState(false);
   const [idViaje, setIDViaje] = React.useState<number | null>(null);
+  const { data = [], isFetching, refetch } = usePDVTravels(range);
 
   const handleClickOpen = () => {
     setOpen(true);

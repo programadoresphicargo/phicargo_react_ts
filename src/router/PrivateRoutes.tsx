@@ -41,7 +41,7 @@ const Terminales = lazy(
 );
 const ControlViajesActivos = lazy(() => import('../phicargo/viajes/viajes/pages/activeTravels.tsx'));
 const ControlViajesProgramados = lazy(
-  () => import('../phicargo/viajes/viajes/pages/programados.tsx'),
+  () => import('../phicargo/viajes/viajes/pages/scheduledTravel.tsx'),
 );
 const ControlViajesFinalizados = lazy(
   () => import('../phicargo/viajes/viajes/pages/completedTravels.tsx'),

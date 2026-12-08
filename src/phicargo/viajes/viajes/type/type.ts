@@ -24,3 +24,15 @@ export type PDVTravel = {
  x_comentarios_maniobra?: string;
  date_order: string;
 };
+
+export type ScheduledTravel = {
+ id_viaje: number;
+ name: string;
+ ejecutivo: string;
+ ultimo_envio_ejecutivo: string;
+ codigo_postal: number;
+ distancia_km: number;
+ tiempo_estimado_horas: number;
+ observacion_ubicacion: string;
+ inicio_programado: string;
+};

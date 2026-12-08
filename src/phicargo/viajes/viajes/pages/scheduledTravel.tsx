@@ -9,25 +9,13 @@ import { Button } from '@heroui/react';
 import { Chip } from "@heroui/react";
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
 import { exportToCSV } from '../../../utils/export';
-import odooApi from '@/api/odoo-api';
 import { DateRangePicker } from 'rsuite';
 import NavbarTravel from '../../navbar_viajes';
 import Travel from '../../control/viaje';
-import Viaje from '../../viaje';
 import { createActionColumn } from '../../cuenta_espejo/column';
 import { copiarHTML } from '../../cuenta_espejo/cuenta_espejo';
-
-type Viaje = {
-  id_viaje: number;
-  name: string;
-  ejecutivo: string;
-  ultimo_envio_ejecutivo: string;
-  codigo_postal: number;
-  distancia_km: number;
-  tiempo_estimado_horas: number;
-  observacion_ubicacion: string;
-  inicio_programado: string;
-};
+import { useScheduledTravels } from '../hooks/useScheduledTravels';
+import { ScheduledTravel } from '../type/type';
 
 const ViajesProgramados = ({ }) => {
 
@@ -35,9 +23,9 @@ const ViajesProgramados = ({ }) => {
   const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
   const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
   const [range, setRange] = useState<[Date, Date] | null>([firstDay, lastDay]);
-
   const [open, setOpen] = React.useState(false);
   const [idViaje, setIDViaje] = React.useState<number | null>(null);
+  const { data = [], isFetching, refetch } = useScheduledTravels(range);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -45,31 +33,11 @@ const ViajesProgramados = ({ }) => {
 
   const handleClose = () => {
     setOpen(false);
-    fetchData();
-  };
-
-  const [data, setData] = useState([]);
-  const [isLoading, setLoading] = useState(false);
-
-  const fetchData = async () => {
-    if (!range) return;
-    try {
-      setLoading(true);
-      const response = await odooApi.get('/tms_travel/scheduled_travels/', {
-        params: {
-          date_start: range[0].toISOString().slice(0, 10),
-          date_end: range[1].toISOString().slice(0, 10)
-        }
-      });
-      setData(response.data);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error al obtener los datos:', error);
-    }
+    refetch();
   };
 
   useEffect(() => {
-    fetchData();
+    refetch();
   }, [range]);
 
   const { cantidadRojo, cantidadAmarillo } = useMemo(() => {
@@ -77,7 +45,7 @@ const ViajesProgramados = ({ }) => {
     let amarillo = 0;
     const ahora = new Date();
 
-    data.forEach((item: Viaje) => {
+    data.forEach((item: ScheduledTravel) => {
       const inicio = new Date(item.inicio_programado);
       const diffMs = inicio.getTime() - ahora.getTime();
       const diffHoras = diffMs / (1000 * 60 * 60);
@@ -98,7 +66,7 @@ const ViajesProgramados = ({ }) => {
 
   const columns = useMemo(
     () => [
-      createActionColumn<Viaje>(CuentaEspejo),
+      createActionColumn<ScheduledTravel>(CuentaEspejo),
       {
         accessorKey: 'empresa',
         header: 'Empresa',
@@ -111,7 +79,7 @@ const ViajesProgramados = ({ }) => {
       {
         accessorKey: 'name',
         header: 'Referencia',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ScheduledTravel> }) => {
           const Referencia = cell.getValue();
 
           return (
@@ -152,7 +120,7 @@ const ViajesProgramados = ({ }) => {
       {
         accessorKey: 'custodia',
         header: 'Custodia',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ScheduledTravel> }) => {
           const value = cell.getValue();
 
           if (value !== 'yes') return null;
@@ -175,7 +143,7 @@ const ViajesProgramados = ({ }) => {
       {
         accessorKey: 'estado_correos',
         header: 'Correos ligados',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ScheduledTravel> }) => {
           const value = cell.getValue<string>();
           let badgeClass = 'badge rounded-pill text-white ';
 
@@ -207,7 +175,7 @@ const ViajesProgramados = ({ }) => {
       {
         accessorKey: 'tipo_armado',
         header: 'Armado',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ScheduledTravel> }) => {
           const tipoMovimiento = cell.getValue<string>();
 
           return (
@@ -220,7 +188,7 @@ const ViajesProgramados = ({ }) => {
       {
         accessorKey: 'tipo',
         header: 'Modalidad',
-        Cell: ({ cell }: { cell: MRT_Cell<Viaje> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<ScheduledTravel> }) => {
           const tipoMovimiento = cell.getValue<string>();
 
           return (
@@ -240,7 +208,7 @@ const ViajesProgramados = ({ }) => {
     enableGrouping: true,
     enableGlobalFilter: true,
     enableFilters: true,
-    state: { showProgressBars: isLoading },
+    state: { showProgressBars: isFetching },
     groupedColumnMode: 'remove',
     positionToolbarAlertBanner: 'bottom',
     enableColumnPinning: true,
@@ -353,7 +321,7 @@ const ViajesProgramados = ({ }) => {
           onChange={(value) => setRange(value)}
           placeholder="Selecciona un rango de fechas"
           format="yyyy-MM-dd"
-          loading={isLoading}
+          loading={isFetching}
           size='sm'
         />
         <Chip color="danger" className="text-white" size='sm'>
@@ -362,7 +330,7 @@ const ViajesProgramados = ({ }) => {
         <Chip color="warning" className="text-white" size='sm'>
           Proximos a salir: {cantidadAmarillo}
         </Chip>
-        <Button color='primary' startContent={<i className="bi bi-arrow-clockwise"></i>} onPress={() => fetchData()} radius='md' size='sm'>Actualizar</Button>
+        <Button color='primary' startContent={<i className="bi bi-arrow-clockwise"></i>} onPress={() => refetch()} radius='md' size='sm'>Actualizar</Button>
         <Button color='success' className='text-white' startContent={<i className="bi bi-file-earmark-excel"></i>} onPress={() => exportToCSV(data, columns, "programacion_viajes.csv")} radius='md' size='sm'>Exportar</Button>
       </Box >
     ),
