@@ -8,7 +8,7 @@ import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import { useNavigate } from "react-router-dom";
-import TablaAccesos from "./tabla";
+import TablaAccesos from "./pages/table";
 import RegistroVehiculos from "./vehiculos/tabla";
 import AccesoCompo from "./context/AccesoCompo";
 import logo from '../../assets/img/phicargo-vertical.png';

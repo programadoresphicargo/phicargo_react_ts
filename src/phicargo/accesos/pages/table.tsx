@@ -5,8 +5,8 @@ import {
   useMaterialReactTable,
 } from 'material-react-table';
 import React, { useEffect, useMemo, useState } from 'react';
-import AccesoCompo from './context/AccesoCompo';
-import AccesoForm from './form';
+import AccesoCompo from '../context/AccesoCompo';
+import AccesoForm from '../form';
 import AppBar from '@mui/material/AppBar';
 import { Box } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
@@ -16,8 +16,8 @@ import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
-import { Acceso } from "./types/types";
-import { useAccess } from "./hooks/useAccess";
+import { Acceso } from "../types/types";
+import { useAccess } from "../hooks/useAccess";
 
 type EstadoAcceso = 'espera' | 'validado' | 'autorizado' | 'rechazado';
 
