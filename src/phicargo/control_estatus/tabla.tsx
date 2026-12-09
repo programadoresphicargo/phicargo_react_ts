@@ -143,6 +143,10 @@ const EstatusOperativos = ({ }) => {
           );
         },
       },
+      {
+        accessorKey: 'tipo_justificante',
+        header: 'Tipo de justificante',
+      },
     ],
     []
   );
@@ -158,6 +162,8 @@ const EstatusOperativos = ({ }) => {
     enableStickyHeader: true,
     columnResizeMode: "onEnd",
     initialState: {
+      showColumnFilters: true,
+      showGlobalFilter: true,
       density: 'compact',
       pagination: { pageIndex: 0, pageSize: 80 },
     },
@@ -174,17 +180,26 @@ const EstatusOperativos = ({ }) => {
         fontSize: '14px',
       },
     },
-    muiTableBodyCellProps: {
-      sx: {
-        fontFamily: 'Inter',
-        fontWeight: 'normal',
-        fontSize: '14px',
-      },
-    },
     muiTableContainerProps: {
       sx: {
-        maxHeight: 'calc(100vh - 220px)',
+        maxHeight: 'calc(100vh - 180px)',
       },
+    },
+    muiTableBodyCellProps: ({ row }) => {
+      return {
+        sx: {
+          backgroundColor: row.subRows?.length
+            ? '#0456cf'
+            : row.index % 2 === 0
+              ? '#FFFFFF'
+              : '#F8F9FA',
+          color: row.subRows?.length ? '#FFFFFF' : '#000000',
+          fontFamily: 'Inter',
+          fontWeight: 'normal',
+          fontSize: '12px',
+          padding: '1px 4px'
+        },
+      };
     },
     renderTopToolbarCustomActions: () => (
       <Box
