@@ -75,7 +75,7 @@ const PeriodosPagosEstadiasOperadores = lazy(
 );
 const Estadias = lazy(() => import('../phicargo/estadias/Control'));
 const EstadiasInfo = lazy(() => import('../phicargo/estadias/Control.tsx'));
-const Accesos = lazy(() => import('../phicargo/accesos/Accesos'));
+const Accesos = lazy(() => import('../phicargo/accesos/pages/index.tsx'));
 const SolicitudesEPP = lazy(() => import('../phicargo/almacen/solicitud/index_solicitudes_epp'));
 const SolicitudesAmarre = lazy(() => import('../phicargo/almacen/solicitud/index_solicitudes_amarre'));
 const SolicitudesHerramientas = lazy(() => import('../phicargo/almacen/solicitud/index_solicitudes_herramientas'));
