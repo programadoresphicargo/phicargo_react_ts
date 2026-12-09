@@ -85,11 +85,11 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
             <Chip
               size="sm"
               color={
-                estado === 'alta'
+                estado === 'asignado'
                   ? 'primary'
-                  : estado === 'baja'
-                    ? 'danger'
-                    : estado === 'borrador'
+                  : estado === 'prestado'
+                    ? 'secondary'
+                    : estado === 'reservado'
                       ? 'warning'
                       : estado === 'devuelto' || estado === 'disponible'
                         ? 'success'
@@ -128,13 +128,10 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
     columnResizeMode: "onEnd",
     initialState: {
       showGlobalFilter: true,
-      columnVisibility: {
-        empresa: false,
-      },
       density: 'compact',
-      expanded: true,
       showColumnFilters: true,
       pagination: { pageIndex: 0, pageSize: 80 },
+      grouping: ['estado']
     },
     muiTablePaperProps: {
       elevation: 0,
@@ -160,13 +157,22 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
         handleClickOpen();
       },
     }),
-    muiTableBodyCellProps: () => ({
-      sx: {
-        fontFamily: 'Inter',
-        fontWeight: 'normal',
-        fontSize: '12px',
-      },
-    }),
+    muiTableBodyCellProps: ({ row }) => {
+      return {
+        sx: {
+          backgroundColor: row.subRows?.length
+            ? '#0456cf'
+            : row.index % 2 === 0
+              ? '#FFFFFF'
+              : '#F8F9FA',
+          color: row.subRows?.length ? '#FFFFFF' : '#000000',
+          fontFamily: 'Inter',
+          fontWeight: 'normal',
+          fontSize: '12px',
+          padding: '4px 8px'
+        },
+      };
+    },
     renderTopToolbarCustomActions: () => (
       <Box
         sx={{
@@ -231,16 +237,19 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
 
   return (
     <>
-      <Grid container spacing={2}>
-        <Grid item xs={12} sm={6} md={8}>
-          <MaterialReactTable
-            table={table}
+
+      <Grid container spacing={2} alignItems="flex-start">
+        <Grid item xs={12} lg={9}>
+          <MaterialReactTable table={table} />
+        </Grid>
+
+        <Grid item xs={12} lg={3}>
+          <HistorialStock
+            data={dataProducto?.historial ?? []}
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={4}>
-          <HistorialStock data={dataProducto?.historial || []}></HistorialStock>
-        </Grid>
       </Grid>
+
       <Unidad id_unidad={id_unidad} open={open} handleClose={handleClose}></Unidad>
     </>
   );
