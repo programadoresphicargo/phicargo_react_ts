@@ -154,8 +154,8 @@ const Unidad = ({ id_unidad, open, handleClose }: { id_unidad: number, open: boo
           className="tracking-tight font-semibold lg:text-3xl bg-gradient-to-r from-[#0b2149] to-[#002887] text-transparent bg-clip-text"
         >
           {data?.id_unidad ? `Unidad #${data.id_unidad}` : ''}
-          <Button color='danger' onPress={() => BajaUnidad()} radius='full' isLoading={isLoadingBaja}>Baja</Button>
         </h1>
+        <Button color='danger' onPress={() => BajaUnidad()} radius='md' isLoading={isLoadingBaja} size='sm'>Baja</Button>
       </Box>
     ),
   });

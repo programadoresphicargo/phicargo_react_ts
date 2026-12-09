@@ -234,6 +234,7 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
 
   const handleClose = () => {
     setOpen(false);
+    fetchData();
   };
 
   return (
