@@ -148,7 +148,7 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
     },
     muiTableContainerProps: {
       sx: {
-        maxHeight: 'calc(100vh - 210px)',
+        maxHeight: 'calc(100vh - 390px)',
       },
     },
     muiTableBodyRowProps: ({ row }) => ({
@@ -238,12 +238,38 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
   return (
     <>
 
-      <Grid container spacing={2} alignItems="flex-start">
-        <Grid item xs={12} lg={9}>
-          <MaterialReactTable table={table} />
+      <Grid
+        container
+        spacing={2}
+        alignItems="stretch"
+        sx={{
+          height: 'calc(100vh - 150px)',
+          overflow: 'hidden',
+        }}
+      >
+        <Grid
+          item
+          xs={12}
+          lg={9}
+          sx={{
+            height: '100%',
+            minHeight: 0,
+          }}
+        >
+          <div className="h-full overflow-auto rounded-lg">
+            <MaterialReactTable table={table} />
+          </div>
         </Grid>
 
-        <Grid item xs={12} lg={3}>
+        <Grid
+          item
+          xs={12}
+          lg={3}
+          sx={{
+            height: '100%',
+            minHeight: 0,
+          }}
+        >
           <HistorialStock
             data={dataProducto?.historial ?? []}
           />
