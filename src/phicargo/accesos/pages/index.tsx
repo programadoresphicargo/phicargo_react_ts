@@ -269,6 +269,7 @@ export default function Accesos() {
                         tipo="peatonal"
                         title="Acceso Peatonal"
                         background={currentTheme.gradient}
+                        icon={<DirectionsWalkIcon />}
                     />
                 </TabPanel>
 
@@ -277,6 +278,7 @@ export default function Accesos() {
                         tipo="vehicular"
                         title="Acceso Vehicular"
                         background={currentTheme.gradient}
+                        icon={<LocalShippingIcon />}
                     />
                 </TabPanel>
 
@@ -285,6 +287,7 @@ export default function Accesos() {
                         tipo="user"
                         title="Mis accesos"
                         background={currentTheme.gradient}
+                        icon={<AssignmentIndIcon />}
                     />
                 </TabPanel>
 
@@ -293,6 +296,7 @@ export default function Accesos() {
                         tipo="autorizacion"
                         title="Pendientes de autorización"
                         background={currentTheme.gradient}
+                        icon={<FactCheckIcon />}
                     />
                 </TabPanel>
 
@@ -309,6 +313,7 @@ export default function Accesos() {
                         tipo="archivado"
                         title="Accesos archivados"
                         background={currentTheme.gradient}
+                        icon={<ArchiveIcon />}
                     />
                 </TabPanel>
             </TabContext>

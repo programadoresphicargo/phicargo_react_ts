@@ -40,12 +40,14 @@ type TablaAccesosProps = {
   title: string;
   tipo: string;
   background: string;
+  icon: React.ReactNode;
 };
 
 const TablaAccesos: React.FC<TablaAccesosProps> = ({
   title,
   tipo,
-  background
+  background,
+  icon
 }) => {
 
   const [open, setOpen] = React.useState(false);
@@ -280,11 +282,13 @@ const TablaAccesos: React.FC<TablaAccesosProps> = ({
           flexWrap: 'wrap',
         }}
       >
-        <h2
-          className="font-semibold lg:text-2xl"
-        >
-          {title}
-        </h2>
+        <div className="flex items-center gap-2">
+          {icon}
+
+          <h2 className="font-semibold lg:text-2xl">
+            {title}
+          </h2>
+        </div>
         <Button
           radius="md"
           size="sm"
