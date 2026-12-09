@@ -93,12 +93,13 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
                       ? 'warning'
                       : estado === 'devuelto' || estado === 'disponible'
                         ? 'success'
-                        : 'secondary'
+                        : estado === 'baja'
+                          ? 'danger' : 'default'
               }
               className="text-white"
             >
-              {estado}
-            </Chip>
+              {estado.toUpperCase()}
+            </Chip >
           );
         },
       },
@@ -148,7 +149,7 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
     },
     muiTableContainerProps: {
       sx: {
-        maxHeight: 'calc(100vh - 390px)',
+        maxHeight: 'calc(100vh - 310px)',
       },
     },
     muiTableBodyRowProps: ({ row }) => ({
@@ -237,14 +238,16 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
 
   return (
     <>
-
       <Grid
         container
-        spacing={2}
+        spacing={0}
         alignItems="stretch"
         sx={{
-          height: 'calc(100vh - 150px)',
+          height: 'calc(100vh - 120px)',
           overflow: 'hidden',
+          m: 0,
+          p: 0,
+          width: '100%',
         }}
       >
         <Grid
@@ -254,6 +257,7 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
           sx={{
             height: '100%',
             minHeight: 0,
+            p: '0 !important',
           }}
         >
           <div className="h-full overflow-auto rounded-lg">
@@ -268,6 +272,7 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
           sx={{
             height: '100%',
             minHeight: 0,
+            p: '0 !important',
           }}
         >
           <HistorialStock

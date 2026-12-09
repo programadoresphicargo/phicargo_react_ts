@@ -60,7 +60,7 @@ export default function HistorialStock({
     };
 
     return (
-        <Card shadow="sm" className="h-full">
+        <Card shadow="sm" className="h-full" radius="none">
             <CardHeader className="px-4 py-3 flex justify-between">
                 <span className="font-semibold text-sm">
                     Historial de stock

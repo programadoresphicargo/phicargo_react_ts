@@ -94,7 +94,7 @@ const IndexProducto = ({ id_producto, open, handleClose }: { id_producto: number
                                 <Tab label="Datos" value="2" sx={{ fontFamily: 'Inter', color: 'white' }} />
                             </TabList>
                         </Box>
-                        <TabPanel value="1">
+                        <TabPanel value="1" sx={{ margin: 0, padding: 0 }}>
                             {data && (
                                 <UnidadesProductos dataProducto={data} fetchData={fetchData}></UnidadesProductos>
                             )}
