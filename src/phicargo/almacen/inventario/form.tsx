@@ -65,7 +65,7 @@ const IndexProducto = ({ id_producto, open, handleClose }: { id_producto: number
                     >
                         <CloseIcon />
                     </IconButton>
-                    <Typography sx={{ ml: 2, flex: 1 }} variant="h6" component="div">
+                    <Typography sx={{ ml: 2, flex: 1, fontFamily: 'Inter' }} variant="h6" component="div">
                         {data?.x_name}
                     </Typography>
                     <Button autoFocus onPress={handleClose}>
@@ -74,7 +74,7 @@ const IndexProducto = ({ id_producto, open, handleClose }: { id_producto: number
                 </Toolbar>
             </AppBar>
             {isLoading && (
-                <Progress isIndeterminate aria-label="Loading..." size="sm" />
+                <Progress isIndeterminate aria-label="Loading..." size="sm" color="success" />
             )}
             <DialogContent sx={{ width: '100%', padding: 0 }}>
                 <Box sx={{ width: '100%' }}>
