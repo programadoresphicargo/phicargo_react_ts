@@ -24,40 +24,45 @@ interface Props {
 /**
  * Custom card para indicadores
  */
+
 export const IndicatorCard = (props: Props) => {
   return (
-    <div className="bg-gray-200/20 backdrop-blur-sm rounded-lg p-2 shadow-md flex-1 hover:shadow-lg transition-shadow duration-300">
+    <div className="relative flex-1 min-w-0 rounded-md bg-gray-200/10 backdrop-blur-sm px-3 py-1.5 shadow-sm transition-all duration-200 hover:bg-gray-200/20">
       {props.startContent && (
-        <div className="absolute top-1 left-2">{props.startContent}</div>
+        <div className="absolute top-1 left-2">
+          {props.startContent}
+        </div>
       )}
 
-      <p
-        className={
-          props.classNames?.title ||
-          'text-gray-200 text-center font-bold uppercase text-xs m-0'
-        }
-      >
-        {props.title}
-      </p>
-
-      {props.infoButton && (
-        <button
-          onClick={props.onInfoClick || (() => {})}
-          className="absolute top-2 right-2 text-emerald-400 hover:text-emerald-500"
+      <div className="flex items-center justify-center gap-1">
+        <p
+          className={
+            props.classNames?.title ||
+            'text-gray-300 text-[10px] font-semibold uppercase tracking-wide m-0 truncate'
+          }
         >
-          {props.infoButtonIcon || (
-            <IoMdInformationCircle className="w-5 h-5" />
-          )}
-        </button>
-      )}
-      <hr className="border-t border-gray-300 my-1" />
+          {props.title}
+        </p>
+
+        {props.infoButton && (
+          <button
+            onClick={props.onInfoClick}
+            className="text-emerald-400 hover:text-emerald-300"
+          >
+            {props.infoButtonIcon || (
+              <IoMdInformationCircle className="w-3.5 h-3.5" />
+            )}
+          </button>
+        )}
+      </div>
+
       {props.isLoading ? (
-        <div className="animate-pulse bg-gray-200/20 h-8 rounded-lg"></div>
+        <div className="animate-pulse bg-gray-200/20 h-5 w-10 mx-auto rounded" />
       ) : (
         <p
           className={
             props.classNames?.content ||
-            'text-emerald-400 text-center font-bold text-lg m-0 transition-colors duration-300'
+            'text-emerald-400 text-center font-bold text-base leading-5 m-0'
           }
         >
           {props.content}

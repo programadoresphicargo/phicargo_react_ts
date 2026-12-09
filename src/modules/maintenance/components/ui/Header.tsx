@@ -59,30 +59,31 @@ const Header = (props: Props) => {
   }, [isFetchingRegisters, registers]);
 
   return (
+
     <HeaderBase backRoute="">
-      <div className="mx-8">
-        <h1 className="m-0 p-0 text-xl text-gray-100 font-bold">
+      <div className="mx-5 shrink-0">
+        <h1 className="m-0 text-lg text-gray-100 font-bold">
           Reporte de Mantenimiento
         </h1>
-        <p className="my-1 text-sm text-gray-300">
+        <p className="my-0.5 text-xs text-gray-300">
           Información sobre el estado de los {type} en mantenimiento.
         </p>
       </div>
 
-      <div className="flex gap-2 flex-1">
+      <div className="flex gap-1.5 flex-1 min-w-0">
         <IndicatorCard
           title="Veracruz"
-          content={branchCount?.veracruz || 0}
+          content={branchCount.veracruz}
           isLoading={isFetchingRegisters}
         />
         <IndicatorCard
           title="Manzanillo"
-          content={branchCount?.manzanillo || 0}
+          content={branchCount.manzanillo}
           isLoading={isFetchingRegisters}
         />
         <IndicatorCard
           title="México"
-          content={branchCount?.mexico || 0}
+          content={branchCount.mexico}
           isLoading={isFetchingRegisters}
         />
         <IndicatorCard
