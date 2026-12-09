@@ -3,19 +3,20 @@ import {
   MaterialReactTable,
   useMaterialReactTable,
 } from 'material-react-table';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Box } from '@mui/material';
 import { Button } from "@heroui/react";
-import odooApi from '@/api/odoo-api';
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
 import { Chip } from '@heroui/react';
-import DescuentoForm from './components/descuentoForm';
-import { Descuento } from './type/descuento.types';
+import DescuentoForm from '../components/descuentoForm';
+import { Descuento } from '../type/descuento.types';
+import { useDescuentos } from '../hooks/useDescuentos';
 
 const Descuentos = ({ }) => {
 
   const [open, setOpen] = React.useState(false);
   const [id_descuento, setDescuento] = React.useState<number | null>(null);
+  const { data = [], isFetching, refetch } = useDescuentos();
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -24,26 +25,11 @@ const Descuentos = ({ }) => {
   const handleClose = () => {
     setOpen(false);
     setDescuento(null);
-    fetchData();
-  };
-
-  const [data, setData] = useState<Descuento[]>([]);
-  const [isLoading, setLoading] = useState(false);
-
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const response = await odooApi.get('/descuentos/');
-      setData(response.data);
-      setLoading(false);
-    } catch (error) {
-      setLoading(false);
-      console.error('Error al obtener los datos:', error);
-    }
+    refetch();
   };
 
   useEffect(() => {
-    fetchData();
+    refetch();
   }, [open]);
 
   const columns = useMemo(
@@ -134,7 +120,7 @@ const Descuentos = ({ }) => {
     localization: MRT_Localization_ES,
     positionToolbarAlertBanner: "bottom",
     enableFilters: true,
-    state: { showProgressBars: isLoading },
+    state: { showProgressBars: isFetching },
     enableColumnPinning: true,
     enableStickyHeader: true,
     columnResizeMode: "onEnd",
@@ -202,16 +188,12 @@ const Descuentos = ({ }) => {
         </h1>
         <DescuentoForm open={open} handleClose={handleClose} id_descuento={id_descuento}></DescuentoForm>
         <Button color='primary' className='text-white' onPress={() => handleClickOpen()} radius='md' size='sm'><i className="bi bi-plus-circle"></i> Nuevo</Button>
-        <Button color='success' className='text-white' onPress={() => fetchData()} radius='md' size='sm'><i className="bi bi-arrow-clockwise"></i> Refrescar</Button>
+        <Button color='success' className='text-white' onPress={() => refetch()} radius='md' size='sm'><i className="bi bi-arrow-clockwise"></i> Refrescar</Button>
       </Box>
     ),
   });
 
-  return (
-    <>
-      <MaterialReactTable table={table} />
-    </>
-  );
+  return (<MaterialReactTable table={table} />);
 
 };
 
