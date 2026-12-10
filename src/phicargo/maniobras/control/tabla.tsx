@@ -1,10 +1,11 @@
 import { Button, Chip } from "@heroui/react";
 import {
   MRT_Cell,
+  MRT_ColumnDef,
   MaterialReactTable,
   useMaterialReactTable,
 } from 'material-react-table';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import AppBar from '@mui/material/AppBar';
 import { Box } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
@@ -19,24 +20,16 @@ import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import { User } from "@heroui/react";
 import { exportToCSV } from '../../utils/export';
-import odooApi from '@/api/odoo-api';
 import { DateRangePicker, TransitionProps } from 'rsuite';
 import { Checkbox } from "@heroui/react";
+import { Maniobra } from "../types/type";
+import { useManiobras } from "../hooks/useManiobras";
+import { ESTADOS_CON_FECHA } from "../services/maniobrasService";
 
-type Params = {
-  estado: string;
-  fecha_inicio?: string;
-  fecha_fin?: string;
-};
-
-type Maniobra = {
-  id_maniobra: number;
-  tipo_maniobra: string;
-  fecha_registro: string;
-  ultimo_estatus: string | null;
-  usuario_ultimo_estatus: string;
-  fecha_ultimo_estatus: string;
-};
+const tipo_maniobra = [
+  { tipo: 'retiro', label: "Retiro" },
+  { tipo: 'ingreso', label: "Ingreso" },
+];
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {
@@ -55,21 +48,7 @@ const Maniobras: React.FC<ManiobrasProps> = ({
   estado_maniobra
 }) => {
 
-  const tipo_maniobra = [
-    { tipo: 'retiro', label: "Retiro" },
-    { tipo: 'ingreso', label: "Ingreso" },
-  ];
-
-  const ESTADOS_CON_FECHA = [
-    'borrador',
-    'finalizada',
-    'cancelada',
-  ];
-
-  const [filteredData, setFilteredData] = useState<Maniobra[]>([]);
   const [selectedManiobras, setSelectedManiobras] = useState<string[]>([]);
-  const [data, setData] = useState<Maniobra[]>([]);
-  const [isLoading, setLoading] = useState(false);
   const [modalShow, setModalShow] = useState(false);
   const [id_maniobra, setIDManiobra] = useState<number | null>(null);
   const [dataCP, setDataCP] = useState({});
@@ -78,6 +57,7 @@ const Maniobras: React.FC<ManiobrasProps> = ({
   const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
   const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
   const [range, setRange] = useState<[Date, Date] | null>([firstDay, lastDay]);
+  const { data = [], isFetching, refetch } = useManiobras(range, estado_maniobra);
 
   const handleShowModal = (id_maniobra: number, data: Maniobra) => {
     setModalShow(true);
@@ -87,51 +67,18 @@ const Maniobras: React.FC<ManiobrasProps> = ({
 
   const handleCloseModal = () => {
     setModalShow(false);
-    fetchData();
+    refetch();
   };
 
-  const fetchData = async () => {
-    try {
-      if (!range) return;
+  const filteredData = useMemo(() => {
+    if (selectedManiobras.length === 0) return data;
 
-      setLoading(true);
-
-      const params: Params = {
-        estado: estado_maniobra,
-      };
-
-      if (ESTADOS_CON_FECHA.includes(estado_maniobra)) {
-        params.fecha_inicio = range[0].toISOString().split('T')[0];
-        params.fecha_fin = range[1].toISOString().split('T')[0];
-      }
-
-      const response = await odooApi.get('/maniobras/estado/', { params });
-      setData(response.data);
-
-      setLoading(false);
-    } catch (error) {
-      console.error('Error al obtener los datos:', error);
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, [range, estado_maniobra]);
-
-  useEffect(() => {
-    if (selectedManiobras.length === 0) {
-      setFilteredData(data);
-    } else {
-      setFilteredData(
-        data.filter(item =>
-          selectedManiobras.includes(item.tipo_maniobra)
-        )
-      );
-    }
+    return data.filter(item =>
+      selectedManiobras.includes(item.tipo_maniobra)
+    );
   }, [data, selectedManiobras]);
 
-  const columns = useMemo(
+  const columns = useMemo<MRT_ColumnDef<Maniobra>[]>(
     () => [
       {
         accessorKey: 'id_maniobra',
@@ -298,7 +245,7 @@ const Maniobras: React.FC<ManiobrasProps> = ({
     enableGlobalFilter: true,
     enableFilters: true,
     localization: MRT_Localization_ES,
-    state: { showProgressBars: isLoading },
+    state: { showProgressBars: isFetching },
     enableColumnPinning: true,
     enableStickyHeader: true,
     columnResizeMode: "onEnd",
@@ -345,7 +292,7 @@ const Maniobras: React.FC<ManiobrasProps> = ({
         fontFamily: 'Inter',
         fontWeight: 'normal',
         fontSize: '12px',
-        padding:'2px 8px'
+        padding: '2px 8px'
       },
     }),
     renderTopToolbarCustomActions: () => (
@@ -364,7 +311,7 @@ const Maniobras: React.FC<ManiobrasProps> = ({
             onChange={setRange}
             format="yyyy-MM-dd"
             placeholder="Selecciona un rango de fechas"
-            loading={isLoading}
+            loading={isFetching}
           />
         )}
         <ul>
@@ -385,9 +332,9 @@ const Maniobras: React.FC<ManiobrasProps> = ({
             </li>
           ))}
         </ul>
-        <Button color="primary" isLoading={isLoading} onPress={() => fetchData()} startContent={<i className="bi bi-arrow-clockwise"></i>} size="sm" radius="md">Refrescar</Button>
-        <Button color="secondary" isLoading={isLoading} onPress={() => handleClickOpen()} className='text-white' startContent={<i className="bi bi-send-plus"></i>} size="sm" radius="md">Envio masivo</Button>
-        <Button color='success' isLoading={isLoading} className='text-white' startContent={<i className="bi bi-file-earmark-excel"></i>} onPress={() => exportToCSV(filteredData, columns, `maniobras ${estado_maniobra}.csv`)} size="sm" radius="md">Exportar</Button>
+        <Button color="primary" isLoading={isFetching} onPress={() => refetch()} startContent={<i className="bi bi-arrow-clockwise"></i>} size="sm" radius="md">Refrescar</Button>
+        <Button color="secondary" isLoading={isFetching} onPress={() => handleClickOpen()} className='text-white' startContent={<i className="bi bi-send-plus"></i>} size="sm" radius="md">Envio masivo</Button>
+        <Button color='success' isLoading={isFetching} className='text-white' startContent={<i className="bi bi-file-earmark-excel"></i>} onPress={() => exportToCSV(filteredData, columns, `maniobras ${estado_maniobra}.csv`)} size="sm" radius="md">Exportar</Button>
       </Box >
     ),
   });
