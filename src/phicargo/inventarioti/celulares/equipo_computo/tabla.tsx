@@ -41,6 +41,7 @@ const EquipoTI = ({ active }: { active: boolean }) => {
     const columns = useMemo(
         () => [
             { accessorKey: 'id_ec', header: 'ID' },
+            { accessorKey: 'empresa', header: 'Empresa' },
             { accessorKey: 'sucursal', header: 'Sucursal' },
             { accessorKey: 'nombre', header: 'Nombre del equipo' },
             { accessorKey: 'marca', header: 'Marca' },
