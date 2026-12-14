@@ -138,7 +138,7 @@ const Cuentas = () => {
     },
     muiTableContainerProps: {
       sx: {
-        maxHeight: 'calc(100vh - 200px)',
+        maxHeight: 'calc(100vh - 190px)',
       },
     },
     muiTableBodyCellProps: ({ row }) => {
@@ -169,11 +169,11 @@ const Cuentas = () => {
         <div className="flex w-full flex-col gap-4">
           <div className="flex w-full flex-wrap md:flex-nowrap mb-6 md:mb-0 gap-4">
             <h1
-              className="tracking-tight font-semibold lg:text-3xl bg-gradient-to-r from-[#0b2149] to-[#002887] text-transparent bg-clip-text"
+              className="tracking-tight font-semibold lg:text-2xl bg-gradient-to-r from-[#0b2149] to-[#002887] text-transparent bg-clip-text"
             >
               Registro de cuentas
             </h1>
-            <Button color='primary' onPress={handleClickOpen} radius="full">Nueva</Button>
+            <Button color='primary' onPress={handleClickOpen} radius="md" size="sm">Nueva</Button>
           </div>
         </div>
       </Box>
