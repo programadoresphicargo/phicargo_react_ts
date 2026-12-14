@@ -321,7 +321,7 @@ const SaldosTable = () => {
     }),
     muiTableContainerProps: {
       sx: {
-        maxHeight: 'calc(100vh - 235px)',
+        maxHeight: 'calc(100vh - 210px)',
       },
     },
     renderTopToolbarCustomActions: () => (
@@ -337,18 +337,19 @@ const SaldosTable = () => {
           <div className="flex w-full flex-wrap md:flex-nowrap mb-6 md:mb-0 gap-4">
 
             <h1
-              className="tracking-tight font-semibold lg:text-3xl bg-gradient-to-r from-[#0b2149] to-[#002887] text-transparent bg-clip-text"
+              className="whitespace-nowrap tracking-tight font-semibold lg:text-2xl bg-gradient-to-r from-[#0b2149] to-[#002887] text-transparent bg-clip-text"
             >
               Reporte de saldos
             </h1>
 
             <DatePicker
+              size="sm"
               className="max-w-[284px]"
               label="Fecha"
               value={value}
               onChange={setValue}
             />
-            <h1 className='text-primary'>Fecha saldo anterior: {fechaAnterior || 'N/A'}</h1>
+            <h1 className='text-primary whitespace-nowrap'>Fecha saldo anterior: {fechaAnterior || 'N/A'}</h1>
           </div>
         </div>
 
