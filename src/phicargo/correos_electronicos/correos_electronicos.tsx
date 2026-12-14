@@ -10,6 +10,7 @@ import FormularioCorreoGeneral from './form';
 import odooApi from '@/api/odoo-api';
 import CustomNavbar from '@/pages/CustomNavbar';
 import { CorreoCliente } from '../viajes/correos/correos_electronicos';
+import { MRT_Localization_ES } from 'material-react-table/locales/es';
 
 const CorreosElectronicos = () => {
 
@@ -87,6 +88,7 @@ const CorreosElectronicos = () => {
     enableGlobalFilter: true,
     enableFilters: true,
     state: { showProgressBars: isLoading },
+    localization: MRT_Localization_ES,
     enableColumnPinning: true,
     enableStickyHeader: true,
     columnResizeMode: "onEnd",
@@ -119,16 +121,25 @@ const CorreosElectronicos = () => {
         fontSize: '14px',
       },
     },
-    muiTableBodyCellProps: {
-      sx: {
-        fontFamily: 'Inter',
-        fontWeight: 'normal',
-        fontSize: '12px',
-      },
+    muiTableBodyCellProps: ({ row }) => {
+      return {
+        sx: {
+          backgroundColor: row.subRows?.length
+            ? '#0456cf'
+            : row.index % 2 === 0
+              ? '#FFFFFF'
+              : '#F8F9FA',
+          color: row.subRows?.length ? '#FFFFFF' : '#000000',
+          fontFamily: 'Inter',
+          fontWeight: 'normal',
+          fontSize: '12px',
+          padding: '4px 8px'
+        },
+      };
     },
     muiTableContainerProps: {
       sx: {
-        maxHeight: 'calc(100vh - 200px)',
+        maxHeight: 'calc(100vh - 190px)',
       },
     },
     renderTopToolbarCustomActions: () => (
@@ -142,10 +153,12 @@ const CorreosElectronicos = () => {
       >
         Correos electronicos
         <Button
-          radius='full'
+          radius='md'
+          size='sm'
           color='primary'
           onPress={() => fetchData()}
-        >Recargar</Button>
+        >Recargar
+        </Button>
       </Box>
     ),
   });
