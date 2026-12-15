@@ -27,6 +27,8 @@ export interface ComplaintBase {
   elaboroId: number | null;
   revisoId: number | null;
   autorizoId: number | null;
+  id_folio: number | null;
+  requisito: string | null;
 }
 
 export type ComplaintUpdate = Partial<ComplaintBase> & {

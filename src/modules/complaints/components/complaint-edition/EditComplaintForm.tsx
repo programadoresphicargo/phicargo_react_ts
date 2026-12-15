@@ -3,7 +3,7 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import { DatePickerElement } from 'react-hook-form-mui/date-pickers';
 import { useCreateComplaintMutation, useUpdateComplaintMutation } from '../../hooks/mutations';
 import { Button, Link } from '@heroui/react';
-import { AutocompleteInput, TextInput, TextareaInput } from '@/components/inputs';
+import { AutocompleteInput, NumberInput, TextInput, TextareaInput } from '@/components/inputs';
 import dayjs from 'dayjs';
 import { ContactsSearchInputMatch } from '@/modules/contacts/components/inputs/ContactsSearchInputMatch';
 import { UpdateComplaintStatus } from './UpdateComplaintStatus';
@@ -164,6 +164,8 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
 
+              <NumberInput control={control} name='id_folio' label="Folio de seguimiento"></NumberInput>
+
               <DatePickerElement
                 control={control}
                 name="complaintDate"
@@ -172,12 +174,20 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                 inputProps={{ size: 'small' }}
               />
 
+              <DatePickerElement
+                control={control}
+                name="responseDate"
+                label="Fecha de cierre"
+                disabled={isDisabled}
+                disablePast
+                inputProps={{ size: 'small' }}
+              />
+
               <AutocompleteInput
                 control={control}
                 name="phicargoCompany"
                 label="Empresa"
                 size="sm"
-                variant="faded"
                 rules={{ required: "Obligatorio" }}
                 isDisabled={isDisabled}
                 items={[
@@ -191,7 +201,6 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                 name="origin"
                 label="Origen"
                 size="sm"
-                variant="faded"
                 isDisabled={isDisabled}
                 rules={{ required: "Obligatorio" }}
                 items={[
@@ -201,6 +210,16 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                   { key: 'INCUMPLIMIENTO DE PROCESO', value: 'INCUMPLIMIENTO DE PROCESO' },
                   { key: 'INDICADOR', value: 'INDICADOR' },
                 ]}
+              />
+
+              <TextInput
+                control={control}
+                name="requisito"
+                label="Requisito"
+                size="sm"
+                variant="flat"
+                rules={{ required: "Obligatorio" }}
+                isDisabled={isDisabled}
               />
 
               <div className="md:col-span-2 xl:col-span-3">
@@ -244,11 +263,11 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                 label="Descripción de la queja"
                 size="sm"
                 rules={{ required: "Obligatorio" }}
-                variant="faded"
                 isDisabled={isDisabled}
               />
 
             </div>
+
           </section>
 
 
@@ -277,6 +296,7 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                 name="responsible"
                 label="Responsable"
                 size="sm"
+                variant="flat"
                 rules={{ required: "Obligatorio" }}
                 isDisabled={isDisabled}
               />
@@ -286,6 +306,7 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                 name="area"
                 label="Área"
                 size="sm"
+                variant="flat"
                 rules={{ required: "Obligatorio" }}
                 isDisabled={isDisabled}
               />
@@ -320,19 +341,9 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                   name="response"
                   label="Respuesta"
                   size="sm"
-                  variant="faded"
                   isDisabled={isDisabled}
                 />
               </div>
-
-              <DatePickerElement
-                control={control}
-                name="responseDate"
-                label="Fecha de respuesta"
-                disabled={isDisabled}
-                disablePast
-                inputProps={{ size: 'small' }}
-              />
 
             </div>
           </section>
@@ -362,7 +373,6 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                 control={control}
                 name="elaboroId"
                 label="Elaboró"
-                variant="faded"
                 isDisabled={isDisabled}
               />
 
@@ -370,7 +380,6 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                 control={control}
                 name="revisoId"
                 label="Revisó"
-                variant="faded"
                 isDisabled={isDisabled}
               />
 
@@ -378,7 +387,6 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                 control={control}
                 name="autorizoId"
                 label="Autorizó"
-                variant="faded"
                 isDisabled={isDisabled}
               />
 
@@ -409,7 +417,9 @@ const transformComplaintToComplaintUpdate = (
   customerId: complaint?.customer?.id ?? null,
   elaboroId: complaint.elaboroId,
   revisoId: complaint.revisoId,
-  autorizoId: complaint.autorizoId
+  autorizoId: complaint.autorizoId,
+  id_folio: complaint.id_folio,
+  requisito: complaint.requisito
 });
 
 const initialFormState: ComplaintForm = {
@@ -428,4 +438,6 @@ const initialFormState: ComplaintForm = {
   elaboroId: null,
   revisoId: null,
   autorizoId: null,
+  id_folio: null,
+  requisito: null,
 };

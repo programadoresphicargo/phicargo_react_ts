@@ -38,10 +38,6 @@ export const useComplaintsColumns = () => {
         header: 'Área',
       },
       {
-        accessorKey: 'complaintType',
-        header: 'Tipo de Queja',
-      },
-      {
         accessorKey: 'origin',
         header: 'Origen',
       },

@@ -22,6 +22,8 @@ export interface ComplaintBaseApi {
   elaboro_id: number | null;
   reviso_id: number | null;
   autorizo_id: number | null;
+  id_folio: number | null;
+  requisito: string | null;
 }
 
 export interface ComplaintCreateApi extends ComplaintBaseApi {

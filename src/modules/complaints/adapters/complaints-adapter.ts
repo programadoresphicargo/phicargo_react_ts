@@ -33,7 +33,9 @@ export class ComplaintsAdapter {
       customerId: data.customer_id,
       elaboroId: data.elaboro_id,
       revisoId: data.reviso_id,
-      autorizoId: data.autorizo_id
+      autorizoId: data.autorizo_id,
+      id_folio: data.id_folio,
+      requisito: data.requisito
     };
   }
 
@@ -55,7 +57,9 @@ export class ComplaintsAdapter {
       complaint_date: data.complaintDate.format('YYYY-MM-DD'),
       elaboro_id: data.elaboroId,
       reviso_id: data.revisoId,
-      autorizo_id: data.autorizoId
+      autorizo_id: data.autorizoId,
+      id_folio: data.id_folio,
+      requisito: data.requisito
     };
   }
 
@@ -104,6 +108,8 @@ export class ComplaintsAdapter {
     complaint.elaboro_id = data.elaboroId;
     complaint.reviso_id = data.revisoId;
     complaint.autorizo_id = data.autorizoId;
+    complaint.id_folio = data.id_folio;
+    complaint.requisito = data.requisito;
 
     return complaint;
   }
