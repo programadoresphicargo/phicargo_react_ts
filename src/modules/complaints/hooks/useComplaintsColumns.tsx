@@ -1,4 +1,4 @@
-import { complaintPriority, complaintStatus } from '../utilities';
+import { complaintStatus } from '../utilities';
 
 import { Chip } from '@mui/material';
 import type { Complaint } from '../models';
@@ -54,20 +54,6 @@ export const useComplaintsColumns = () => {
             <Chip
               label={complaintStatus.getLabel(status)}
               color={complaintStatus.getColor(status)}
-              size="small"
-            />
-          );
-        },
-      },
-      {
-        accessorKey: 'priority',
-        header: 'Prioridad',
-        Cell: ({ row }) => {
-          const value = row.original.priority;
-          return (
-            <Chip
-              label={complaintPriority.getLabel(value)}
-              color={complaintPriority.getColor(value)}
               size="small"
             />
           );
