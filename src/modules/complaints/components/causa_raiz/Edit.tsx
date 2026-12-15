@@ -80,7 +80,7 @@ export const EditComplaintCausaRaiz = ({ complaint }: Props) => {
     {isLoading && <LoadingSpinner />}
 
     <div className="mb-3 flex gap-3">
-     <Button onPress={() => append('')} radius='full' color="primary" isDisabled={isDisabled}>
+     <Button onPress={() => append('')} radius='md' color="primary" isDisabled={isDisabled} size='sm'>
       Agregar porqué
      </Button>
 

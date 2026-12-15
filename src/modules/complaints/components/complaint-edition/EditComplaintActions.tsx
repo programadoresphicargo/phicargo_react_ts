@@ -76,7 +76,8 @@ export const EditComplaintActions = ({ complaint, type }: Props) => {
           <Button
             color="success"
             className='text-white'
-            radius="full"
+            radius="md"
+            size="sm"
             isDisabled={isDisabled}
             onPress={() => {
               reset(initialForm);
@@ -101,7 +102,7 @@ export const EditComplaintActions = ({ complaint, type }: Props) => {
               key={action.id}
               onClick={() => {
                 if (isDisabled) return;
-                
+
                 reset({
                   id: action.id,
                   actionPlan: action.actionPlan,

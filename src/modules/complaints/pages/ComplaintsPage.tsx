@@ -15,10 +15,10 @@ const dialogProps: DialogProps = {
   slots: {
     transition: MuiTransition,
   },
-  fullScreen: true,
   disableEnforceFocus: true,
   disableScrollLock: true,
   open: true,
+  maxWidth: "lg",
 };
 
 const ComplaintsPage = () => {

@@ -32,13 +32,14 @@ export const EditComplaint = ({ onClose, id }: Props) => {
           padding: '10px 15px',
           color: 'white',
           background: 'linear-gradient(90deg, #0b2149, #002887)',
+          fontFamily: 'Inter'
         }}
       >
         {complaint?.id && (
           `Editar No Conformidad #${complaint.id}`
         )}
         <Box sx={{ display: 'flex', gap: '1rem' }}>
-          <Button onPress={() => onClose()} radius='full' size='sm' color='primary'>Cerrar</Button>
+          <Button onPress={() => onClose()} radius='md' size='sm' color='primary'>Cerrar</Button>
         </Box>
       </DialogTitle>
       <DialogContent>
@@ -48,7 +49,7 @@ export const EditComplaint = ({ onClose, id }: Props) => {
         )}
 
         <section className="flex w-full flex-col mt-5">
-          <Tabs aria-label="Options" color='primary' radius='full' size="lg">
+          <Tabs aria-label="Options" color='primary' radius='md' size="sm">
             <Tab key="1" title="Información">
               <EditComplaintForm complaint={complaint ?? null} onClose={onClose} />
             </Tab>
