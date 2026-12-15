@@ -36,7 +36,7 @@ const ComplaintsPage = () => {
     isLoading,
     refetchFn: refetch,
     tableId: 'complaints-table',
-    containerHeight: 'calc(100vh - 270px)',
+    containerHeight: 'calc(100vh - 240px)',
     showColumnFilters: true,
     columnFilterDisplayMode: "subheader",
     initialState: {
@@ -47,7 +47,7 @@ const ComplaintsPage = () => {
         color='primary'
         size="sm"
         onPress={() => table.setCreatingRow(true)}
-        radius='full'
+        radius='md'
       >
         Nuevo
       </Button>
