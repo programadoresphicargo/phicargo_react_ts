@@ -1,19 +1,16 @@
 import type { Complaint, ComplaintForm } from '../../models';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { DatePickerElement } from 'react-hook-form-mui/date-pickers';
-import { AutocompleteElement, RadioButtonGroup } from 'react-hook-form-mui';
 import { useCreateComplaintMutation, useUpdateComplaintMutation } from '../../hooks/mutations';
 import { Button, Link } from '@heroui/react';
 import { AutocompleteInput, TextInput, TextareaInput } from '@/components/inputs';
-import Grid2 from '@mui/material/Grid2';
-import { Box, Typography } from '@mui/material';
-import { COMPLAINT_TYPES } from '../../utilities';
 import dayjs from 'dayjs';
 import { ContactsSearchInputMatch } from '@/modules/contacts/components/inputs/ContactsSearchInputMatch';
 import { UpdateComplaintStatus } from './UpdateComplaintStatus';
 import { useEffect, useState } from 'react';
 import { SelectEmpleado } from '@/phicargo/descuentos/components/select_empleados';
 import { OpenArchive } from '@/phicargo/utils/functions';
+import { ClipboardList, FileText, MessageSquareText, Stamp, Users } from 'lucide-react';
 
 
 interface Props {
@@ -98,9 +95,10 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
           {!complaint && (
             <Button
               color="success"
+              size='sm'
               isLoading={isCreating}
               onPress={() => handleSubmit(onSubmitCreate)()}
-              radius="full"
+              radius="md"
               className="text-white"
             >Registrar
             </Button>
@@ -111,7 +109,8 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                 color="primary"
                 isLoading={isUpdating}
                 onPress={() => handleSubmit(onSubmitUpdate)()}
-                radius="full"
+                radius="md"
+                size="sm"
               >Guardar
               </Button>
               {(complaint.status == "open" || complaint.status == "in_process") && (
@@ -119,7 +118,8 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                   color="danger"
                   isLoading={isUpdating}
                   onPress={() => setItemToUpdate(complaint)}
-                  radius="full"
+                  radius="md"
+                  size="sm"
                 >Cambiar estado {complaint.status}
                 </Button>
               )}
@@ -134,208 +134,267 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
               color="success"
               onPress={() => OpenArchive(`/complaints/format/${complaint.id}`)}
               variant="solid"
-              radius="full"
+              radius="md"
+              size='sm'
             >
               Exportar
             </Button>
           )}
         </div>
 
-        <form className="grid grid-cols-3 gap-4 mt-6">
+        <form className="mt-6 space-y-8">
 
-          <DatePickerElement
-            control={control}
-            name="complaintDate"
-            label="Fecha"
-            disabled={isDisabled}
-            inputProps={{
-              size: 'small',
-            }}
-          />
+          {/* 01. Datos de la queja */}
+          <section className="space-y-4">
 
-          <AutocompleteInput
-            control={control}
-            name="phicargoCompany"
-            label="Compañía"
-            size="sm"
-            variant="faded"
-            rules={{ required: "Obligatorio" }}
-            isDisabled={isDisabled}
-            items={[
-              { key: 'TRANSPORTES BELCHEZ', value: 'TRANSPORTES BELCHEZ' },
-              { key: 'TANKCONTAINER', value: 'TANKCONTAINER' },
-              { key: 'SERVICONTAINER', value: 'SERVICONTAINER' },
-            ]}
-          />
+            <div className="flex items-center gap-3 border-b border-default-200 pb-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary">
+                <ClipboardList size={19} />
+              </div>
 
-          <AutocompleteInput
-            control={control}
-            name="origin"
-            label="Origen"
-            variant='faded'
-            size="sm"
-            isDisabled={isDisabled}
-            rules={{ required: "Obligatorio" }}
-            items={[
-              { key: 'QUEJA DE CLIENTE', value: 'QUEJA DE CLIENTE' },
-              { key: 'AUDITORÍA INTERNA', value: 'AUDITORÍA INTERNA' },
-              { key: 'AUDITORÍA EXTERNA', value: 'AUDITORÍA EXTERNA' },
-              {
-                key: 'INCUMPLIMIENTO DE PROCESO',
-                value: 'INCUMPLIMIENTO DE PROCESO',
-              },
-              { key: 'INDICADOR', value: 'INDICADOR' },
-            ]}
-          />
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Datos de la queja
+                </h3>
+                <p className="text-xs text-default-500">
+                  Información general del registro
+                </p>
+              </div>
+            </div>
 
-          <ContactsSearchInputMatch
-            control={control}
-            name="customerId"
-            label="Cliente"
-            placeholder="Buscar cliente..."
-            initialInputValue={complaint?.customer?.name}
-            disabled={isDisabled}
-          />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
 
-          <AutocompleteElement
-            control={control}
-            name="complaintType"
-            label="Tipo de Queja"
-            required
-            matchId
-            options={COMPLAINT_TYPES}
-            autocompleteProps={{
-              size: 'small',
-              disabled: isDisabled,
-              getOptionKey: (option) => option.id,
-              renderOption: (props, option) => {
-                const { key, ...optionProps } = props;
-                return (
-                  <li key={key} {...optionProps}>
-                    <Grid2 container sx={{ alignItems: 'center' }}>
-                      <Grid2
-                        sx={{
-                          width: 'calc(100% - 44px)',
-                          wordWrap: 'break-word',
-                        }}
-                      >
-                        <Box component="span">{option.label}</Box>
-                        <Typography
-                          variant="body1"
-                          sx={{ color: 'text.secondary' }}
-                        >
-                          {option.description}
-                        </Typography>
-                      </Grid2>
-                    </Grid2>
-                  </li>
-                );
-              },
-            }}
-          />
+              <DatePickerElement
+                control={control}
+                name="complaintDate"
+                label="Fecha"
+                disabled={isDisabled}
+                inputProps={{ size: 'small' }}
+              />
 
-          <TextareaInput
-            control={control}
-            name="complaintDescription"
-            label="Descripción"
-            size="sm"
-            rules={{ required: "Obligatorio" }}
-            variant="faded"
-            isDisabled={isDisabled}
-          />
+              <AutocompleteInput
+                control={control}
+                name="phicargoCompany"
+                label="Empresa"
+                size="sm"
+                variant="faded"
+                rules={{ required: "Obligatorio" }}
+                isDisabled={isDisabled}
+                items={[
+                  { key: 'TRANSPORTES BELCHEZ', value: 'TRANSPORTES BELCHEZ' },
+                  { key: 'SERVICONTAINER', value: 'SERVICONTAINER' },
+                ]}
+              />
 
-          <TextareaInput
-            control={control}
-            name="complaintSuggestion"
-            label="Sugerencia"
-            size="sm"
-            rules={{ required: "Obligatorio" }}
-            variant="faded"
-            isDisabled={isDisabled}
-          />
+              <AutocompleteInput
+                control={control}
+                name="origin"
+                label="Origen"
+                size="sm"
+                variant="faded"
+                isDisabled={isDisabled}
+                rules={{ required: "Obligatorio" }}
+                items={[
+                  { key: 'QUEJA DE CLIENTE', value: 'QUEJA DE CLIENTE' },
+                  { key: 'AUDITORÍA INTERNA', value: 'AUDITORÍA INTERNA' },
+                  { key: 'AUDITORÍA EXTERNA', value: 'AUDITORÍA EXTERNA' },
+                  { key: 'INCUMPLIMIENTO DE PROCESO', value: 'INCUMPLIMIENTO DE PROCESO' },
+                  { key: 'INDICADOR', value: 'INDICADOR' },
+                ]}
+              />
 
-          <TextInput
-            control={control}
-            name="responsible"
-            label="Responsable"
-            size="sm"
-            rules={{ required: "Obligatorio" }}
-            isDisabled={isDisabled}
-          />
+              <div className="md:col-span-2 xl:col-span-3">
+                <ContactsSearchInputMatch
+                  control={control}
+                  name="customerId"
+                  label="Cliente"
+                  placeholder="Buscar cliente..."
+                  initialInputValue={complaint?.customer?.name}
+                  disabled={isDisabled}
+                />
+              </div>
 
-          <TextInput
-            control={control}
-            name="area"
-            label="Área"
-            size="sm"
-            rules={{ required: "Obligatorio" }}
-            isDisabled={isDisabled}
-          />
+            </div>
+          </section>
 
-          <TextareaInput
-            control={control}
-            name="response"
-            label="Respuesta"
-            size="sm"
-            variant="faded"
-          />
 
-          <DatePickerElement
-            control={control}
-            name="responseDate"
-            label="Fecha de Respuesta"
-            disabled={isDisabled}
-            disablePast
-            inputProps={{
-              size: 'small',
-            }}
-          />
+          {/* 02. Descripción y sugerencia */}
+          <section className="space-y-4">
 
-          <RadioButtonGroup
-            control={control}
-            row
-            disabled={isDisabled}
-            name="priority"
-            label="Prioridad"
-            options={[
-              {
-                id: 'low',
-                label: 'Baja',
-              },
-              {
-                id: 'medium',
-                label: 'Media',
-              },
-              {
-                id: 'high',
-                label: 'Alta',
-              },
-            ]}
-          />
+            <div className="flex items-center gap-3 border-b border-default-200 pb-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary">
+                <FileText size={19} />
+              </div>
 
-          <SelectEmpleado
-            control={control}
-            name="elaboroId"
-            label="Elaboró"
-            variant="faded"
-            isDisabled={isDisabled}
-          />
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Descripción y propuesta
+                </h3>
+                <p className="text-xs text-default-500">
+                  Detalles de la situación y oportunidades de mejora
+                </p>
+              </div>
+            </div>
 
-          <SelectEmpleado
-            control={control}
-            name="revisoId"
-            label="Revisó"
-            variant="faded"
-            isDisabled={isDisabled}
-          />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
 
-          <SelectEmpleado
-            control={control}
-            name="autorizoId"
-            label="Autorizó"
-            variant="faded"
-            isDisabled={isDisabled}
-          />
+              <TextareaInput
+                control={control}
+                name="complaintDescription"
+                label="Descripción de la queja"
+                size="sm"
+                rules={{ required: "Obligatorio" }}
+                variant="faded"
+                isDisabled={isDisabled}
+              />
+
+              <TextareaInput
+                control={control}
+                name="complaintSuggestion"
+                label="Sugerencia de mejora"
+                size="sm"
+                rules={{ required: "Obligatorio" }}
+                variant="faded"
+                isDisabled={isDisabled}
+              />
+
+            </div>
+          </section>
+
+
+          {/* 03. Responsables */}
+          <section className="space-y-4">
+
+            <div className="flex items-center gap-3 border-b border-default-200 pb-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary">
+                <Users size={19} />
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Responsables
+                </h3>
+                <p className="text-xs text-default-500">
+                  Asignación del responsable y área involucrada
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+
+              <TextInput
+                control={control}
+                name="responsible"
+                label="Responsable"
+                size="sm"
+                rules={{ required: "Obligatorio" }}
+                isDisabled={isDisabled}
+              />
+
+              <TextInput
+                control={control}
+                name="area"
+                label="Área"
+                size="sm"
+                rules={{ required: "Obligatorio" }}
+                isDisabled={isDisabled}
+              />
+
+            </div>
+          </section>
+
+
+          {/* 04. Respuesta y seguimiento */}
+          <section className="space-y-4">
+
+            <div className="flex items-center gap-3 border-b border-default-200 pb-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary">
+                <MessageSquareText size={19} />
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Respuesta y seguimiento
+                </h3>
+                <p className="text-xs text-default-500">
+                  Registro de la respuesta proporcionada
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+
+              <div className="md:col-span-2">
+                <TextareaInput
+                  control={control}
+                  name="response"
+                  label="Respuesta"
+                  size="sm"
+                  variant="faded"
+                  isDisabled={isDisabled}
+                />
+              </div>
+
+              <DatePickerElement
+                control={control}
+                name="responseDate"
+                label="Fecha de respuesta"
+                disabled={isDisabled}
+                disablePast
+                inputProps={{ size: 'small' }}
+              />
+
+            </div>
+          </section>
+
+
+          {/* 05. Control y autorización */}
+          <section className="space-y-4">
+
+            <div className="flex items-center gap-3 border-b border-default-200 pb-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary">
+                <Stamp size={19} />
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Control y autorización
+                </h3>
+                <p className="text-xs text-default-500">
+                  Personal involucrado en la elaboración y aprobación
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+
+              <SelectEmpleado
+                control={control}
+                name="elaboroId"
+                label="Elaboró"
+                variant="faded"
+                isDisabled={isDisabled}
+              />
+
+              <SelectEmpleado
+                control={control}
+                name="revisoId"
+                label="Revisó"
+                variant="faded"
+                isDisabled={isDisabled}
+              />
+
+              <SelectEmpleado
+                control={control}
+                name="autorizoId"
+                label="Autorizó"
+                variant="faded"
+                isDisabled={isDisabled}
+              />
+
+            </div>
+          </section>
+
         </form>
       </section>
 
