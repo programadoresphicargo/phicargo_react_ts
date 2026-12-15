@@ -225,6 +225,7 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
               <div className="md:col-span-2 xl:col-span-3">
                 <ContactsSearchInputMatch
                   control={control}
+                  required
                   name="customerId"
                   label="Cliente"
                   placeholder="Buscar cliente..."
