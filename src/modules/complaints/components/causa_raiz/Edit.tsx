@@ -219,27 +219,6 @@ export const EditComplaintCausaRaiz = ({ complaint }: Props) => {
 
     </section>
 
-    {/* Acciones */}
-    {!isDisabled && fields.length > 0 && (
-     <>
-      <Divider />
-
-      <div className="flex justify-end">
-       <Button
-        color="primary"
-        radius="lg"
-        size="md"
-        className="font-medium"
-        onPress={() => handleSubmit(onSubmit)()}
-        isLoading={updateComplaintCausaRaizMutation.isPending}
-       >
-        <i className="bi bi-check2-circle text-base"></i>
-        Guardar análisis
-       </Button>
-      </div>
-     </>
-    )}
-
    </CardBody>
   </Card>
  );
