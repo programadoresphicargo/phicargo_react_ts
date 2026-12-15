@@ -248,16 +248,6 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                 isDisabled={isDisabled}
               />
 
-              <TextareaInput
-                control={control}
-                name="complaintSuggestion"
-                label="Sugerencia de mejora"
-                size="sm"
-                rules={{ required: "Obligatorio" }}
-                variant="faded"
-                isDisabled={isDisabled}
-              />
-
             </div>
           </section>
 
