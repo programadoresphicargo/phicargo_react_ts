@@ -1,7 +1,6 @@
 import { ComplaintActionCreate } from './complaint-actions-models';
 import type { Dayjs } from 'dayjs';
 import type { UserRead } from '@/modules/users-management/models';
-import { CausaRaizCreate } from './causa_raiz';
 
 interface Customer {
   id: number;
@@ -45,11 +44,20 @@ export interface IshikawaForm {
   causes: IshikawaCause[];
 }
 
+export interface CausaRaizPorque {
+  descripcion: string;
+}
+
+export interface CausaRaizForm {
+  descripcion: string;
+  porques: CausaRaizPorque[];
+}
+
 export interface ComplaintForm extends ComplaintBase {
   actions?: ComplaintActionCreate[];
-  causa_raiz?: CausaRaizCreate;
   status?: ComplaintStatus;
   ishikawa?: IshikawaForm | null;
+  causa_raiz: CausaRaizForm;
 }
 
 export interface Complaint extends ComplaintBase {

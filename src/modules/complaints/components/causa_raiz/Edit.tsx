@@ -1,74 +1,18 @@
-import { LoadingSpinner } from '@/components/ui';
-import type { Complaint } from '../../models';
-import { SubmitHandler, useFieldArray, useForm } from 'react-hook-form';
-import { useGetComplaintCausaRaizQuery } from '../../hooks/queries/useGetComplaintCausaRaizQuery';
-import { useUpdateComplaintCausaRaizMutation } from '../../hooks/mutations/useUpdateComplaintCausaRaizMutation';
-import { useEffect } from 'react';
+import type { ComplaintForm } from '../../models';
+import { Control, useFieldArray } from 'react-hook-form';
 import { TextInput, TextareaInput } from '@/components/inputs';
 import { Button, Card, CardBody, CardHeader, Divider } from '@heroui/react';
 
-interface CausaRaizForm {
- causa_raiz: {
-  descripcion: string;
-  porques: string[];
- };
+export interface Props {
+ control: Control<ComplaintForm>;
 }
 
-interface Props {
- complaint: Complaint;
-}
+export const EditComplaintCausaRaiz = ({ control }: Props) => {
 
-export const EditComplaintCausaRaiz = ({ complaint }: Props) => {
- console.log('HIJO', complaint?.id);
-
- const { control, handleSubmit, reset } = useForm<CausaRaizForm>({
-  defaultValues: {
-   causa_raiz: {
-    descripcion: '',
-    porques: [''],
-   },
-  },
+ const { fields, append, remove } = useFieldArray<ComplaintForm>({
+  control: control,
+  name: "causa_raiz.porques",
  });
-
- const { fields, append, remove } = useFieldArray({
-  control: control as any,
-  name: 'causa_raiz.porques',
- });
-
- const {
-  getComplaintCausaRaizQuery: { data, isLoading },
- } = useGetComplaintCausaRaizQuery(complaint.id);
-
- const { updateComplaintCausaRaizMutation } =
-  useUpdateComplaintCausaRaizMutation();
-
- const onSubmit: SubmitHandler<CausaRaizForm> = (formData) => {
-  if (updateComplaintCausaRaizMutation.isPending) return;
-
-  updateComplaintCausaRaizMutation.mutate(
-   {
-    id: complaint.id,
-    updatedItem: formData.causa_raiz,
-   },
-   {
-    onSuccess: () => {
-    },
-   },
-  );
- };
-
- useEffect(() => {
-  if (!data) return;
-
-  reset({
-   causa_raiz: {
-    descripcion: data.descripcion,
-    porques: data.porques, // 👈 aquí ya debe ser string[]
-   },
-  });
- }, [data, reset]);
-
- const isDisabled = (complaint.status !== "open" && complaint.status !== "in_process") ? true : false;
 
  return (
   <Card className="shadow-sm border border-default-200">
@@ -87,26 +31,11 @@ export const EditComplaintCausaRaiz = ({ complaint }: Props) => {
       </p>
      </div>
     </div>
-
-    <Button
-     color="success"
-     radius="lg"
-     size="md"
-     className="text-white"
-     onPress={() => handleSubmit(onSubmit)()}
-     isLoading={updateComplaintCausaRaizMutation.isPending}
-    >
-     <i className="bi bi-check2-circle text-base"></i>
-     Guardar análisis
-    </Button>
-
    </CardHeader>
 
    <Divider />
 
    <CardBody className="gap-6 p-5">
-
-    {isLoading && <LoadingSpinner />}
 
     {/* Descripción */}
     <section className="space-y-3">
@@ -125,7 +54,6 @@ export const EditComplaintCausaRaiz = ({ complaint }: Props) => {
       label="Descripción"
       rules={{ required: "Campo obligatorio" }}
       variant="faded"
-      isDisabled={isDisabled}
      />
     </section>
 
@@ -168,7 +96,6 @@ export const EditComplaintCausaRaiz = ({ complaint }: Props) => {
           label={`Por qué ${index + 1}`}
           size="sm"
           rules={{ required: "Campo obligatorio" }}
-          isDisabled={isDisabled}
          />
         </div>
 
@@ -180,7 +107,6 @@ export const EditComplaintCausaRaiz = ({ complaint }: Props) => {
          radius="lg"
          className="mt-1"
          onPress={() => remove(index)}
-         isDisabled={isDisabled}
          aria-label={`Eliminar por qué ${index + 1}`}
         >
          <i className="bi bi-trash3 text-base"></i>
@@ -204,18 +130,16 @@ export const EditComplaintCausaRaiz = ({ complaint }: Props) => {
 
      </div>
 
-     {!isDisabled && (
-      <Button
-       variant="flat"
-       color="primary"
-       size="sm"
-       radius="lg"
-       startContent={<i className="bi bi-plus-lg"></i>}
-       onPress={() => append('')}
-      >
-       Agregar porqué
-      </Button>
-     )}
+     <Button
+      variant="flat"
+      color="primary"
+      size="sm"
+      radius="lg"
+      startContent={<i className="bi bi-plus-lg"></i>}
+      onPress={() => append({ descripcion: "" })}
+     >
+      Agregar porqué
+     </Button>
 
     </section>
 

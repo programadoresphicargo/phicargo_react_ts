@@ -41,7 +41,11 @@ const initialFormState: ComplaintForm = {
   autorizo_id: null,
   id_folio: null,
   requisito: null,
-  ishikawa: null
+  ishikawa: null,
+  causa_raiz: {
+    descripcion: "",
+    porques: [],
+  },
 };
 
 export const EditComplaint = ({ onClose, id }: Props) => {
@@ -198,7 +202,7 @@ export const EditComplaint = ({ onClose, id }: Props) => {
             {complaint && (
               <>
                 <Tab key="2" title="Causa raíz">
-                  <EditComplaintCausaRaiz complaint={complaint} />
+                  <EditComplaintCausaRaiz control={control} />
                 </Tab>
                 <Tab key="3" title="Acciones inmediatas">
                   <EditComplaintActions complaint={complaint} type="accion inmediata" />
