@@ -10,6 +10,7 @@ import { EditComplaintForm } from './EditComplaintForm';
 import { EditComplaintCausaRaiz } from '../causa_raiz/Edit';
 import { Tab, Tabs } from '@heroui/react';
 import { useGetComplaintQuery } from '../../hooks/queries/useGetComplaintQuery';
+import { IshikawaFormComponent } from './IshikawaFormComponent';
 
 interface Props {
   id: number | null;
@@ -63,6 +64,9 @@ export const EditComplaint = ({ onClose, id }: Props) => {
                 </Tab>
                 <Tab key="4" title="Plan de acción">
                   <EditComplaintActions complaint={complaint} type="plan de accion" />
+                </Tab>
+                <Tab key="5" title="Ishikawa">
+                  <IshikawaFormComponent complaintId={complaint.id}></IshikawaFormComponent>
                 </Tab>
               </>
             )}
