@@ -2,7 +2,6 @@ import { complaintStatus } from '../utilities';
 
 import { Chip } from '@mui/material';
 import type { Complaint } from '../models';
-import type { Dayjs } from 'dayjs';
 import type { MRT_ColumnDef } from 'material-react-table';
 import { useMemo } from 'react';
 
@@ -17,7 +16,6 @@ export const useComplaintsColumns = () => {
       {
         accessorKey: 'complaint_date',
         header: 'Fecha',
-        Cell: ({ cell }) => cell.getValue<Dayjs>().format('DD/MM/YYYY'),
       },
       {
         accessorFn: (row) => row.customer?.name,

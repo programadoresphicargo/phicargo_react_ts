@@ -5,8 +5,8 @@ import type {
   ComplaintForm,
   ComplaintUpdate,
 } from '../models';
-import type { ComplaintActionApi, ComplaintApi } from '../models/api';
-import { ComplaintActionsAdapter, ComplaintsAdapter } from '../adapters';
+import type { ComplaintActionApi } from '../models/api';
+import { ComplaintActionsAdapter, } from '../adapters';
 
 import { AxiosError } from 'axios';
 import { ComplaintActionCreate } from '../models/complaint-actions-models';
@@ -19,8 +19,8 @@ import { ComplaintCausaRaizAdapter } from '../adapters/complaint-causa_raiz-adap
 export class ComplaintsService {
   static async getComplaints(): Promise<Complaint[]> {
     try {
-      const response = await odooApi.get<ComplaintApi[]>('/complaints');
-      return response.data.map(ComplaintsAdapter.toComplaint);
+      const response = await odooApi.get('/complaints');
+      return response.data;
     } catch (error) {
       console.error(error);
       if (error instanceof AxiosError) {
@@ -34,8 +34,8 @@ export class ComplaintsService {
 
   static async createComplaint(complaint: ComplaintForm): Promise<Complaint> {
     try {
-      const response = await odooApi.post<ComplaintApi>('/complaints', complaint);
-      return ComplaintsAdapter.toComplaint(response.data);
+      const response = await odooApi.post('/complaints', complaint);
+      return response.data;
     } catch (error) {
       console.error(error);
       if (error instanceof AxiosError) {
@@ -52,11 +52,11 @@ export class ComplaintsService {
     updatedItem,
   }: UpdatableItem<ComplaintUpdate>): Promise<Complaint> {
     try {
-      const response = await odooApi.patch<ComplaintApi>(
+      const response = await odooApi.patch(
         `/complaints/${id}`,
         updatedItem,
       );
-      return ComplaintsAdapter.toComplaint(response.data);
+      return response.data;
     } catch (error) {
       console.error(error);
       if (error instanceof AxiosError) {
@@ -72,10 +72,11 @@ export class ComplaintsService {
     complaintId: number,
   ): Promise<Complaint> {
     try {
-      const response = await odooApi.get<ComplaintApi>(
+      const response = await odooApi.get(
         `/complaints/${complaintId}`,
       );
-      return ComplaintsAdapter.toComplaint(response.data);
+      console.log(response.data);
+      return response.data;
     } catch (error) {
       console.error(error);
       if (error instanceof AxiosError) {
