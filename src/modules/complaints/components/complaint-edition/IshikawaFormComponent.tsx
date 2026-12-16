@@ -1,16 +1,16 @@
 
-import { useFieldArray, useForm } from "react-hook-form";
+import { Control, useFieldArray } from "react-hook-form";
 import {
   Button,
   Card,
   CardBody,
   CardHeader,
   Divider,
-  Textarea,
 } from "@heroui/react";
-import odooApi from "@/api/odoo-api";
-import { useEffect } from "react";
 import { TextareaInput } from "@/components/inputs";
+import { ComplaintForm } from "../../models";
+
+type IshikawaCategory = typeof ishikawaCategories[number]["key"];
 
 export const ishikawaCategories = [
   { key: "mano_obra", label: "Mano de obra", icon: "bi-people" },
@@ -21,65 +21,37 @@ export const ishikawaCategories = [
   { key: "medio_ambiente", label: "Medio ambiente", icon: "bi-cloud" },
 ] as const;
 
-export interface IshikawaCause {
-  category: string;
-  description: string;
+interface Props {
+  control: Control<ComplaintForm>;
 }
 
-export interface IshikawaForm {
-  problem_effect: string;
-  causes: IshikawaCause[];
-}
+export const IshikawaFormComponent = ({ control }: Props) => {
 
-export const IshikawaFormComponent = ({ complaintId }: { complaintId: number }) => {
-  const {
-    register,
+  const { fields, append, remove } = useFieldArray<
+    ComplaintForm,
+    "ishikawa.causes"
+  >({
     control,
-    handleSubmit,
-    reset,
-  } = useForm<IshikawaForm>({
-    defaultValues: {
-      problem_effect: "",
-      causes: [],
-    },
+    name: "ishikawa.causes",
   });
 
-  const onSubmit = async (data: IshikawaForm) => {
-    const response = await odooApi.post(`/complaints/${complaintId}/ishikawa/`, data);
-    console.log(response.data);
-  }
-
-  const getData = async () => {
-    const response = await odooApi.get(`/complaints/${complaintId}/ishikawa/`);
-    reset(response.data);
-  }
-
-  useEffect(() => {
-    getData();
-  }, [complaintId]);
-
-  const { fields, append, remove } = useFieldArray({
-    control,
-    name: "causes",
-  });
-
-  const addCause = (category: string) => {
+  const addCause = (category: IshikawaCategory) => {
     append({
       category,
       description: "",
     });
   };
 
-  const getCategoryCauses = (category: string) =>
+  const getCategoryCauses = (category: IshikawaCategory) =>
     fields
-      .map((field, index) => ({ ...field, index }))
+      .map((field, index) => ({
+        ...field,
+        index,
+      }))
       .filter((item) => item.category === category);
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4"
-    >
+    <>
       {/* Problema central */}
       <Card shadow="sm">
         <CardHeader className="flex flex-col items-start gap-1">
@@ -96,7 +68,7 @@ export const IshikawaFormComponent = ({ complaintId }: { complaintId: number }) 
         <CardBody>
           <TextareaInput
             control={control}
-            name="problem_effect"
+            name="ishikawa.problem_effect"
             label="Problema"
             placeholder="Ej. Entrega de mercancía con daños al cliente..."
             variant="bordered"
@@ -148,18 +120,11 @@ export const IshikawaFormComponent = ({ complaintId }: { complaintId: number }) 
                     className="rounded-md border border-default-200 p-3 flex flex-col gap-2"
                   >
                     <div className="flex items-start gap-2">
-                      <Textarea
-                        {...register(
-                          `causes.${cause.index}.description`,
-                          {
-                            required: "Describe la causa",
-                          }
-                        )}
-                        placeholder="Describe la causa..."
-                        variant="flat"
-                        minRows={2}
-                        size="sm"
-                      />
+                      <TextareaInput
+                        control={control}
+                        name={`ishikawa.causes.${cause.index}.description`}
+                        label="Descripcion"
+                        placeholder="Describe la causa..." />
 
                       <Button
                         isIconOnly
@@ -178,17 +143,6 @@ export const IshikawaFormComponent = ({ complaintId }: { complaintId: number }) 
           );
         })}
       </div>
-
-      {/* Guardar */}
-      <div className="flex justify-end">
-        <Button
-          color="primary"
-          type="submit"
-          onPress={() => handleSubmit(onSubmit)()}
-        >
-          Guardar análisis
-        </Button>
-      </div>
-    </form>
+    </>
   );
 };

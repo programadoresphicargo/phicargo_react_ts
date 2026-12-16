@@ -12,21 +12,21 @@ export type ComplaintStatus = 'open' | 'closed' | 'in_process' | 'resolved';
 export type ComplaintPriority = 'low' | 'medium' | 'high';
 
 export interface ComplaintBase {
-  phicargoCompany: string;
+  phicargo_company: string;
   responsible: string;
   area: string;
-  complaintType: string;
-  complaintDescription: string;
-  complaintSuggestion: string;
+  complaint_type: string;
+  complaint_description: string;
+  complaint_suggestion: string;
   priority: ComplaintPriority;
   response: string | null;
-  responseDate: Dayjs | null;
+  response_date: Dayjs | null;
   origin: string;
-  complaintDate: Dayjs;
-  customerId: number | null;
-  elaboroId: number | null;
-  revisoId: number | null;
-  autorizoId: number | null;
+  complaint_date: Dayjs;
+  customer_id: number | null;
+  elaboro_id: number | null;
+  reviso_id: number | null;
+  autorizo_id: number | null;
   id_folio: number | null;
   requisito: string | null;
 }
@@ -35,11 +35,21 @@ export type ComplaintUpdate = Partial<ComplaintBase> & {
   status?: ComplaintStatus;
 };
 
+export interface IshikawaCause {
+  category: string;
+  description: string;
+}
+
+export interface IshikawaForm {
+  problem_effect: string;
+  causes: IshikawaCause[];
+}
+
 export interface ComplaintForm extends ComplaintBase {
-  customerId: number | null;
   actions?: ComplaintActionCreate[];
   causa_raiz?: CausaRaizCreate;
   status?: ComplaintStatus;
+  ishikawa?: IshikawaForm | null;
 }
 
 export interface Complaint extends ComplaintBase {

@@ -48,7 +48,7 @@ export const EditComplaintForm = ({ control, complaint }: Props) => {
 
               <DatePickerElement
                 control={control}
-                name="complaintDate"
+                name="complaint_date"
                 label="Fecha"
                 disabled={isDisabled}
                 inputProps={{ size: 'small' }}
@@ -56,7 +56,7 @@ export const EditComplaintForm = ({ control, complaint }: Props) => {
 
               <DatePickerElement
                 control={control}
-                name="responseDate"
+                name="response_date"
                 label="Fecha de cierre"
                 disabled={isDisabled}
                 disablePast
@@ -65,7 +65,7 @@ export const EditComplaintForm = ({ control, complaint }: Props) => {
 
               <AutocompleteInput
                 control={control}
-                name="phicargoCompany"
+                name="phicargo_company"
                 label="Empresa"
                 size="sm"
                 rules={{ required: "Obligatorio" }}
@@ -106,7 +106,7 @@ export const EditComplaintForm = ({ control, complaint }: Props) => {
                 <ContactsSearchInputMatch
                   control={control}
                   required
-                  name="customerId"
+                  name="customer_id"
                   label="Cliente"
                   placeholder="Buscar cliente..."
                   initialInputValue={complaint?.customer?.name}
@@ -140,7 +140,7 @@ export const EditComplaintForm = ({ control, complaint }: Props) => {
 
               <TextareaInput
                 control={control}
-                name="complaintDescription"
+                name="complaint_description"
                 label="Descripción de la queja"
                 size="sm"
                 rules={{ required: "Obligatorio" }}
@@ -252,21 +252,21 @@ export const EditComplaintForm = ({ control, complaint }: Props) => {
 
               <SelectEmpleado
                 control={control}
-                name="elaboroId"
+                name="elaboro_id"
                 label="Elaboró"
                 isDisabled={isDisabled}
               />
 
               <SelectEmpleado
                 control={control}
-                name="revisoId"
+                name="reviso_id"
                 label="Revisó"
                 isDisabled={isDisabled}
               />
 
               <SelectEmpleado
                 control={control}
-                name="autorizoId"
+                name="autorizo_id"
                 label="Autorizó"
                 isDisabled={isDisabled}
               />

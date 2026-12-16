@@ -15,7 +15,7 @@ export const useComplaintsColumns = () => {
         Cell: ({ cell }) => `NC-${cell.getValue<string>()}`,
       },
       {
-        accessorKey: 'complaintDate',
+        accessorKey: 'complaint_date',
         header: 'Fecha',
         Cell: ({ cell }) => cell.getValue<Dayjs>().format('DD/MM/YYYY'),
       },

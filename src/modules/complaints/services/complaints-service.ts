@@ -33,9 +33,8 @@ export class ComplaintsService {
   }
 
   static async createComplaint(complaint: ComplaintForm): Promise<Complaint> {
-    const body = ComplaintsAdapter.toComplaintCreateApi(complaint);
     try {
-      const response = await odooApi.post<ComplaintApi>('/complaints', body);
+      const response = await odooApi.post<ComplaintApi>('/complaints', complaint);
       return ComplaintsAdapter.toComplaint(response.data);
     } catch (error) {
       console.error(error);
@@ -52,11 +51,10 @@ export class ComplaintsService {
     id,
     updatedItem,
   }: UpdatableItem<ComplaintUpdate>): Promise<Complaint> {
-    const body = ComplaintsAdapter.toComplaintUpdateApi(updatedItem);
     try {
       const response = await odooApi.patch<ComplaintApi>(
         `/complaints/${id}`,
-        body,
+        updatedItem,
       );
       return ComplaintsAdapter.toComplaint(response.data);
     } catch (error) {

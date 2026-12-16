@@ -24,23 +24,24 @@ interface Props {
 }
 
 const initialFormState: ComplaintForm = {
-  phicargoCompany: 'TRANSPORTES BELCHEZ',
+  phicargo_company: 'TRANSPORTES BELCHEZ',
   responsible: '',
   area: '',
-  complaintType: '',
-  complaintDescription: '',
-  complaintSuggestion: '',
+  complaint_type: '',
+  complaint_description: '',
+  complaint_suggestion: '',
   priority: 'medium',
   response: null,
-  responseDate: null,
-  complaintDate: dayjs(),
+  response_date: null,
+  complaint_date: dayjs(),
   origin: 'QUEJA DE CLIENTE',
-  customerId: null,
-  elaboroId: null,
-  revisoId: null,
-  autorizoId: null,
+  customer_id: null,
+  elaboro_id: null,
+  reviso_id: null,
+  autorizo_id: null,
   id_folio: null,
   requisito: null,
+  ishikawa: null
 };
 
 export const EditComplaint = ({ onClose, id }: Props) => {
@@ -93,31 +94,9 @@ export const EditComplaint = ({ onClose, id }: Props) => {
 
   useEffect(() => {
     if (complaint) {
-      reset(transformComplaintToComplaintUpdate(complaint));
+      reset(complaint);
     }
   }, [complaint, reset]);
-
-  const transformComplaintToComplaintUpdate = (
-    complaint: Complaint,
-  ): ComplaintForm => ({
-    responsible: complaint.responsible,
-    area: complaint.area,
-    response: complaint.response,
-    responseDate: complaint.responseDate || null,
-    complaintDescription: complaint.complaintDescription,
-    complaintSuggestion: complaint.complaintSuggestion,
-    complaintDate: complaint.complaintDate,
-    priority: complaint.priority,
-    origin: complaint.origin,
-    phicargoCompany: complaint.phicargoCompany,
-    complaintType: complaint.complaintType,
-    customerId: complaint?.customer?.id ?? null,
-    elaboroId: complaint.elaboroId,
-    revisoId: complaint.revisoId,
-    autorizoId: complaint.autorizoId,
-    id_folio: complaint.id_folio,
-    requisito: complaint.requisito
-  });
 
   return (
     <>
@@ -228,7 +207,7 @@ export const EditComplaint = ({ onClose, id }: Props) => {
                   <EditComplaintActions complaint={complaint} type="plan de accion" />
                 </Tab>
                 <Tab key="5" title="Ishikawa">
-                  <IshikawaFormComponent complaintId={complaint.id}></IshikawaFormComponent>
+                  <IshikawaFormComponent control={control}></IshikawaFormComponent>
                 </Tab>
               </>
             )}
