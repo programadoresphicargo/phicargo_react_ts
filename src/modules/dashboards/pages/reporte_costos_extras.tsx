@@ -19,14 +19,14 @@ export const conceptos = [
 ];
 
 interface OptionsSelection {
- partner_id: number;
+ partner_id: number | null;
  date_start: Dayjs | null;
  date_end: Dayjs | null;
  concepto: string;
 }
 
 const initialFormState: OptionsSelection = {
- partner_id: 0,
+ partner_id: null,
  date_start: null,
  date_end: null,
  concepto: '',
