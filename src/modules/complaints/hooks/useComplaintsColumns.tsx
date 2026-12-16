@@ -26,7 +26,7 @@ export const useComplaintsColumns = () => {
         Cell: ({ cell }) => cell.getValue<string>() ?? 'No especificado',
       },
       {
-        accessorKey: 'phicargoCompany',
+        accessorKey: 'phicargo_company',
         header: 'Empresa',
       },
       {
