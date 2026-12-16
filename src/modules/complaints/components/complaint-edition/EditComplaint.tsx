@@ -4,24 +4,120 @@ import {
   DialogContent,
   DialogTitle,
 } from '@mui/material';
-import { Button, Progress } from '@heroui/react';
+import { Button, Progress, Link } from '@heroui/react';
 import { EditComplaintActions } from './EditComplaintActions';
 import { EditComplaintForm } from './EditComplaintForm';
 import { EditComplaintCausaRaiz } from '../causa_raiz/Edit';
 import { Tab, Tabs } from '@heroui/react';
 import { useGetComplaintQuery } from '../../hooks/queries/useGetComplaintQuery';
 import { IshikawaFormComponent } from './IshikawaFormComponent';
+import { OpenArchive } from '@/phicargo/utils/functions';
+import { Complaint, ComplaintForm } from '../../models/complaints-models';
+import dayjs from 'dayjs';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { useCreateComplaintMutation, useUpdateComplaintMutation } from '../../hooks/mutations';
+import { useEffect, useState } from 'react';
 
 interface Props {
   id: number | null;
   onClose: () => void;
 }
 
+const initialFormState: ComplaintForm = {
+  phicargoCompany: 'TRANSPORTES BELCHEZ',
+  responsible: '',
+  area: '',
+  complaintType: '',
+  complaintDescription: '',
+  complaintSuggestion: '',
+  priority: 'medium',
+  response: null,
+  responseDate: null,
+  complaintDate: dayjs(),
+  origin: 'QUEJA DE CLIENTE',
+  customerId: null,
+  elaboroId: null,
+  revisoId: null,
+  autorizoId: null,
+  id_folio: null,
+  requisito: null,
+};
+
 export const EditComplaint = ({ onClose, id }: Props) => {
 
   const {
     getComplaintQuery: { data: complaint, isLoading },
   } = useGetComplaintQuery(id);
+
+  const [itemToUpdate, setItemToUpdate] = useState<Complaint | null>(null);
+
+  const {
+    control,
+    handleSubmit,
+    reset,
+  } = useForm<ComplaintForm>({
+    defaultValues: initialFormState,
+  });
+
+  const {
+    createComplaintMutation: {
+      mutate: createComplaint,
+      isPending: isCreating,
+    },
+  } = useCreateComplaintMutation();
+
+  const {
+    updateComplaintMutation: {
+      mutate: updateComplaint,
+      isPending: isUpdating,
+    },
+  } = useUpdateComplaintMutation();
+
+  const onSubmitUpdate: SubmitHandler<ComplaintForm> = (data) => {
+    if (isUpdating) return;
+    if (!complaint) return;
+
+    updateComplaint({
+      id: complaint.id,
+      updatedItem: data,
+    });
+  };
+
+  const onSubmitCreate: SubmitHandler<ComplaintForm> = (data) => {
+    createComplaint(data, {
+      onSuccess: () => {
+        onClose();
+      },
+    });
+  };
+
+  useEffect(() => {
+    if (complaint) {
+      reset(transformComplaintToComplaintUpdate(complaint));
+    }
+  }, [complaint, reset]);
+
+  const transformComplaintToComplaintUpdate = (
+    complaint: Complaint,
+  ): ComplaintForm => ({
+    responsible: complaint.responsible,
+    area: complaint.area,
+    response: complaint.response,
+    responseDate: complaint.responseDate || null,
+    complaintDescription: complaint.complaintDescription,
+    complaintSuggestion: complaint.complaintSuggestion,
+    complaintDate: complaint.complaintDate,
+    priority: complaint.priority,
+    origin: complaint.origin,
+    phicargoCompany: complaint.phicargoCompany,
+    complaintType: complaint.complaintType,
+    customerId: complaint?.customer?.id ?? null,
+    elaboroId: complaint.elaboroId,
+    revisoId: complaint.revisoId,
+    autorizoId: complaint.autorizoId,
+    id_folio: complaint.id_folio,
+    requisito: complaint.requisito
+  });
 
   return (
     <>
@@ -50,9 +146,67 @@ export const EditComplaint = ({ onClose, id }: Props) => {
         )}
 
         <section className="flex w-full flex-col mt-5">
+
+          <div className="mb-3 flex gap-3">
+            <h2 className="text-lg font-semibold text-gray-700 flex items-center gap-2">
+              <span className="bg-blue-100 p-1 rounded-full">📋</span>
+              {complaint && (
+                `No Conformidad #${complaint.id}`
+              )}
+            </h2>
+            {!complaint && (
+              <Button
+                color="success"
+                size='sm'
+                isLoading={isCreating}
+                onPress={() => handleSubmit(onSubmitCreate)()}
+                radius="md"
+                className="text-white"
+              >Registrar
+              </Button>
+            )}
+            {complaint && (complaint.status == "open" || complaint.status == "in_process") && (
+              <>
+                <Button
+                  color="primary"
+                  isLoading={isUpdating}
+                  onPress={() => handleSubmit(onSubmitUpdate)()}
+                  radius="md"
+                  size="sm"
+                >Guardar
+                </Button>
+                {(complaint.status == "open" || complaint.status == "in_process") && (
+                  <Button
+                    color="danger"
+                    isLoading={isUpdating}
+                    onPress={() => setItemToUpdate(complaint)}
+                    radius="md"
+                    size="sm"
+                  >Cambiar estado
+                  </Button>
+                )}
+              </>
+            )}
+            {complaint && (
+              <Button
+                className='text-white'
+                showAnchorIcon
+                as={Link}
+                isExternal={true}
+                color="success"
+                onPress={() => OpenArchive(`/complaints/format/${complaint.id}`)}
+                variant="solid"
+                radius="md"
+                size='sm'
+              >
+                Exportar
+              </Button>
+            )}
+          </div>
+
           <Tabs aria-label="Options" color='primary' radius='md' size="sm">
             <Tab key="1" title="Información">
-              <EditComplaintForm complaint={complaint ?? null} onClose={onClose} />
+              <EditComplaintForm complaint={complaint ?? null} onClose={onClose} control={control} />
             </Tab>
             {complaint && (
               <>
@@ -73,18 +227,6 @@ export const EditComplaint = ({ onClose, id }: Props) => {
           </Tabs>
         </section>
       </DialogContent>
-      <DialogActions
-        sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          px: 3,
-          pt: '0',
-        }}
-      >
-        <Button color="danger" size="sm" onPress={onClose}>
-          Cerrar
-        </Button>
-      </DialogActions>
     </>
   );
 };

@@ -1,72 +1,22 @@
 import type { Complaint, ComplaintForm } from '../../models';
-import { SubmitHandler, useForm } from 'react-hook-form';
 import { DatePickerElement } from 'react-hook-form-mui/date-pickers';
-import { useCreateComplaintMutation, useUpdateComplaintMutation } from '../../hooks/mutations';
-import { Button, Link } from '@heroui/react';
 import { AutocompleteInput, NumberInput, TextInput, TextareaInput } from '@/components/inputs';
-import dayjs from 'dayjs';
 import { ContactsSearchInputMatch } from '@/modules/contacts/components/inputs/ContactsSearchInputMatch';
 import { UpdateComplaintStatus } from './UpdateComplaintStatus';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { SelectEmpleado } from '@/phicargo/descuentos/components/select_empleados';
-import { OpenArchive } from '@/phicargo/utils/functions';
 import { ClipboardList, FileText, MessageSquareText, Stamp, Users } from 'lucide-react';
-
+import { Control } from "react-hook-form";
 
 interface Props {
+  control: Control<ComplaintForm>;
   complaint: Complaint | null;
   onClose: () => void;
 }
 
-export const EditComplaintForm = ({ complaint, onClose }: Props) => {
+export const EditComplaintForm = ({ control, complaint, onClose }: Props) => {
 
   const [itemToUpdate, setItemToUpdate] = useState<Complaint | null>(null);
-
-  const {
-    control,
-    handleSubmit,
-    reset,
-  } = useForm<ComplaintForm>({
-    defaultValues: initialFormState,
-  });
-
-  useEffect(() => {
-    if (complaint) {
-      reset(transformComplaintToComplaintUpdate(complaint));
-    }
-  }, [complaint, reset]);
-
-  const {
-    createComplaintMutation: {
-      mutate: createComplaint,
-      isPending: isCreating,
-    },
-  } = useCreateComplaintMutation();
-
-  const {
-    updateComplaintMutation: {
-      mutate: updateComplaint,
-      isPending: isUpdating,
-    },
-  } = useUpdateComplaintMutation();
-
-  const onSubmitUpdate: SubmitHandler<ComplaintForm> = (data) => {
-    if (isUpdating) return;
-    if (!complaint) return;
-
-    updateComplaint({
-      id: complaint.id,
-      updatedItem: data,
-    });
-  };
-
-  const onSubmitCreate: SubmitHandler<ComplaintForm> = (data) => {
-    createComplaint(data, {
-      onSuccess: () => {
-        onClose();
-      },
-    });
-  };
 
   const isDisabled = !!complaint &&
     complaint.status !== "open" &&
@@ -85,65 +35,7 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
 
       <section className="flex flex-col border p-4 rounded-md">
 
-        <div className="mb-3 flex gap-3">
-          <h2 className="text-lg font-semibold text-gray-700 flex items-center gap-2">
-            <span className="bg-blue-100 p-1 rounded-full">📋</span>
-            {complaint && (
-              `No Conformidad #${complaint.id}`
-            )}
-          </h2>
-          {!complaint && (
-            <Button
-              color="success"
-              size='sm'
-              isLoading={isCreating}
-              onPress={() => handleSubmit(onSubmitCreate)()}
-              radius="md"
-              className="text-white"
-            >Registrar
-            </Button>
-          )}
-          {complaint && (complaint.status == "open" || complaint.status == "in_process") && (
-            <>
-              <Button
-                color="primary"
-                isLoading={isUpdating}
-                onPress={() => handleSubmit(onSubmitUpdate)()}
-                radius="md"
-                size="sm"
-              >Guardar
-              </Button>
-              {(complaint.status == "open" || complaint.status == "in_process") && (
-                <Button
-                  color="danger"
-                  isLoading={isUpdating}
-                  onPress={() => setItemToUpdate(complaint)}
-                  radius="md"
-                  size="sm"
-                >Cambiar estado
-                </Button>
-              )}
-            </>
-          )}
-          {complaint && (
-            <Button
-              className='text-white'
-              showAnchorIcon
-              as={Link}
-              isExternal={true}
-              color="success"
-              onPress={() => OpenArchive(`/complaints/format/${complaint.id}`)}
-              variant="solid"
-              radius="md"
-              size='sm'
-            >
-              Exportar
-            </Button>
-          )}
-        </div>
-
-        <form className="mt-6 space-y-8">
-
+        <form className="space-y-8">
           {/* 01. Datos de la queja */}
           <section className="space-y-4">
 
@@ -399,46 +291,4 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
 
     </>
   );
-};
-
-const transformComplaintToComplaintUpdate = (
-  complaint: Complaint,
-): ComplaintForm => ({
-  responsible: complaint.responsible,
-  area: complaint.area,
-  response: complaint.response,
-  responseDate: complaint.responseDate || null,
-  complaintDescription: complaint.complaintDescription,
-  complaintSuggestion: complaint.complaintSuggestion,
-  complaintDate: complaint.complaintDate,
-  priority: complaint.priority,
-  origin: complaint.origin,
-  phicargoCompany: complaint.phicargoCompany,
-  complaintType: complaint.complaintType,
-  customerId: complaint?.customer?.id ?? null,
-  elaboroId: complaint.elaboroId,
-  revisoId: complaint.revisoId,
-  autorizoId: complaint.autorizoId,
-  id_folio: complaint.id_folio,
-  requisito: complaint.requisito
-});
-
-const initialFormState: ComplaintForm = {
-  phicargoCompany: 'TRANSPORTES BELCHEZ',
-  responsible: '',
-  area: '',
-  complaintType: '',
-  complaintDescription: '',
-  complaintSuggestion: '',
-  priority: 'medium',
-  response: null,
-  responseDate: null,
-  complaintDate: dayjs(),
-  origin: 'QUEJA DE CLIENTE',
-  customerId: null,
-  elaboroId: null,
-  revisoId: null,
-  autorizoId: null,
-  id_folio: null,
-  requisito: null,
 };
