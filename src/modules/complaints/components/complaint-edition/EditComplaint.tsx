@@ -1,6 +1,5 @@
 import {
   Box,
-  DialogActions,
   DialogContent,
   DialogTitle,
 } from '@mui/material';
@@ -17,6 +16,7 @@ import dayjs from 'dayjs';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { useCreateComplaintMutation, useUpdateComplaintMutation } from '../../hooks/mutations';
 import { useEffect, useState } from 'react';
+import { UpdateComplaintStatus } from './UpdateComplaintStatus';
 
 interface Props {
   id: number | null;
@@ -121,6 +121,14 @@ export const EditComplaint = ({ onClose, id }: Props) => {
 
   return (
     <>
+      <UpdateComplaintStatus
+        complaint={itemToUpdate}
+        onClose={() => {
+          setItemToUpdate(null);
+          onClose();
+        }}
+      />
+
       <DialogTitle
         sx={{
           display: 'flex',

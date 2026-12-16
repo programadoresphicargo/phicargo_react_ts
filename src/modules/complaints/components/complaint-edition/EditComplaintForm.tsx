@@ -2,8 +2,6 @@ import type { Complaint, ComplaintForm } from '../../models';
 import { DatePickerElement } from 'react-hook-form-mui/date-pickers';
 import { AutocompleteInput, NumberInput, TextInput, TextareaInput } from '@/components/inputs';
 import { ContactsSearchInputMatch } from '@/modules/contacts/components/inputs/ContactsSearchInputMatch';
-import { UpdateComplaintStatus } from './UpdateComplaintStatus';
-import { useState } from 'react';
 import { SelectEmpleado } from '@/phicargo/descuentos/components/select_empleados';
 import { ClipboardList, FileText, MessageSquareText, Stamp, Users } from 'lucide-react';
 import { Control } from "react-hook-form";
@@ -14,9 +12,7 @@ interface Props {
   onClose: () => void;
 }
 
-export const EditComplaintForm = ({ control, complaint, onClose }: Props) => {
-
-  const [itemToUpdate, setItemToUpdate] = useState<Complaint | null>(null);
+export const EditComplaintForm = ({ control, complaint }: Props) => {
 
   const isDisabled = !!complaint &&
     complaint.status !== "open" &&
@@ -24,14 +20,6 @@ export const EditComplaintForm = ({ control, complaint, onClose }: Props) => {
 
   return (
     <>
-
-      <UpdateComplaintStatus
-        complaint={itemToUpdate}
-        onClose={() => {
-          setItemToUpdate(null);
-          onClose();
-        }}
-      />
 
       <section className="flex flex-col border p-4 rounded-md">
 
