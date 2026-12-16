@@ -100,8 +100,6 @@ function ReporteCostosExtras() {
       control={control}
       name="partner_id"
       label="Cliente"
-      placeholder="Selecciona un cliente"
-      rules={{ required: "Mes final requerido" }}
      />
 
      <SelectInput control={control} name="concepto" items={conceptos} label="Concepto" variant="bordered"></SelectInput>
