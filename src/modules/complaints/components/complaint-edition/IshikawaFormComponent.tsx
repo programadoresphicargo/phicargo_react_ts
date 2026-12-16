@@ -37,7 +37,6 @@ export const IshikawaFormComponent = ({ complaintId }: { complaintId: number }) 
     control,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
   } = useForm<IshikawaForm>({
     defaultValues: {
       problem_effect: "",
@@ -185,7 +184,6 @@ export const IshikawaFormComponent = ({ complaintId }: { complaintId: number }) 
         <Button
           color="primary"
           type="submit"
-          isLoading={isSubmitting}
           onPress={() => handleSubmit(onSubmit)()}
         >
           Guardar análisis
