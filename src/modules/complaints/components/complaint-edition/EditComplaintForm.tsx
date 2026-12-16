@@ -120,7 +120,7 @@ export const EditComplaintForm = ({ complaint, onClose }: Props) => {
                   onPress={() => setItemToUpdate(complaint)}
                   radius="md"
                   size="sm"
-                >Cambiar estado {complaint.status}
+                >Cambiar estado
                 </Button>
               )}
             </>
