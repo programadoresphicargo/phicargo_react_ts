@@ -23,7 +23,7 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
     type: type,
   }
 
-  const { fields: actions, append, remove, update } = useFieldArray<
+  const { fields: actions, append, update } = useFieldArray<
     ComplaintForm, "actions"
   >({
     control,

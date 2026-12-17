@@ -53,7 +53,7 @@ const ActionsPage = () => {
     renderEditRowDialogContent: ({ table, row }) => (
       <EditComplaint
         onClose={() => table.setEditingRow(null)}
-        id={row.original.complaintId ?? 0}
+        id={row.original.complaint_id ?? 0}
       />
     ),
   });
