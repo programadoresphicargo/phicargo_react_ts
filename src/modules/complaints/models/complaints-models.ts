@@ -1,4 +1,4 @@
-import { ComplaintAction, ComplaintActionForm } from './complaint-actions-models';
+import { ComplaintActionForm } from './complaint-actions-models';
 import type { Dayjs } from 'dayjs';
 import type { UserRead } from '@/modules/users-management/models';
 
