@@ -145,6 +145,7 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
                       color='success'
                       className='text-white'
                       radius='md'
+                      isDisabled={isDisabled}
                       onPress={() => {
                         setEditingIndex(index);
                         setOpen(true);
@@ -154,7 +155,7 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
                   </div>
 
                   <div className="shrink-0">
-                    {action.id && action.complaint_id && (
+                    {(action.id && action.complaint_id) && !isDisabled && (
                       <UpdateActionStatusOptions actionId={action.id} complaint_id={action.complaint_id} />
                     )}
                   </div>

@@ -8,7 +8,7 @@ import {
   Divider,
 } from "@heroui/react";
 import { TextareaInput } from "@/components/inputs";
-import { ComplaintForm } from "../../models";
+import { Complaint, ComplaintForm } from "../../models";
 
 type IshikawaCategory = typeof ishikawaCategories[number]["key"];
 
@@ -23,9 +23,12 @@ export const ishikawaCategories = [
 
 interface Props {
   control: Control<ComplaintForm>;
+  complaint: Complaint;
 }
 
-export const IshikawaFormComponent = ({ control }: Props) => {
+export const IshikawaFormComponent = ({ control, complaint }: Props) => {
+
+  const isDisabled = (complaint.status !== "open" && complaint.status !== "in_process") ? true : false;
 
   const { fields, append, remove } = useFieldArray<
     ComplaintForm,
@@ -68,6 +71,7 @@ export const IshikawaFormComponent = ({ control }: Props) => {
         <CardBody>
           <TextareaInput
             control={control}
+            isDisabled={isDisabled}
             name="ishikawa.problem_effect"
             label="Problema"
             placeholder="Ej. Entrega de mercancía con daños al cliente..."
@@ -99,6 +103,7 @@ export const IshikawaFormComponent = ({ control }: Props) => {
                   variant="flat"
                   color="primary"
                   onPress={() => addCause(category.key)}
+                  isDisabled={isDisabled}
                 >
                   <i className="bi bi-plus-lg" />
                   Agregar
@@ -124,6 +129,7 @@ export const IshikawaFormComponent = ({ control }: Props) => {
                         control={control}
                         name={`ishikawa.causes.${cause.index}.description`}
                         label="Descripcion"
+                        isDisabled={isDisabled}
                         placeholder="Describe la causa..." />
 
                       <Button
@@ -132,6 +138,7 @@ export const IshikawaFormComponent = ({ control }: Props) => {
                         variant="light"
                         color="danger"
                         onPress={() => remove(cause.index)}
+                        isDisabled={isDisabled}
                       >
                         <i className="bi bi-trash" />
                       </Button>

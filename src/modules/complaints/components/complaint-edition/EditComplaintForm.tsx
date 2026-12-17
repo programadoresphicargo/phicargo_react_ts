@@ -44,7 +44,7 @@ export const EditComplaintForm = ({ control, complaint }: Props) => {
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
 
-              <NumberInput control={control} name='id_folio' label="Folio de seguimiento"></NumberInput>
+              <NumberInput control={control} name='id_folio' label="Folio de seguimiento" isDisabled={isDisabled}></NumberInput>
 
               <DatePickerElement
                 control={control}

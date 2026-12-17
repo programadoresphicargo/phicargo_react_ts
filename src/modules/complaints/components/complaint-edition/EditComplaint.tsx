@@ -202,7 +202,7 @@ export const EditComplaint = ({ onClose, id }: Props) => {
             {complaint && (
               <>
                 <Tab key="2" title="Causa raíz">
-                  <EditComplaintCausaRaiz control={control} />
+                  <EditComplaintCausaRaiz control={control} complaint={complaint} />
                 </Tab>
                 <Tab key="3" title="Acciones inmediatas">
                   <EditComplaintActions control={control} complaint={complaint} type="accion inmediata" />
@@ -211,7 +211,7 @@ export const EditComplaint = ({ onClose, id }: Props) => {
                   <EditComplaintActions control={control} complaint={complaint} type="plan de accion" />
                 </Tab>
                 <Tab key="5" title="Ishikawa">
-                  <IshikawaFormComponent control={control}></IshikawaFormComponent>
+                  <IshikawaFormComponent control={control} complaint={complaint}></IshikawaFormComponent>
                 </Tab>
               </>
             )}
