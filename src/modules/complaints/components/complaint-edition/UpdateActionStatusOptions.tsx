@@ -18,9 +18,10 @@ import { useUpdateComplaintActionMutation } from '../../hooks/mutations/useUpdat
 
 interface Props {
   actionId: number;
+  complaint_id: number;
 }
 
-export const UpdateActionStatusOptions = ({ actionId }: Props) => {
+export const UpdateActionStatusOptions = ({ actionId, complaint_id }: Props) => {
   const {
     updateComplaintActionMutation: { mutate, isPending },
   } = useUpdateComplaintActionMutation();
@@ -31,7 +32,7 @@ export const UpdateActionStatusOptions = ({ actionId }: Props) => {
   const onUpdateStatus = (status: ComplaintActionStatus) => {
     mutate({
       id: actionId,
-      updatedItem: { status },
+      updatedItem: { status, complaint_id },
     });
   };
 

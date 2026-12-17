@@ -154,8 +154,8 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
                   </div>
 
                   <div className="shrink-0">
-                    {action.id && (
-                      <UpdateActionStatusOptions actionId={action.id} />
+                    {action.id && action.complaint_id && (
+                      <UpdateActionStatusOptions actionId={action.id} complaint_id={action.complaint_id} />
                     )}
                   </div>
 

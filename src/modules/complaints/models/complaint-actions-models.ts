@@ -24,6 +24,7 @@ export interface ComplaintActionForm extends ComplaintActionBase {
 
 export interface ComplaintAction extends ComplaintActionBase {
   id: number;
+  complaint_id: number;
   status: ComplaintActionStatus;
   createdAt?: Dayjs;
   createdBy?: UserRead;
@@ -34,7 +35,7 @@ export type ComplaintActionCreate = ComplaintActionBase;
 export type ComplaintActionUpdate = Partial<
   Pick<
     ComplaintAction,
-    'status' | 'commitment_date' | 'action_plan' | 'responsible'
+    'status' | 'commitment_date' | 'action_plan' | 'responsible' | 'complaint_id'
   >
 >;
 
