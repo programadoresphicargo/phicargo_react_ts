@@ -2,6 +2,7 @@ import { Chip } from '@mui/material';
 import type { ComplaintAction } from '../models';
 import { UpdateActionStatusOptions } from './complaint-edition/UpdateActionStatusOptions';
 import { complaintActionStatus } from '../utilities';
+import dayjs from 'dayjs';
 
 interface Props {
   action: ComplaintAction;
@@ -37,7 +38,7 @@ export const ComplaintActionCard = ({ action }: Props) => {
 
       {/* Acción */}
       <p className="mt-2 text-sm text-default-700 whitespace-pre-wrap leading-snug">
-        {action.actionPlan}
+        {action.action_plan}
       </p>
 
       {/* Información */}
@@ -50,7 +51,9 @@ export const ComplaintActionCard = ({ action }: Props) => {
 
         <span className="text-xs text-default-500">
           <i className="bi bi-calendar-event mr-1"></i>
-          Compromiso: {action.commitmentDate.format('DD/MM/YYYY')}
+          Compromiso: {action.commitment_date
+            ? dayjs(action.commitment_date).format('DD/MM/YYYY')
+            : 'Sin fecha'}
         </span>
 
       </div>
@@ -59,9 +62,9 @@ export const ComplaintActionCard = ({ action }: Props) => {
       <div className="mt-2 border-t border-default-100 pt-2">
         <span className="text-xs text-default-400">
           <i className="bi bi-person-check mr-1"></i>
-          {action.createdBy.name}
+          {action.createdBy?.name ?? ""}
           <span className="mx-1.5">·</span>
-          {action.createdAt.format('DD/MM/YYYY')}
+          {action.createdAt?.format('DD/MM/YYYY') ?? ""}
         </span>
       </div>
 

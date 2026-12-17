@@ -1,10 +1,8 @@
-import { Alert, LoadingSpinner } from '@/components/ui';
-import type { Complaint, ComplaintActionCreate } from '../../models';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { Alert } from '@/components/ui';
+import type { Complaint, ComplaintActionCreate, ComplaintForm } from '../../models';
+import { Control, useFieldArray } from 'react-hook-form';
 import { ComplaintActionCard } from '../ComplaintActionCard';
 import { CreateActionsForm } from '../complaint-creation/CreateActionsForm';
-import { useCreateComplaintActionsMutation } from '../../hooks/mutations';
-import { useGetComplaintActionsQuery } from '../../hooks/queries';
 import { Card, CardBody, CardHeader, Divider } from '@heroui/react';
 import { Button } from '@heroui/react';
 import { useState } from 'react';
@@ -13,51 +11,55 @@ import dayjs from 'dayjs';
 interface Props {
   complaint: Complaint;
   type: 'plan de accion' | 'accion inmediata';
+  control: Control<ComplaintForm>;
 }
 
-export const EditComplaintActions = ({ complaint, type }: Props) => {
+export const EditComplaintActions = ({ complaint, type, control }: Props) => {
 
   const initialForm: ComplaintActionCreate = {
-    actionPlan: '',
+    action_plan: '',
     responsible: '',
-    commitmentDate: dayjs(),
-    type,
+    commitment_date: dayjs(),
+    type: type,
   }
 
-  const { control, handleSubmit, reset, getValues } = useForm<ComplaintActionCreate>({
-    defaultValues: initialForm
+  const { fields: actions, append, remove, update } = useFieldArray<
+    ComplaintForm, "actions"
+  >({
+    control,
+    name: "actions",
   });
 
-  const {
-    getComplaintActionsQuery: { data: actions, isLoading },
-  } = useGetComplaintActionsQuery(complaint.id);
-
-  const { createComplaintActionaMutation } =
-    useCreateComplaintActionsMutation();
-
-  const onSubmitActions: SubmitHandler<ComplaintActionCreate> = (data) => {
-    if (createComplaintActionaMutation.isPending) return;
-    createComplaintActionaMutation.mutate(
-      {
-        complaintId: complaint.id,
-        actions: [data],
-      },
-      {
-        onSuccess: () => {
-          reset(initialForm);
-          handleClose();
-        },
-      },
-    );
-  };
-
   const [open, setOpen] = useState(false);
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
   const handleClickOpen = () => {
     setOpen(true);
   };
 
   const handleClose = () => {
+    setOpen(false);
+  };
+
+  const handleCreate = (data: ComplaintActionCreate) => {
+    append({
+      ...data,
+      type,
+      status: 'pending',
+    });
+
+    setOpen(false);
+  };
+
+  const handleEdit = (data: ComplaintActionCreate) => {
+    if (editingIndex === null) return;
+
+    update(editingIndex, {
+      ...actions[editingIndex],
+      ...data,
+      type,
+    });
+
     setOpen(false);
   };
 
@@ -70,7 +72,6 @@ export const EditComplaintActions = ({ complaint, type }: Props) => {
       </CardHeader>
       <Divider></Divider>
       <CardBody>
-        {isLoading && <LoadingSpinner />}
 
         <div className='gap-3 mb-3'>
           <Button
@@ -80,7 +81,6 @@ export const EditComplaintActions = ({ complaint, type }: Props) => {
             size="sm"
             isDisabled={isDisabled}
             onPress={() => {
-              reset(initialForm);
               handleClickOpen();
             }}
           >
@@ -95,36 +95,34 @@ export const EditComplaintActions = ({ complaint, type }: Props) => {
           />
         )}
 
-        {actions
-          ?.filter(action => action.type === type)
-          .map(action => (
+        {actions.map((action, index) => {
+          if (action.type !== type) return null;
+
+          return (
             <div
-              key={action.id}
+              key={action.id ?? action.id ?? index}
               onClick={() => {
                 if (isDisabled) return;
 
-                reset({
-                  id: action.id,
-                  actionPlan: action.actionPlan,
-                  responsible: action.responsible,
-                  commitmentDate: dayjs(action.commitmentDate),
-                  type: type,
-                });
-
-                handleClickOpen();
+                setEditingIndex(index);
+                setOpen(true);
               }}
             >
               <ComplaintActionCard action={action} />
             </div>
-          ))}
+          );
+        })}
 
         <CreateActionsForm
           open={open}
           onClose={handleClose}
-          onClick={handleSubmit(onSubmitActions)}
-          isLoading={createComplaintActionaMutation.isPending}
-          control={control}
-          getValues={getValues}
+          onSubmit={editingIndex !== null ? handleEdit : handleCreate}
+          defaultValues={
+            editingIndex !== null
+              ? actions[editingIndex]
+              : initialForm
+          }
+          isLoading={false}
           isDisabled={isDisabled}
         />
 

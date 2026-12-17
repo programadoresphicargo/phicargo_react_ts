@@ -8,19 +8,25 @@ export type ComplaintActionStatus =
   | 'canceled';
 
 export interface ComplaintActionBase {
-  complaintId?: number | null;
-  actionPlan: string;
+  complaint_id?: number | null;
+  action_plan: string;
   responsible: string;
-  commitmentDate: Dayjs;
+  commitment_date: Dayjs;
   type: string;
   id?: number;
+}
+
+export interface ComplaintActionForm extends ComplaintActionBase {
+  status: ComplaintActionStatus;
+  createdAt?: Dayjs;
+  createdBy?: UserRead;
 }
 
 export interface ComplaintAction extends ComplaintActionBase {
   id: number;
   status: ComplaintActionStatus;
-  createdAt: Dayjs;
-  createdBy: UserRead;
+  createdAt?: Dayjs;
+  createdBy?: UserRead;
 }
 
 export type ComplaintActionCreate = ComplaintActionBase;
@@ -28,7 +34,7 @@ export type ComplaintActionCreate = ComplaintActionBase;
 export type ComplaintActionUpdate = Partial<
   Pick<
     ComplaintAction,
-    'status' | 'commitmentDate' | 'actionPlan' | 'responsible'
+    'status' | 'commitment_date' | 'action_plan' | 'responsible'
   >
 >;
 

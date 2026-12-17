@@ -1,4 +1,4 @@
-import { ComplaintActionCreate } from './complaint-actions-models';
+import { ComplaintAction, ComplaintActionForm } from './complaint-actions-models';
 import type { Dayjs } from 'dayjs';
 import type { UserRead } from '@/modules/users-management/models';
 
@@ -54,7 +54,7 @@ export interface CausaRaizForm {
 }
 
 export interface ComplaintForm extends ComplaintBase {
-  actions?: ComplaintActionCreate[];
+  actions?: ComplaintActionForm[];
   status?: ComplaintStatus;
   ishikawa?: IshikawaForm | null;
   causa_raiz: CausaRaizForm;
