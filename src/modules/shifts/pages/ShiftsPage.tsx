@@ -139,7 +139,7 @@ const ShiftsPage = () => {
     }),
     renderTopToolbarCustomActions: () => (
       <div className="flex items-center gap-4">
-        <h1 className="tracking-tight font-semibold lg:text-3xl bg-gradient-to-r from-[#0b2149] to-[#002887] text-transparent bg-clip-text">
+        <h1 className="tracking-tight font-semibold lg:text-2xl bg-gradient-to-r from-[#0b2149] to-[#002887] text-transparent bg-clip-text">
           Control de turnos
         </h1>
         <Button
@@ -220,7 +220,7 @@ const ShiftsPage = () => {
     ),
     muiTableContainerProps: {
       sx: {
-        height: 'calc(100vh - 250px)',
+        height: 'calc(100vh - 230px)',
       },
     },
     muiTablePaperProps: {
