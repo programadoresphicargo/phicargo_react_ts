@@ -9,7 +9,7 @@ export interface Props {
 
 export const EditComplaintCausaRaiz = ({ control }: Props) => {
 
- const { fields, append, remove } = useFieldArray<ComplaintForm>({
+ const { fields, append, remove } = useFieldArray<ComplaintForm, "causa_raiz.porques">({
   control: control,
   name: "causa_raiz.porques",
  });
@@ -80,39 +80,39 @@ export const EditComplaintCausaRaiz = ({ control }: Props) => {
      {/* Lista de porqués */}
      <div className="space-y-3">
 
-      {fields.map((field, index) => (
-       <div
-        key={field.id}
-        className="group flex items-start gap-3 rounded-xl border border-default-200 bg-content1 p-3 transition-colors hover:border-primary-300"
-       >
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-sm font-semibold text-primary">
-         {index + 1}
-        </div>
+     {fields.map((field, index) => (
+  <div
+    key={field.id}
+    className="group flex items-start gap-3 rounded-xl border border-default-200 bg-content1 p-3 transition-colors hover:border-primary-300"
+  >
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-sm font-semibold text-primary">
+      {index + 1}
+    </div>
 
-        <div className="min-w-0 flex-1">
-         <TextInput
-          control={control}
-          name={`causa_raiz.porques.${index}`}
-          label={`Por qué ${index + 1}`}
-          size="sm"
-          rules={{ required: "Campo obligatorio" }}
-         />
-        </div>
+    <div className="min-w-0 flex-1">
+      <TextInput
+        control={control}
+        name={`causa_raiz.porques.${index}.descripcion`}
+        label={`Por qué ${index + 1}`}
+        size="sm"
+        rules={{ required: "Campo obligatorio" }}
+      />
+    </div>
 
-        <Button
-         isIconOnly
-         size="sm"
-         variant="light"
-         color="danger"
-         radius="lg"
-         className="mt-1"
-         onPress={() => remove(index)}
-         aria-label={`Eliminar por qué ${index + 1}`}
-        >
-         <i className="bi bi-trash3 text-base"></i>
-        </Button>
-       </div>
-      ))}
+    <Button
+      isIconOnly
+      size="sm"
+      variant="light"
+      color="danger"
+      radius="lg"
+      className="mt-1"
+      onPress={() => remove(index)}
+      aria-label={`Eliminar por qué ${index + 1}`}
+    >
+      <i className="bi bi-trash3 text-base"></i>
+    </Button>
+  </div>
+))}
 
       {fields.length === 0 && (
        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-default-300 bg-default-50 py-8 text-center">
