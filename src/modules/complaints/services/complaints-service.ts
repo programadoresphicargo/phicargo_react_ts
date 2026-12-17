@@ -1,6 +1,7 @@
 import type {
   Complaint,
   ComplaintAction,
+  ComplaintActionUpdate,
   ComplaintForm,
   ComplaintUpdate,
 } from '../models';
@@ -98,6 +99,28 @@ export class ComplaintsService {
         );
       }
       throw new Error('Error al obtener las acciones');
+    }
+  }
+
+  static async updateComplaintAction({
+    id,
+    updatedItem,
+  }: UpdatableItem<ComplaintActionUpdate>): Promise<ComplaintAction> {
+    try {
+      const response = await odooApi.patch(
+        `/complaints/actions/${id}`,
+        updatedItem,
+      );
+      return response.data;
+    } catch (error) {
+      console.error(error);
+      if (error instanceof AxiosError) {
+        throw new Error(
+          error.response?.data.detail ||
+          'Error al actualizar la acción de la queja',
+        );
+      }
+      throw new Error('Error al actualizar la acción de la queja');
     }
   }
 }
