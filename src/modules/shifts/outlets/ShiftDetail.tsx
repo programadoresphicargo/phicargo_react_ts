@@ -77,7 +77,7 @@ const ShiftDetail = () => {
 
   return (
     <>
-      <Dialog open={true} onClose={onClose} fullWidth maxWidth="md"
+      <Dialog open={true} onClose={onClose} fullWidth maxWidth="lg"
         slots={{
           transition: Transition,
         }}>
@@ -185,12 +185,10 @@ const ShiftDetail = () => {
           </div>
 
           <div className="flex flex-col md:flex-row p-1 gap-4">
-
-            <div className="w-5/12 flex flex-col gap-4 border-2 rounded-lg p-3">
+            <div className="w-7/12 flex flex-col gap-4 border-2 rounded-lg p-3">
               <EditShiftForm shift={shift} enabled={formEnabled} />
             </div>
-
-            <div className="w-7/12 border-2 rounded-lg p-3 max-h-[445px] overflow-y-auto">
+            <div className="w-5/12 border-2 rounded-lg p-3 max-h-[445px] overflow-y-auto">
               {shift && <DriverManeuver driverId={shift.driver!.id} />}
             </div>
           </div>

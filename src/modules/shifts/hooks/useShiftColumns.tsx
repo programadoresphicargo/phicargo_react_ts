@@ -217,6 +217,14 @@ export const useShiftColumns = (
         accessorFn: (row) => row.cp_assigned,
         header: 'Viaje programado',
       },
+      {
+        accessorFn: (row) => row.maneuver1,
+        header: 'Maniobra 1',
+      },
+      {
+        accessorFn: (row) => row.maneuver2,
+        header: 'Maniobra 2',
+      },
     ],
     [kmByKey],
   );

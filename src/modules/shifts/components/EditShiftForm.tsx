@@ -1,4 +1,4 @@
-import { DatePickerInput, DriverSearchInput, TextareaInput, VehicleSearchInput } from '@/components/inputs';
+import { DatePickerInput, DriverSearchInput, SelectInput, TextareaInput, VehicleSearchInput } from '@/components/inputs';
 import { Shift, ShiftEdit } from '../models';
 import { SubmitHandler, useForm } from 'react-hook-form';
 
@@ -77,6 +77,30 @@ export const EditShiftForm = ({ shift, enabled }: Props) => {
         minRows={6}
         isDisabled={!enabled}
       />
+      <div className="flex gap-4">
+        <SelectInput
+          control={control}
+          name="maneuver1"
+          label="Maniobra 1"
+          isDisabled={!enabled}
+          items={[
+            { key: 'IMPORTACIÓN', value: 'IMPORTACIÓN' },
+            { key: 'EXPORTACIÓN', value: 'EXPORTACIÓN' },
+            { key: 'VACIO', value: 'VACIO' },
+          ]}
+        />
+        <SelectInput
+          control={control}
+          name="maneuver2"
+          label="Maniobra 2"
+          isDisabled={!enabled}
+          items={[
+            { key: 'IMPORTACIÓN', value: 'IMPORTACIÓN' },
+            { key: 'EXPORTACIÓN', value: 'EXPORTACIÓN' },
+            { key: 'VACIO', value: 'VACIO' },
+          ]}
+        />
+      </div>
       <div className="flex justify-between mt-4 text-sm text-gray-600">
         <div>
           <p>
@@ -91,12 +115,13 @@ export const EditShiftForm = ({ shift, enabled }: Props) => {
           </p>
         </div>
         <Button
-          variant="flat"
-          color="primary"
+          radius="md"
+          color="success"
+          className='text-white'
           onPress={() => handleSubmit(onSubmit)()}
           isDisabled={!enabled}
         >
-          Guardar
+          Guardar cambios
         </Button>
       </div>
     </>
