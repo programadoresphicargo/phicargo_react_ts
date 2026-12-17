@@ -99,7 +99,7 @@ const ShiftDetail = () => {
             <Typography sx={{ ml: 2, flex: 1 }} variant="h6" component="div">
               Detalles del turno
             </Typography>
-            <Button autoFocus onPress={onClose} color="primary" radius="full">
+            <Button autoFocus onPress={onClose} color="primary" radius="md" size="sm">
               Cancelar
             </Button>
           </Toolbar>
@@ -108,7 +108,7 @@ const ShiftDetail = () => {
           <div className="flex flex-row gap-4 p-2 border-2 rounded-lg">
             <Button
               size="sm"
-              radius="full"
+              radius="md"
               color={formEnabled ? 'danger' : 'primary'}
               startContent={<FaEdit />}
               onPress={() => setFormEnabled(!formEnabled)}
@@ -118,7 +118,7 @@ const ShiftDetail = () => {
             <Button
               size="sm"
               color="default"
-              radius="full"
+              radius="md"
               startContent={
                 shift?.locked ? <MdOutlineLock /> : <MdOutlineLockOpen />
               }
@@ -128,7 +128,7 @@ const ShiftDetail = () => {
               {shift?.locked ? 'Desfijar' : 'Fijar'}
             </Button>
             <Button
-              radius="full"
+              radius="md"
               size="sm"
               color="secondary"
               startContent={<MdOutlineArchive />}
@@ -150,7 +150,7 @@ const ShiftDetail = () => {
               variant="solid"
               color="primary"
               className="text-white"
-              radius="full"
+              radius="md"
               startContent={
                 <HiQueueList style={{ transform: 'rotate(180deg)' }} />
               }
@@ -160,7 +160,7 @@ const ShiftDetail = () => {
             </Button>
 
             <Button
-              radius="full"
+              radius="md"
               size="sm"
               color="danger"
               startContent={<MdOutlineArchive />}
