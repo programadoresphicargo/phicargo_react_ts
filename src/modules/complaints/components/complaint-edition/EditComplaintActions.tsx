@@ -1,12 +1,14 @@
 import { Alert } from '@/components/ui';
 import type { Complaint, ComplaintActionCreate, ComplaintForm } from '../../models';
 import { Control, useFieldArray } from 'react-hook-form';
-import { ComplaintActionCard } from '../ComplaintActionCard';
 import { CreateActionsForm } from '../complaint-creation/CreateActionsForm';
 import { Card, CardBody, CardHeader, Divider } from '@heroui/react';
 import { Button } from '@heroui/react';
 import { useState } from 'react';
 import dayjs from 'dayjs';
+import { UpdateActionStatusOptions } from './UpdateActionStatusOptions';
+import { Chip } from '@mui/material';
+import { complaintActionStatus } from '../../utilities';
 
 interface Props {
   complaint: Complaint;
@@ -24,10 +26,11 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
   }
 
   const { fields: actions, append, update } = useFieldArray<
-    ComplaintForm, "actions"
+    ComplaintForm, "actions", "fieldId"
   >({
     control,
     name: "actions",
+    keyName: "fieldId",
   });
 
   const [open, setOpen] = useState(false);
@@ -67,15 +70,33 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
 
   return (
     <Card>
-      <CardHeader>
-        {type.toUpperCase()}
+      <CardHeader className="flex items-center gap-3 px-4 py-3">
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary">
+          <i className={`bi ${type === 'plan de accion'
+            ? 'bi-clipboard-check'
+            : 'bi-lightning-charge'} text-lg`} />
+        </div>
+
+        <div className="flex flex-col gap-0.5">
+          <span className="text-sm font-semibold tracking-tight text-foreground">
+            {type === 'plan de accion'
+              ? 'Plan de acción'
+              : 'Acción inmediata'}
+          </span>
+
+          <span className="text-xs text-default-500">
+            {type === 'plan de accion'
+              ? 'Acciones correctivas y seguimiento'
+              : 'Medidas de atención inmediata'}
+          </span>
+        </div>
       </CardHeader>
       <Divider></Divider>
       <CardBody>
 
         <div className='gap-3 mb-3'>
           <Button
-            color="success"
+            color="primary"
             className='text-white'
             radius="md"
             size="sm"
@@ -99,16 +120,79 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
           if (action.type !== type) return null;
 
           return (
-            <div
-              key={action.id ?? action.id ?? index}
-              onClick={() => {
-                if (isDisabled) return;
+            <div key={action.fieldId}>
+              <div className="mx-2 rounded-lg border border-default-200 bg-content1 px-3 py-2.5 hover:border-primary-300 transition-colors">
 
-                setEditingIndex(index);
-                setOpen(true);
-              }}
-            >
-              <ComplaintActionCard action={action} />
+                {/* Encabezado */}
+                <div className="flex items-center justify-between gap-2">
+
+                  <div className="flex min-w-0 items-center gap-2">
+                    <i className="bi bi-person-circle text-default-400"></i>
+
+                    <h3 className="truncate text-sm font-semibold uppercase text-foreground">
+                      {action.responsible}
+                    </h3>
+
+                    <Chip
+                      label={complaintActionStatus.getLabel(action.status)}
+                      color={complaintActionStatus.getColor(action.status)}
+                      variant="outlined"
+                      size="medium"
+                    />
+
+                    <Button
+                      size='sm'
+                      color='success'
+                      className='text-white'
+                      radius='md'
+                      onPress={() => {
+                        setEditingIndex(index);
+                        setOpen(true);
+                      }}>
+                      Editar
+                    </Button>
+                  </div>
+
+                  <div className="shrink-0">
+                    {action.id && (
+                      <UpdateActionStatusOptions actionId={action.id} />
+                    )}
+                  </div>
+
+                </div>
+
+                {/* Acción */}
+                <p className="mt-2 text-sm text-default-700 whitespace-pre-wrap leading-snug">
+                  {action.action_plan}
+                </p>
+
+                {/* Información */}
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+
+                  <span className="text-xs text-primary font-medium">
+                    <i className="bi bi-tag mr-1"></i>
+                    {action.type}
+                  </span>
+
+                  <span className="text-xs text-default-500">
+                    <i className="bi bi-calendar-event mr-1"></i>
+                    Compromiso: {action.commitment_date
+                      ? dayjs(action.commitment_date).format('DD/MM/YYYY')
+                      : 'Sin fecha'}
+                  </span>
+
+                </div>
+
+                {/* Pie */}
+                <div className="mt-2 border-t border-default-100 pt-2">
+                  <span className="text-xs text-default-400">
+                    <i className="bi bi-person-check mr-1"></i>
+                    {action.created_by?.name ?? ""}
+                    <span className="mx-1.5">·</span>
+                    {action.created_at ? dayjs(action.created_at)?.format('DD/MM/YYYY') : "Sin fecha"}
+                  </span>
+                </div>
+              </div>
             </div>
           );
         })}

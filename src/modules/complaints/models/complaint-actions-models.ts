@@ -18,8 +18,8 @@ export interface ComplaintActionBase {
 
 export interface ComplaintActionForm extends ComplaintActionBase {
   status: ComplaintActionStatus;
-  createdAt?: Dayjs;
-  createdBy?: UserRead;
+  created_at?: Dayjs;
+  created_by?: UserRead;
 }
 
 export interface ComplaintAction extends ComplaintActionBase {

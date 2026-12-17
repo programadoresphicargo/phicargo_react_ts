@@ -89,7 +89,7 @@ export const UpdateComplaintStatus = ({ complaint, onClose }: Props) => {
       </div>
       <MuiAlertDialog
         title={`Actualizar Estatus de la acción a`}
-        message="¿Está seguro de que desea actualizar el estatus de la acción?"
+        message="¿Está seguro de que desea actualizar el estatus de la acción2?"
         open={openAlert}
         onClose={() => setOpenAlert(false)}
         severity="warning"
