@@ -18,6 +18,8 @@ const trasnformShiftToEdit = (shift: Shift): ShiftEdit => ({
   driverId: shift.driver.id,
   arrivalAt: shift.arrivalAt,
   comments: shift.comments || '',
+  maneuver1: shift.maneuver1,
+  maneuver2: shift.maneuver2
 });
 
 interface Props {
