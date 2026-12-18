@@ -116,87 +116,90 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
           />
         )}
 
-        {actions.map((action, index) => {
-          if (action.type !== type) return null;
 
-          return (
-            <div key={action.fieldId}>
-              <div className="mx-2 rounded-lg border border-default-200 bg-content1 px-3 py-2.5 hover:border-primary-300 transition-colors">
 
-                {/* Encabezado */}
-                <div className="flex items-center justify-between gap-2">
+        <div className="space-y-3">
+          {actions.map((action, index) => {
+            if (action.type !== type) return null;
 
-                  <div className="flex min-w-0 items-center gap-2">
-                    <i className="bi bi-person-circle text-default-400"></i>
+            return (
+              <div key={action.fieldId} className="border-b border-default-200 pb-3">
+                <div className="rounded-lg border border-default-200 bg-content1 px-3 py-2">
 
-                    <h3 className="truncate text-sm font-semibold uppercase text-foreground">
-                      {action.responsible}
-                    </h3>
+                  {/* Encabezado */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <i className="bi bi-person-circle text-default-400" />
 
-                    <Chip
-                      label={complaintActionStatus.getLabel(action.status)}
-                      color={complaintActionStatus.getColor(action.status)}
-                      variant="outlined"
-                      size="medium"
-                    />
+                      <h3 className="truncate text-xs font-semibold uppercase">
+                        {action.responsible}
+                      </h3>
 
-                    <Button
-                      size='sm'
-                      color='success'
-                      className='text-white'
-                      radius='md'
-                      isDisabled={isDisabled}
-                      onPress={() => {
-                        setEditingIndex(index);
-                        setOpen(true);
-                      }}>
-                      Editar
-                    </Button>
+                      <Chip
+                        label={complaintActionStatus.getLabel(action.status)}
+                        color={complaintActionStatus.getColor(action.status)}
+                        variant="outlined"
+                        size="small"
+                      />
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1">
+                      <Button
+                        size="sm"
+                        color="primary"
+                        variant="light"
+                        isDisabled={isDisabled}
+                        onPress={() => {
+                          setEditingIndex(index);
+                          setOpen(true);
+                        }}
+                      >
+                        <i className="bi bi-pencil" />
+                      </Button>
+
+                      {action.id && action.complaint_id && !isDisabled && (
+                        <UpdateActionStatusOptions
+                          actionId={action.id}
+                          complaint_id={action.complaint_id}
+                        />
+                      )}
+                    </div>
                   </div>
 
-                  <div className="shrink-0">
-                    {(action.id && action.complaint_id) && !isDisabled && (
-                      <UpdateActionStatusOptions actionId={action.id} complaint_id={action.complaint_id} />
-                    )}
+                  {/* Acción */}
+                  <p className="mt-1.5 text-sm leading-snug text-default-700 whitespace-pre-wrap">
+                    {action.action_plan}
+                  </p>
+
+                  {/* Información */}
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span className="text-xs text-primary font-medium">
+                      <i className="bi bi-tag mr-1" />
+                      {action.type}
+                    </span>
+
+                    <span className="text-xs text-default-500">
+                      <i className="bi bi-calendar-event mr-1" />
+                      Compromiso: {action.commitment_date
+                        ? dayjs(action.commitment_date).format('DD/MM/YYYY')
+                        : 'Sin fecha'}
+                    </span>
+
+                    <span className="text-xs text-default-400">
+                      <i className="bi bi-person-check mr-1" />
+                      {action.created_by?.name ?? ''}
+                      <span className="mx-1">·</span>
+                      {action.created_at
+                        ? dayjs(action.created_at).format('DD/MM/YYYY')
+                        : 'Sin fecha'}
+                    </span>
                   </div>
 
-                </div>
-
-                {/* Acción */}
-                <p className="mt-2 text-sm text-default-700 whitespace-pre-wrap leading-snug">
-                  {action.action_plan}
-                </p>
-
-                {/* Información */}
-                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-
-                  <span className="text-xs text-primary font-medium">
-                    <i className="bi bi-tag mr-1"></i>
-                    {action.type}
-                  </span>
-
-                  <span className="text-xs text-default-500">
-                    <i className="bi bi-calendar-event mr-1"></i>
-                    Compromiso: {action.commitment_date
-                      ? dayjs(action.commitment_date).format('DD/MM/YYYY')
-                      : 'Sin fecha'}
-                  </span>
-
-                </div>
-
-                {/* Pie */}
-                <div className="mt-2 border-t border-default-100 pt-2">
-                  <span className="text-xs text-default-400">
-                    <i className="bi bi-person-check mr-1"></i>
-                    {action.created_by?.name ?? ""}
-                    <span className="mx-1.5">·</span>
-                    {action.created_at ? dayjs(action.created_at)?.format('DD/MM/YYYY') : "Sin fecha"}
-                  </span>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
 
         <CreateActionsForm
           open={open}
