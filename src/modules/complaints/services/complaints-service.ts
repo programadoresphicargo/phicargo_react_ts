@@ -1,4 +1,5 @@
 import type {
+  AttachmentUpload,
   Complaint,
   ComplaintAction,
   ComplaintActionUpdate,
@@ -49,6 +50,30 @@ export class ComplaintsService {
     try {
       const formData = new FormData();
       formData.append('data', JSON.stringify(updatedItem));
+      const attachments: AttachmentUpload[] = [];
+      updatedItem.actions?.forEach((action) => {
+        action.attachments?.forEach((item) => {
+          if (item.originFileObj) {
+            attachments.push({
+              file: item.originFileObj,
+              entity_type: 'x_complaint_actions',
+              entity_id: action.id!,
+            });
+          }
+        });
+      });
+      attachments.forEach((attachment) => {
+        formData.append('files', attachment.file);
+      });
+      formData.append(
+        'attachments_metadata',
+        JSON.stringify(
+          attachments.map(({ file, ...metadata }, file_index) => ({
+            ...metadata,
+            file_index,
+          })),
+        ),
+      );
       const response = await odooApi.patch(
         `/complaints/${id}`,
         formData,

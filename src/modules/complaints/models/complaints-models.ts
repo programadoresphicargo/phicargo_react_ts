@@ -31,6 +31,7 @@ export interface ComplaintBase {
 }
 
 export type ComplaintUpdate = Partial<ComplaintBase> & {
+  actions?: ComplaintActionForm[];
   status?: ComplaintStatus;
 };
 

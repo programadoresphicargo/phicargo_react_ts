@@ -1,11 +1,13 @@
 
 import type { ComplaintActionCreate } from '../../models';
 import { useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { Dialog, DialogContent, DialogTitle } from '@mui/material';
 import { Button, Progress } from '@heroui/react';
 import { AutocompleteInput, TextInput, TextareaInput } from '@/components/inputs';
 import { DatePickerElement } from 'react-hook-form-mui/date-pickers';
+import { Upload, UploadProps } from 'antd';
+import ViewerFiles from '@/phicargo/onedrive/ViewerFiles';
 
 interface Props {
   open: boolean;
@@ -24,6 +26,13 @@ export const CreateActionsForm = ({
   isLoading,
   isDisabled,
 }: Props) => {
+
+  const uploadProps: UploadProps = {
+    name: "file",
+    multiple: true,
+    listType: 'picture-card',
+    beforeUpload: () => false,
+  };
 
   const { control, handleSubmit, reset } = useForm<ComplaintActionCreate>({
     defaultValues,
@@ -97,6 +106,25 @@ export const CreateActionsForm = ({
             rules={{ required: 'Fecha compromiso requerida' }}
           />
 
+          {defaultValues.id && (
+            <ViewerFiles id={defaultValues.id} table='x_complaint_actions'></ViewerFiles>
+          )}
+          
+          <Controller
+            control={control}
+            name="attachments"
+            render={({ field }) => (
+              <Upload
+                {...uploadProps}
+                disabled={isDisabled}
+                fileList={field.value ?? []}
+                onChange={({ fileList }) => field.onChange(fileList)}
+              >
+                + Agregar
+              </Upload>
+            )}
+          />
+
         </div>
 
       </DialogContent>
@@ -114,7 +142,7 @@ export const CreateActionsForm = ({
           className="font-medium text-white"
           isDisabled={isDisabled || isLoading}
         >
-          Registrar acción
+          {defaultValues.id ? 'Guardar cambios' : 'Registrar acción'}
         </Button>
 
       </div>

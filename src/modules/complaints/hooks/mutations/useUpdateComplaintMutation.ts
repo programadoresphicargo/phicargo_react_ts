@@ -10,10 +10,13 @@ export const useUpdateComplaintMutation = () => {
 
   const updateComplaintMutation = useMutation({
     mutationFn: ComplaintsService.updateComplaint,
-    onSuccess: (data) => {
+    onSuccess: async (data, variables) => {
       queryClient.setQueryData<Complaint[]>([COMPLAINTS_QUERY_KEY], (prev) =>
         prev?.map((c) => (c.id === data.id ? data : c)),
       );
+      await queryClient.invalidateQueries({
+        queryKey: [COMPLAINTS_QUERY_KEY, 'complaint', variables.id],
+      });
       toast.success('Queja actualizada correctamente');
     },
     onError: (error) => {
