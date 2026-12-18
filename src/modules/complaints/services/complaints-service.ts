@@ -47,9 +47,11 @@ export class ComplaintsService {
     updatedItem,
   }: UpdatableItem<ComplaintUpdate>): Promise<Complaint> {
     try {
+      const formData = new FormData();
+      formData.append('data', JSON.stringify(updatedItem));
       const response = await odooApi.patch(
         `/complaints/${id}`,
-        updatedItem,
+        formData,
       );
       return response.data;
     } catch (error) {
