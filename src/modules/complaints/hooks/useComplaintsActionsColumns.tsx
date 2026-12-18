@@ -9,11 +9,6 @@ export const useComplaintsActionsColumns = () => {
   const columns = useMemo<MRT_ColumnDef<ComplaintAction>[]>(() => {
     return [
       {
-        accessorKey: 'id',
-        header: 'ID',
-        Cell: ({ cell }) => `${cell.getValue<string>()}`,
-      },
-      {
         accessorKey: 'complaint_id',
         header: 'No conformidad',
         Cell: ({ cell }) => `NC-${cell.getValue<string>()}`,
@@ -38,6 +33,14 @@ export const useComplaintsActionsColumns = () => {
       {
         accessorKey: 'commitment_date',
         header: 'Fecha compromiso',
+      },
+      {
+        accessorKey: 'dias_restantes',
+        header: 'Días restantes',
+      },
+      {
+        accessorKey: 'estado',
+        header: 'Estado',
       },
       {
         accessorKey: 'status',
