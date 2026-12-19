@@ -2,11 +2,9 @@
 import { useEffect, useState } from "react";
 import { Progress } from "@heroui/react";
 import {
-    Image as ImageIcon,
     X,
     ChevronLeft,
     ChevronRight,
-    ZoomIn,
     FileImage,
     FileText,
     FileSpreadsheet,
