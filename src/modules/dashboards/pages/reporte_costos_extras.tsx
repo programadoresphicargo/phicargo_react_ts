@@ -175,6 +175,7 @@ function ReporteCostosExtras() {
       className="text-white"
       isLoading={loading}
      >
+      <i className="bi bi-download"></i>
       Generar Reporte
      </Button>
     </div>
