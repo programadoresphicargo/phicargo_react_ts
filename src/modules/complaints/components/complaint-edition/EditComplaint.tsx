@@ -124,7 +124,7 @@ export const EditComplaint = ({ onClose, id }: Props) => {
         }}
       >
         {complaint?.id && (
-          `Editar No Conformidad #${complaint.id}`
+          `Editar`
         )}
         <Box sx={{ display: 'flex', gap: '1rem' }}>
           <Button onPress={() => onClose()} radius='md' size='sm' color='primary'>Cerrar</Button>
