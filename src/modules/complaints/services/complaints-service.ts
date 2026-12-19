@@ -48,6 +48,7 @@ export class ComplaintsService {
     updatedItem,
   }: UpdatableItem<ComplaintUpdate>): Promise<Complaint> {
     try {
+      console.log(updatedItem);
       const formData = new FormData();
       formData.append('data', JSON.stringify(updatedItem));
       const attachments: AttachmentUpload[] = [];

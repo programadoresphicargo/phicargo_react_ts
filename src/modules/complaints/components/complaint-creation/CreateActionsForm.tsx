@@ -109,7 +109,7 @@ export const CreateActionsForm = ({
           {defaultValues.id && (
             <ViewerFiles id={defaultValues.id} table='x_complaint_actions'></ViewerFiles>
           )}
-          
+
           <Controller
             control={control}
             name="attachments"
@@ -138,7 +138,7 @@ export const CreateActionsForm = ({
         <Button
           onPress={() => handleSubmit(onSubmit)()}
           isLoading={isLoading}
-          color="primary"
+          color={defaultValues.id ? 'primary' : 'success'}
           className="font-medium text-white"
           isDisabled={isDisabled || isLoading}
         >
