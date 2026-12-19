@@ -46,6 +46,7 @@ export const useComplaintsColumns = () => {
           const status = row.original.status;
           return (
             <Chip
+              sx={{ fontFamily: 'Inter' }}
               label={complaintStatus.getLabel(status)}
               color={complaintStatus.getColor(status)}
               size="small"
