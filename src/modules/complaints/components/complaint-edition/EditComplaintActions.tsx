@@ -42,6 +42,7 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
 
   const handleClose = () => {
     setOpen(false);
+    setEditingIndex(null);
   };
 
   const handleCreate = (data: ComplaintActionCreate) => {
@@ -52,7 +53,7 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
       client_id: crypto.randomUUID(),
     });
 
-    setOpen(false);
+    handleClose();
   };
 
   const handleEdit = (data: ComplaintActionCreate) => {
@@ -64,7 +65,7 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
       type,
     });
 
-    setOpen(false);
+    handleClose();
   };
 
   const isDisabled = (complaint.status !== "open" && complaint.status !== "in_process") ? true : false;
