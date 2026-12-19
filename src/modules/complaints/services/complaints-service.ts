@@ -59,6 +59,7 @@ export class ComplaintsService {
               file: item.originFileObj,
               entity_type: 'x_complaint_actions',
               entity_id: action.id!,
+              client_id: action.client_id!
             });
           }
         });

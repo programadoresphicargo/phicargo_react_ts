@@ -49,6 +49,7 @@ export const EditComplaintActions = ({ complaint, type, control }: Props) => {
       ...data,
       type,
       status: 'pending',
+      client_id: crypto.randomUUID(),
     });
 
     setOpen(false);

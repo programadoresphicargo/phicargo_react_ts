@@ -6,6 +6,7 @@ export interface AttachmentUpload {
   file: File;
   entity_type: 'complaint' | 'x_complaint_actions' | 'causa_raiz';
   entity_id: number;
+  client_id: string;
 }
 
 export type ComplaintActionStatus =
@@ -21,6 +22,7 @@ export interface ComplaintActionBase {
   commitment_date: Dayjs;
   type: string;
   id?: number;
+  client_id?: string;
 }
 
 export interface ComplaintActionForm extends ComplaintActionBase {
