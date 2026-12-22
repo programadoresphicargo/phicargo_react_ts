@@ -256,20 +256,22 @@ const Solicitudes: React.FC<Props> = ({
           {vista.toUpperCase()}
         </h2>
 
-        <Button
-          radius='md'
-          size='sm'
-          className='text-white'
-          startContent={<i className="bi bi-plus-lg"></i>}
-          color='primary'
-          isDisabled={false}
-          onPress={() => {
-            setIDSolicitud(null);
-            handleClickOpen();
-          }}
-        >
-          Nueva solicitud
-        </Button>
+        {vista == "asignaciones" && (
+          <Button
+            radius='md'
+            size='sm'
+            className='text-white'
+            startContent={<i className="bi bi-plus-lg"></i>}
+            color='primary'
+            isDisabled={false}
+            onPress={() => {
+              setIDSolicitud(null);
+              handleClickOpen();
+            }}
+          >
+            Nueva solicitud
+          </Button>
+        )}
 
         <Button
           radius='md'
