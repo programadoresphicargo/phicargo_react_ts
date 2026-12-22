@@ -138,86 +138,118 @@ const ShiftsPage = () => {
       },
     }),
     renderTopToolbarCustomActions: () => (
-      <div className="flex items-center gap-4">
-        <h1 className="tracking-tight font-semibold lg:text-2xl bg-gradient-to-r from-[#0b2149] to-[#002887] text-transparent bg-clip-text">
+      <div className="w-full flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-1">
+
+        {/* Título */}
+        <h1 className="text-lg font-semibold tracking-tight text-white whitespace-nowrap">
           Control de turnos
         </h1>
-        <Button
-          color='primary'
-          onPress={() => navigate('/turnos/crear')}
-          radius='md'
-          size='sm'
-          startContent={<i className="bi bi-plus-circle"></i>}>
-          Ingresar turno
-        </Button>
-        <Button
-          radius='md'
-          size='sm'
-          color="secondary"
-          startContent={<HiQueueList />}
-          onPress={() => navigate('/turnos/cola')}
-        >
-          Operadores en cola
-        </Button>
-        <Button
-          radius='md'
-          size='sm'
-          color="success"
-          className='text-white'
-          startContent={<HiQueueList />}
-          onPress={() => navigate('/turnos/historial-asignado')}
-        >
-          Historial
-        </Button>
-        <Button
-          radius='md'
-          size='sm'
-          color="danger"
-          className='text-white'
-          startContent={<HiQueueList />}
-          onPress={() => navigate('/turnos/actividad')}
-        >
-          Actividad
-        </Button>
-        <ExportExcelButton
-          size="small"
-          onClick={() => exportTo.exportData(data)}
-        />
-        <Tooltip arrow title="Refrescar">
-          <IconButton onClick={() => refetch()}>
-            <RefreshIcon />
-          </IconButton>
-        </Tooltip>
 
-        <div style={{ display: 'flex', flexDirection: 'row', gap: 6, alignItems: 'center', }}>
-          <label style={{ fontWeight: 600 }}>
-            Rango km recorridos
-          </label>
+        {/* Acciones y navegación */}
+        <div className="flex flex-wrap items-center gap-1.5">
 
-          <DateRangePicker
-            value={range}
-            onChange={(value) => {
-              if (value && value.length === 2) {
-                setRange(value as [Date, Date]);
-                refetch();
-              }
-            }}
-            placeholder="Selecciona un rango de fechas"
-            format="yyyy-MM-dd"
+          <Button
+            color="primary"
+            radius="md"
+            size="sm"
+            startContent={<i className="bi bi-plus-circle" />}
+            onPress={() => navigate('/turnos/crear')}
+          >
+            Ingresar turno
+          </Button>
+
+          <Button
+            variant="solid"
+            radius="md"
+            size="sm"
+            startContent={<HiQueueList />}
+            onPress={() => navigate('/turnos/cola')}
+          >
+            Cola
+          </Button>
+
+          <Button
+            color="default"
+            radius="md"
+            size="sm"
+            startContent={<i className="bi bi-clock-history" />}
+            onPress={() => navigate('/turnos/historial-asignado')}
+          >
+            Historial
+          </Button>
+
+          <Button
+            color="default"
+            radius="md"
+            size="sm"
+            startContent={<i className="bi bi-activity" />}
+            onPress={() => navigate('/turnos/actividad')}
+          >
+            Actividad
+          </Button>
+
+          <Button
+            variant="flat"
+            color="secondary"
+            radius="md"
+            size="sm"
+            onPress={() => setOpen(true)}
+          >
+            Asignar viajes
+          </Button>
+
+          {/* Filtro */}
+          <div className="flex items-center gap-1">
+            <DateRangePicker
+              value={range}
+              onChange={(value) => {
+                if (value && value.length === 2) {
+                  setRange(value as [Date, Date]);
+                  refetch();
+                }
+              }}
+              placeholder="Rango de fechas"
+              format="yyyy-MM-dd"
+              size="sm"
+            />
+          </div>
+
+          <ExportExcelButton
+            size="small"
+            onClick={() => exportTo.exportData(data)}
           />
-        </div>
 
-        <Button
-          radius='md'
-          size='sm'
-          color="danger"
-          className='text-white'
-          onPress={() => setOpen(true)}
-        >
-          Asignación de viajes
-        </Button>
+          <Tooltip arrow title="Actualizar">
+            <IconButton
+              color="error"
+              size="small"
+              onClick={() => refetch()}
+            >
+              <RefreshIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+
+        </div>
       </div>
     ),
+    muiTopToolbarProps: {
+      sx: {
+        background: 'linear-gradient(90deg, #002887 0%, #0059b3 100%)',
+        color: 'white',
+        '& .MuiSvgIcon-root': {
+          color: 'white',   // 🎨 iconos en blanco
+        },
+        '& .MuiButton-root': {
+          color: 'white',   // texto de botones en blanco
+        },
+        '& .MuiInputBase-root': {
+          color: 'white',   // texto del buscador
+        },
+        '& .MuiInputBase-root .MuiSvgIcon-root': {
+          color: 'white',   // icono de lupa en blanco
+        },
+      },
+    },
     muiTableContainerProps: {
       sx: {
         height: 'calc(100vh - 230px)',
