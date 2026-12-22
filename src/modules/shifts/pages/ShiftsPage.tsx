@@ -221,6 +221,7 @@ const ShiftsPage = () => {
 
           <ExportExcelButton
             size="small"
+            color="inherit"
             onClick={() => exportTo.exportData(data)}
           />
 
