@@ -11,12 +11,7 @@ import { MRT_Localization_ES } from 'material-react-table/locales/es';
 import { exportToCSV } from '../../utils/export';
 import odooApi from '@/api/odoo-api';
 import SolicitudForm from './form';
-import { useAlmacen } from '../contexto/contexto';
-
-type Solicitudes = {
-  id: number;
-  x_waybill_id: number;
-}
+import { SolicitudEquipo } from './types/type';
 
 type Props = {
   x_tipo: string,
@@ -32,7 +27,6 @@ const Solicitudes: React.FC<Props> = ({
 
   const [id_solicitud, setIDSolicitud] = React.useState<number | null>(null);
   const [open, setOpen] = React.useState(false);
-  const { setModoEdicion, setData } = useAlmacen();
   const [pagination, setPagination] = useState({
     pageIndex: 0,
     pageSize: 80,
@@ -47,7 +41,7 @@ const Solicitudes: React.FC<Props> = ({
     fetchData();
   };
 
-  const [dataSolicitudes, setDataSolicitudes] = useState<Solicitudes[]>([]);
+  const [dataSolicitudes, setDataSolicitudes] = useState<SolicitudEquipo[]>([]);
   const [isLoading, setLoading] = useState(false);
 
   const fetchData = async () => {
@@ -59,7 +53,7 @@ const Solicitudes: React.FC<Props> = ({
         url += `?travel_id=${travel_id}`;
       }
       const response = await odooApi.get(url);
-      let solicitudes: Solicitudes[] = response.data;
+      let solicitudes: SolicitudEquipo[] = response.data;
 
       if (vista === 'solicitudes') {
         solicitudes = solicitudes.filter((sol) => sol.x_waybill_id !== null);
@@ -111,7 +105,7 @@ const Solicitudes: React.FC<Props> = ({
       {
         accessorKey: 'operador',
         header: 'Operador',
-        Cell: ({ cell }: { cell: MRT_Cell<Solicitudes> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<SolicitudEquipo> }) => {
           const operador = cell.getValue<string>();
 
           if (!operador) return;
@@ -226,7 +220,6 @@ const Solicitudes: React.FC<Props> = ({
     muiTableBodyRowProps: ({ row }) => ({
       onClick: () => {
         setIDSolicitud(row.original.id);
-        setModoEdicion(false);
         handleClickOpen();
       },
     }),
@@ -272,9 +265,7 @@ const Solicitudes: React.FC<Props> = ({
           isDisabled={false}
           onPress={() => {
             setIDSolicitud(null);
-            setModoEdicion(true);
             handleClickOpen();
-            setData({});
           }}
         >
           Nueva solicitud
@@ -310,7 +301,13 @@ const Solicitudes: React.FC<Props> = ({
         table={table}
       />
 
-      <SolicitudForm id_solicitud={id_solicitud} open={open} handleClose={handleClose} x_tipo={x_tipo} setID={setIDSolicitud} vista={vista} travel_id={travel_id}></SolicitudForm>
+      <SolicitudForm
+        id_solicitud={id_solicitud}
+        open={open}
+        handleClose={handleClose}
+        x_tipo={x_tipo}
+        vista={vista}
+      />
     </>
   );
 };

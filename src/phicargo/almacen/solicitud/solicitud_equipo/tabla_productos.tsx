@@ -1,45 +1,43 @@
 import {
+  MRT_ColumnDef,
+  MRT_RowSelectionState,
   MaterialReactTable,
   useMaterialReactTable,
 } from 'material-react-table';
-import { Input, Popover, PopoverContent, PopoverTrigger, User, useDisclosure } from "@heroui/react";
-import React, { useContext, useEffect, useMemo, useState } from 'react';
-import AppBar from '@mui/material/AppBar';
-import { Avatar } from "@heroui/react";
+import { useEffect, useMemo, useState } from 'react';
 import { Box } from '@mui/material';
 import { Button } from "@heroui/react"
-import { Chip } from "@heroui/react";
-import CloseIcon from '@mui/icons-material/Close';
-import IconButton from '@mui/material/IconButton';
-import { Image } from 'antd';
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
-import Slide from '@mui/material/Slide';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
 import odooApi from '@/api/odoo-api';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import { useAlmacen } from '../../contexto/contexto';
+import { Equipo, LineaSolicitud, SolicitudEquipo } from '../types/type';
+import { Control, UseFieldArrayAppend, useWatch } from 'react-hook-form';
 
-const TablaProductosDetalle = ({ close, tipo }) => {
+interface Props {
+  control: Control<SolicitudEquipo>;
+  onClose: () => void;
+  append: UseFieldArrayAppend<SolicitudEquipo, 'lineas'>;
+  tipo: string;
+}
 
-  const { data, setData, lineasGlobales, setLineasGlobales } = useAlmacen();
-  const [dataEquipos, setDataEquipo] = useState([]);
-  const [isLoading, setLoading] = useState(false);
-  const [rowSelection, setRowSelection] = useState({}); // 👈 manejar selección
+const TablaProductosDetalle = ({ onClose, tipo, append, control }: Props) => {
 
+  const [dataEquipos, setDataEquipo] = useState<Equipo[]>([]);
+  const [isLoading, setLoading] = useState<boolean>(false);
+  const [rowSelection, setRowSelection] = useState<MRT_RowSelectionState>({});
+  const data = useWatch({
+    control,
+  });
   const fetchData = async () => {
     try {
       setLoading(true);
-      const response = await odooApi.get('/tms_travel/inventario_equipo/');
+      const response = await odooApi.get<Equipo[]>('/tms_travel/inventario_equipo/');
       const filtrados = response.data.filter(item => item.x_tipo === tipo);
       setDataEquipo(filtrados);
       setLoading(false);
     } catch (error) {
       console.error('Error al obtener los datos:', error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -47,7 +45,7 @@ const TablaProductosDetalle = ({ close, tipo }) => {
     fetchData();
   }, []);
 
-  const columns = useMemo(
+  const columns = useMemo<MRT_ColumnDef<Equipo>[]>(
     () => [
       { accessorKey: 'x_name', header: 'Nombre' },
       { accessorKey: 'create_date', header: 'Fecha creación' },
@@ -75,7 +73,7 @@ const TablaProductosDetalle = ({ close, tipo }) => {
       density: 'compact',
       expanded: true,
       showColumnFilters: true,
-      pagination: { pageSize: 80 },
+      pagination: { pageIndex: 0, pageSize: 80 },
     },
     muiTablePaperProps: {
       elevation: 0,
@@ -88,7 +86,18 @@ const TablaProductosDetalle = ({ close, tipo }) => {
       sx: { maxHeight: 'calc(100vh - 300px)' },
     },
     muiTableBodyCellProps: ({ row }) => ({
-      sx: { fontFamily: 'Inter', fontWeight: 'normal', fontSize: '12px' },
+      sx: {
+        backgroundColor: row.subRows?.length
+          ? '#0456cf'
+          : row.index % 2 === 0
+            ? '#FFFFFF'
+            : '#F8F9FA',
+        fontFamily: 'Inter',
+        fontWeight: 'normal',
+        fontSize: '12px',
+        padding: '2px 4px',
+        color: row.subRows?.length ? '#FFFFFF' : '#000000',
+      },
     }),
     renderTopToolbarCustomActions: ({ table }) => (
       <Box
@@ -101,23 +110,25 @@ const TablaProductosDetalle = ({ close, tipo }) => {
         </h1>
 
         <Button
-          radius='full'
+          radius='md'
           className="text-white"
           startContent={<i className="bi bi-arrow-clockwise"></i>}
           color="primary"
           onPress={() => fetchData()}
+          size='sm'
         >
           Actualizar
         </Button>
 
         <Button
-          radius='full'
+          radius='md'
+          size='sm'
           className="text-white"
           color="success"
           isDisabled={Object.keys(rowSelection).length === 0} // deshabilitado si no hay selección
           onPress={() => {
             const selectedRows = table.getSelectedRowModel().rows;
-            const nuevas = selectedRows.map((row) => ({
+            const nuevas: LineaSolicitud[] = selectedRows.map((row) => ({
               id: -(Date.now() + Math.floor(Math.random() * 1000)),
               x_solicitud_id: data.id,
               x_producto_id: row.original.id,
@@ -127,9 +138,9 @@ const TablaProductosDetalle = ({ close, tipo }) => {
               x_cantidad_devuelta: 0,
             }));
 
-            setLineasGlobales((prev) => [...prev, ...nuevas]);
+            append(nuevas);
             setRowSelection({}); // limpiar selección
-            close(); // cerrar modal si quieres
+            onClose(); // cerrar modal si quieres
           }}
         >
           Agregar a solicitud

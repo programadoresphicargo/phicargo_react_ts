@@ -1,43 +1,45 @@
 import {
+  MRT_ColumnDef,
   MaterialReactTable,
   useMaterialReactTable,
 } from 'material-react-table';
-import { Popover, PopoverContent, PopoverTrigger, User, useDisclosure } from "@heroui/react";
-import React, { useContext, useEffect, useMemo, useState } from 'react';
-import AppBar from '@mui/material/AppBar';
-import { Avatar } from "@heroui/react";
+import React, { useMemo } from 'react';
 import { Box } from '@mui/material';
 import { Button } from "@heroui/react"
-import { Chip } from "@heroui/react";
-import CloseIcon from '@mui/icons-material/Close';
-import IconButton from '@mui/material/IconButton';
-import { Image } from 'antd';
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
-import Slide from '@mui/material/Slide';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
-import odooApi from '@/api/odoo-api';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import EPP from '../../inventario/tabla_productos';
-import { useAlmacen } from '../../contexto/contexto';
 import ReservasDetalle from '../reservas';
 import TablaProductosDetalle from './tabla_productos';
-import toast from 'react-hot-toast';
+import { Control, UseFormSetValue, useFieldArray, useWatch } from 'react-hook-form';
+import { LineaSolicitud, SolicitudEquipo } from '../types/type';
 
-const Transition = React.forwardRef(function Transition(props, ref) {
-  return <Slide direction="up" ref={ref} {...props} />;
-});
+interface Props {
+  control: Control<SolicitudEquipo>;
+  setValue: UseFormSetValue<SolicitudEquipo>;
+  tipo: string;
+  modoEdicion: boolean;
+}
 
-const EPPSolicitados = ({ tipo }) => {
+const EPPSolicitados = ({ control, tipo, setValue, modoEdicion }: Props) => {
 
-  const { modoEdicion, setModoEdicion, lineasGlobales, setLineasGlobales, data, setData } = useAlmacen();
-  const [id_solicitud, setIDSolicitud] = React.useState(null);
+  const {
+    fields,
+    append,
+    remove,
+  } = useFieldArray({
+    control,
+    name: 'lineas',
+    keyName: 'fieldId',
+  });
+
+  const data = useWatch({
+    control,
+  });
+
   const [open, setOpen] = React.useState(false);
-  const [linea, setLinea] = React.useState([]);
+  const [linea, setLinea] = React.useState<LineaSolicitud>();
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -49,7 +51,7 @@ const EPPSolicitados = ({ tipo }) => {
 
   const [open_reservas, setOpenReservas] = React.useState(false);
 
-  const handleClickOpenReservas = (data) => {
+  const handleClickOpenReservas = (data: LineaSolicitud) => {
     setOpenReservas(true);
     setLinea(data);
   };
@@ -58,7 +60,7 @@ const EPPSolicitados = ({ tipo }) => {
     setOpenReservas(false);
   };
 
-  const columns = useMemo(
+  const columns = useMemo<MRT_ColumnDef<LineaSolicitud>[]>(
     () => [
       {
         accessorKey: 'x_name',
@@ -70,32 +72,55 @@ const EPPSolicitados = ({ tipo }) => {
         header: 'Tipo de entrega',
         editVariant: 'select',
         editSelectOptions: ['prestamo', 'asignacion', 'Sin entrega fisica'],
-        enableEditing: () => modoEdicion && (!data?.x_studio_estado || data?.x_studio_estado === "borrador"),
-        muiEditTextFieldProps: {
+        enableEditing: () =>
+          modoEdicion &&
+          (!data?.x_studio_estado || data.x_studio_estado === 'borrador'),
+
+        muiEditTextFieldProps: ({ row }) => ({
           select: true,
-          defaultValue: 'prestamo',
-        },
-        Cell: ({ cell }) => (
-          <span style={{ textTransform: 'capitalize' }}>
-            {cell.getValue()}
-          </span>
-        ),
+          onBlur: (event) => {
+            setValue(
+              `lineas.${row.index}.x_tipo_entrega`,
+              event.target.value,
+              {
+                shouldDirty: true,
+                shouldValidate: true,
+              }
+            );
+          },
+        }),
       },
       {
         accessorKey: 'x_cantidad_solicitada',
         header: 'Cantidad solicitada',
-        enableEditing: () => modoEdicion && (!data?.x_studio_estado || data?.x_studio_estado === "borrador"),
+        enableEditing: () =>
+          modoEdicion &&
+          (!data?.x_studio_estado || data.x_studio_estado === 'borrador'),
+
+        muiEditTextFieldProps: ({ row }) => ({
+          type: 'number',
+          onBlur: (event) => {
+            setValue(
+              `lineas.${row.index}.x_cantidad_solicitada`,
+              Number(event.target.value) || 1,
+              {
+                shouldDirty: true,
+                shouldValidate: true,
+              }
+            );
+          },
+        }),
       },
       {
         accessorKey: 'equipo_asignado',
         header: 'Equipo asignado',
         enableEditing: false,
         Cell: ({ cell, row }) => {
-          const estado = cell.getValue();
+          const estado = cell.getValue<string>();
 
           return (
             <Button
-              radius='full'
+              radius='md'
               size="sm"
               color="primary"
               className="text-white"
@@ -110,23 +135,25 @@ const EPPSolicitados = ({ tipo }) => {
         accessorKey: 'delete',
         header: 'Borrar',
         enableEditing: false,
-        Cell: ({ cell, row, table }) => {
-          return <Button radius='full' color='danger' size='sm' onPress={() => deleteReserva(row.original.id)} isDisabled={!modoEdicion}>
+        Cell: ({ row }) => (
+          <Button
+            radius="md"
+            color="danger"
+            size="sm"
+            onPress={() => remove(row.index)}
+            isDisabled={!modoEdicion}
+          >
             Eliminar
           </Button>
-        },
+        ),
       }
     ],
     [modoEdicion],
   );
 
-  const deleteReserva = (id) => {
-    setLineasGlobales(prev => prev.filter(r => r.id !== id));
-  };
-
   const table = useMaterialReactTable({
     columns,
-    data: lineasGlobales,
+    data: fields,
     enableGrouping: true,
     enableGlobalFilter: true,
     enableFilters: true,
@@ -148,7 +175,7 @@ const EPPSolicitados = ({ tipo }) => {
       density: 'compact',
       expanded: true,
       showColumnFilters: true,
-      pagination: { pageSize: 80 },
+      pagination: { pageIndex: 0, pageSize: 80 },
     },
     muiTablePaperProps: {
       elevation: 0,
@@ -168,7 +195,7 @@ const EPPSolicitados = ({ tipo }) => {
         maxHeight: 'calc(100vh - 300px)',
       },
     },
-    renderTopToolbarCustomActions: ({ table }) => (
+    renderTopToolbarCustomActions: () => (
       <Box
         sx={{
           display: 'flex',
@@ -187,7 +214,7 @@ const EPPSolicitados = ({ tipo }) => {
           radius='md'
           size='sm'
           className='text-white'
-          startContent={<i class="bi bi-plus-lg"></i>}
+          startContent={<i className="bi bi-plus-lg"></i>}
           color='primary'
           onPress={() => handleClickOpen()}
           isDisabled={!modoEdicion}
@@ -197,38 +224,18 @@ const EPPSolicitados = ({ tipo }) => {
 
       </Box >
     ),
-    muiTableBodyCellProps: ({ cell, row, table }) => ({
-      onBlur: (event) => {
-        const columnId = cell.column.id;
-        const isEditable = cell.column.columnDef?.enableEditing;
-
-        if (
-          modoEdicion &&
-          isEditable &&
-          (!data?.x_studio_estado || data.x_studio_estado === 'borrador')
-        ) {
-          const newValue = event.target.value;
-
-          const updatedRow = {
-            ...row.original,
-            [columnId]: columnId === 'cantidad' ? parseFloat(newValue) || 1 : newValue,
-          };
-
-          setLineasGlobales((prev) =>
-            prev.map((r) => {
-              if (r.isNew && r.tempId === updatedRow.tempId) return { ...updatedRow };
-              if (!r.isNew && r.id === updatedRow.id) return { ...updatedRow };
-              return r;
-            })
-          );
-
-          console.log(`Campo "${columnId}" actualizado`);
-        }
-      },
+    muiTableBodyCellProps: ({ row }) => ({
       sx: {
+        backgroundColor: row.subRows?.length
+          ? '#0456cf'
+          : row.index % 2 === 0
+            ? '#FFFFFF'
+            : '#F8F9FA',
         fontFamily: 'Inter',
         fontWeight: 'normal',
-        fontSize: '14px',
+        fontSize: '12px',
+        padding: '2px 4px',
+        color: row.subRows?.length ? '#FFFFFF' : '#000000',
       },
     }),
   });
@@ -244,22 +251,18 @@ const EPPSolicitados = ({ tipo }) => {
         onClose={handleClose}
         maxWidth="lg"
         fullWidth
-        TransitionComponent={Transition}
-        scroll="body"
-        sx={{
-          '& .MuiPaper-root': {
-            borderRadius: '28px',        // Opcional, para bordes redondeados
-          }
-        }}>
+        scroll="body">
         <DialogContent>
-          <TablaProductosDetalle close={handleClose} tipo={tipo}></TablaProductosDetalle>
+          <TablaProductosDetalle onClose={handleClose} tipo={tipo} append={append} control={control}></TablaProductosDetalle>
         </DialogContent>
         <DialogActions>
-          <Button onPress={handleClose}>Cancelar</Button>
+          <Button onPress={handleClose} size='sm' radius='md'>Cancelar</Button>
         </DialogActions>
       </Dialog>
 
-      <ReservasDetalle open={open_reservas} handleClose={handleCloseReservas} dataLinea={linea || []}></ReservasDetalle>
+      {linea && (
+        <ReservasDetalle open={open_reservas} handleClose={handleCloseReservas} dataLinea={linea} control={control}></ReservasDetalle>
+      )}
 
     </>
   );

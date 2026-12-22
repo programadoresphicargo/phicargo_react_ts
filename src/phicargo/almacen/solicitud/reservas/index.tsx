@@ -1,20 +1,48 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
+    MRT_ColumnDef,
     MaterialReactTable,
     useMaterialReactTable,
 } from 'material-react-table';
-import { Dialog, DialogContent, DialogTitle, Stack, TextField, Box, DialogActions } from '@mui/material';
+import { Dialog, DialogContent, DialogTitle, Box, DialogActions } from '@mui/material';
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
-import { Button, Select, SelectItem, Textarea, Checkbox, Chip, RadioGroup, Radio } from '@heroui/react';
-import { useAlmacen } from '../../contexto/contexto';
+import { Button, Select, SelectItem, Textarea, Chip, RadioGroup, Radio } from '@heroui/react';
 import SearchUnidad from './search_unidad';
 import toast from 'react-hot-toast';
 import Swal from 'sweetalert2';
 import odooApi from '@/api/odoo-api';
 import { User } from "@heroui/user";
+import { LineaSolicitud, ReservasUnidad, SolicitudEquipo } from '../types/type';
+import { Control, useFieldArray, useWatch } from 'react-hook-form';
+import { useDevolverReserva } from '../hook/useDevolverReserva';
 
-const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
+interface Props {
+    control: Control<SolicitudEquipo>;
+    open: boolean;
+    handleClose: () => void;
+    dataLinea: LineaSolicitud;
+}
 
+const ReservasDetalle = ({ control, open, handleClose, dataLinea }: Props) => {
+
+    const {
+        fields,
+        append,
+        remove,
+        update
+    } = useFieldArray({
+        control,
+        name: 'reservas',
+        keyName: 'fieldId',
+    });
+
+    const reservas = useWatch({
+        control,
+        name: 'reservas',
+    }) ?? [];
+    const data = useWatch({
+        control,
+    });
     const [openDisponible, setOpenDisponible] = React.useState(false);
 
     const handleClickOpenDisponible = () => {
@@ -22,37 +50,47 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
     };
 
     const handleCloseDisponible = () => {
-        console.log('prubea');
         setOpenDisponible(false);
     };
 
-    const { reservasGlobales, setReservasGlobales, modoEdicion, setModoEdicion, data, fetchData } = useAlmacen();
-    const mostrarColumnasRecepcion = ['entregado', 'recepcionado_operador', 'devuelto'].includes(data?.x_studio_estado);
-    const [reservasLinea, setReservasLinea] = useState([]);
+    const mostrarColumnasRecepcion = ['entregado', 'recepcionado_operador', 'devuelto'].includes(data.x_studio_estado!);
     const [isLoading, setLoading] = useState(false);
 
-    useEffect(() => {
-        const filtradas = reservasGlobales.filter(r => r.id_solicitud_equipo_line === dataLinea.id);
-        setReservasLinea(filtradas);
-    }, [dataLinea, reservasGlobales]);
-
-    const updateReserva = () => {
-        setReservasGlobales(prev =>
-            prev.map(r =>
-                r.id_reserva === form.id_reserva ? { ...r, ...form } : r
-            )
+    const reservasLinea = useMemo<ReservasUnidad[]>(() => {
+        const filtradas = reservas.filter(
+            (reserva) => reserva.id_solicitud_equipo_line === dataLinea.id
         );
+
+        return filtradas;
+    }, [reservas, dataLinea.id]);
+
+    const deleteReserva = (id: number) => {
+        const index = reservas.findIndex(
+            (reserva) => reserva.id_reserva === id
+        );
+
+        if (index !== -1) {
+            remove(index);
+        }
     };
 
-    const deleteReserva = (id) => {
-        setReservasGlobales(prev => prev.filter(r => r.id_reserva !== id));
+    const actualizarReserva = (
+        reserva: ReservasUnidad,
+        cambios: Partial<ReservasUnidad>
+    ) => {
+        const index = reservas.findIndex(
+            (item) => item.id_reserva === reserva.id_reserva
+        );
+
+        if (index === -1) return;
+
+        update(index, {
+            ...reservas[index],
+            ...cambios,
+        });
     };
 
-    const handleEdit = (row) => {
-        setForm(row);
-    };
-
-    const columns = useMemo(
+    const columns = useMemo<MRT_ColumnDef<ReservasUnidad>[]>(
         () => [
             { accessorKey: 'id_unidad', header: 'Unidad' },
             { accessorKey: 'x_name', header: 'Descripción' },
@@ -81,41 +119,30 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
                 header: '¿Devuelta?',
                 Cell: ({ row }) => {
                     const reserva = row.original;
-                    console.log(reserva.devuelta);
                     return (
                         <>
                             <RadioGroup
                                 label="¿Producto devuelto?"
                                 orientation="horizontal"
                                 value={
-                                    reserva.devuelta === null
-                                        ? null // 👈 no selecciona nada
+                                    reserva.devuelta === null || reserva.devuelta === undefined
+                                        ? ''
                                         : reserva.devuelta
-                                            ? "si"
-                                            : "no"
+                                            ? 'si'
+                                            : 'no'
                                 }
                                 isDisabled={row.original.fecha_devuelto != null}
                                 onValueChange={(value) => {
-                                    let checked = null;
+                                    const checked: boolean | null =
+                                        value === 'si' ? true :
+                                            value === 'no' ? false :
+                                                null;
 
-                                    if (value === "si") {
-                                        checked = true;
-                                    } else if (value === "no") {
-                                        checked = false;
-                                    }
-
-                                    setReservasGlobales((prev) =>
-                                        prev.map((r) =>
-                                            r.id_reserva === reserva.id_reserva
-                                                ? {
-                                                    ...r,
-                                                    devuelta: checked,
-                                                    motivo_no_devuelta: '',
-                                                    comentarios_no_devuelta: '',
-                                                }
-                                                : r
-                                        )
-                                    );
+                                    actualizarReserva(reserva, {
+                                        devuelta: checked ?? false,
+                                        motivo_no_devuelta: '',
+                                        comentarios_no_devuelta: '',
+                                    });
                                 }}
                             >
                                 <Radio value="si">Sí</Radio>
@@ -139,14 +166,9 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
                                 selectedKeys={[reserva.motivo_no_devuelta || '']}
                                 variant="bordered"
                                 onChange={(e) => {
-                                    const value = e.target.value;
-                                    setReservasGlobales((prev) =>
-                                        prev.map((r) =>
-                                            r.id_reserva === reserva.id_reserva
-                                                ? { ...r, motivo_no_devuelta: value }
-                                                : r
-                                        )
-                                    );
+                                    actualizarReserva(reserva, {
+                                        motivo_no_devuelta: e.target.value,
+                                    });
                                 }}
                             >
                                 <SelectItem key={'extraviado'}>Extraviado</SelectItem>
@@ -161,11 +183,6 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
                 header: 'Comentarios (si no devuelto)',
                 Cell: ({ row }) => {
                     const reserva = row.original;
-                    const [localValue, setLocalValue] = React.useState(reserva.comentarios_no_devuelta || "");
-
-                    React.useEffect(() => {
-                        setLocalValue(reserva.comentarios_no_devuelta || "");
-                    }, [reserva.comentarios_no_devuelta]);
 
                     if (reserva.devuelta) return null;
 
@@ -174,18 +191,12 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
                             className="max-w-xs"
                             variant="bordered"
                             placeholder="Ingresa un comentario"
-                            value={localValue}
-                            isDisabled={row.original.fecha_devuelto != null}
+                            value={reserva.comentarios_no_devuelta ?? ''}
+                            isDisabled={reserva.fecha_devuelto != null}
                             onChange={(e) => {
-                                const value = e.target.value;
-                                setLocalValue(value);
-                                setReservasGlobales((prev) =>
-                                    prev.map((r) =>
-                                        r.id_reserva === reserva.id_reserva
-                                            ? { ...r, comentarios_no_devuelta: value }
-                                            : r
-                                    )
-                                );
+                                actualizarReserva(reserva, {
+                                    comentarios_no_devuelta: e.target.value,
+                                });
                             }}
                         />
                     );
@@ -209,37 +220,28 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
                 },
             },
         ],
-        [setReservasGlobales, reservasGlobales, reservasLinea, mostrarColumnasRecepcion]
+        [fields, reservasLinea, mostrarColumnasRecepcion]
     );
 
-    const marcarTodas = (valor) => {
+    const marcarTodas = (valor: boolean) => {
+        reservasLinea.forEach((reserva) => {
+            if (reserva.fecha_devuelto != null) return;
 
-        const idsLinea = reservasLinea.map(r => r.id_reserva);
-
-        setReservasGlobales(prev =>
-            prev.map(r => {
-
-                if (r.fecha_devuelto != null) {
-                    return r;
-                }
-
-                return idsLinea.includes(r.id_reserva)
-                    ? {
-                        ...r,
-                        devuelta: valor,
-                        motivo_no_devuelta: valor
-                            ? ''
-                            : r.motivo_no_devuelta,
-                        comentarios_no_devuelta: valor
-                            ? ''
-                            : r.comentarios_no_devuelta,
-                    }
-                    : r;
-            })
-        );
+            actualizarReserva(reserva, {
+                devuelta: valor,
+                motivo_no_devuelta: valor
+                    ? ''
+                    : reserva.motivo_no_devuelta,
+                comentarios_no_devuelta: valor
+                    ? ''
+                    : reserva.comentarios_no_devuelta,
+            });
+        });
     };
 
-    const devolver = async (row) => {
+    const actualizar = useDevolverReserva();
+
+    const devolver = async (row: ReservasUnidad) => {
 
         if (!row.devuelta && (!row.motivo_no_devuelta || !row.comentarios_no_devuelta)) {
             toast.error('Por favor completa motivo y comentario en reservas no devueltas.');
@@ -255,26 +257,11 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
         });
 
         if (result.isConfirmed) {
-            try {
-                setLoading(true);
-                const response = await odooApi.patch('/tms_travel/solicitudes_equipo/devolver/reserva/' + data?.id, {
-                    reservas: [row]
-                });
-                if (response.data.status === 'success') {
-                    toast.success(response.data.message);
-                    fetchData(data?.id);
-                } else {
-                    toast.error(response.data.message);
-                }
-            } catch (error) {
-                if (error.response) {
-                    toast.error("Error del servidor:" + error.response.data);
-                } else {
-                    console.error("Error de red:", error.message);
-                }
-            } finally {
-                setLoading(false);
-            }
+            if (!data.id) return;
+            actualizar.mutate({
+                id: data.id,
+                data: row
+            });
         }
     };
 
@@ -337,13 +324,11 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
 
             if (response.data.status === 'success') {
                 toast.success(response.data.message);
-                fetchData(data?.id);
             } else {
                 toast.error(response.data.message);
             }
 
-        } catch (error) {
-
+        } catch (error: any) {
             if (error.response) {
                 toast.error("Error del servidor: " + error.response.data);
             } else {
@@ -374,7 +359,7 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
         initialState: {
             density: 'compact',
             showColumnFilters: true,
-            pagination: { pageSize: 80 },
+            pagination: { pageIndex: 0, pageSize: 80 },
         },
         muiTablePaperProps: {
             elevation: 0,
@@ -389,7 +374,7 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
                 fontSize: '14px',
             },
         },
-        muiTableBodyCellProps: ({ row }) => ({
+        muiTableBodyCellProps: () => ({
             sx: {
                 fontFamily: 'Inter',
                 fontWeight: 'normal',
@@ -408,21 +393,21 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
                 <>
                     {(data?.x_studio_estado === 'borrador' || data?.x_studio_estado === undefined) && (
                         <>
-                            <SearchUnidad data={dataLinea} open={openDisponible} handleClose={handleCloseDisponible}></SearchUnidad>
-                            <Button color='success' radius='full' onPress={handleClickOpenDisponible} className='text-white'>Equipo disponible</Button>
+                            <SearchUnidad data={dataLinea} open={openDisponible} handleClose={handleCloseDisponible} append={append} reservas={reservas}></SearchUnidad>
+                            <Button color='success' radius='md' onPress={handleClickOpenDisponible} className='text-white' size='sm'>Equipo disponible</Button>
                         </>
                     )}
                     {(data?.x_studio_estado === 'entregado' || data?.x_studio_estado === 'recepcionado_operador') && (
                         <>
-                            <Button color="primary" onPress={() => marcarTodas(true)} radius='full'>
+                            <Button color="primary" onPress={() => marcarTodas(true)} radius='md' size='sm'>
                                 Marcar todo devuelto
                             </Button>
-                            <Button color="danger" onPress={() => marcarTodas(false)} radius='full'>
+                            <Button color="danger" onPress={() => marcarTodas(false)} radius='md' size='sm'>
                                 Marcar todo no devuelto
                             </Button>
                             <Button
                                 color="success"
-                                radius="full"
+                                radius='md' size='sm'
                                 className="text-white"
                                 onPress={devolverTodo}
                                 isLoading={isLoading}
@@ -444,8 +429,8 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
                             color="success"
                             size="sm"
                             className='text-white'
-                            radius='full'
-                            isDisabled={['borrador', 'confirmado'].includes(data?.x_studio_estado)}
+                            radius='md'
+                            isDisabled={['borrador', 'confirmado'].includes(data.x_studio_estado!)}
                         >
                             Devolver
                         </Button>
@@ -455,8 +440,8 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
                     onPress={() => deleteReserva(row.original.id_reserva)}
                     color="danger"
                     size="sm"
-                    radius='full'
-                    isDisabled={['confirmado', 'entregado', 'recepcionado_operador'].includes(data?.x_studio_estado)}
+                    radius='md'
+                    isDisabled={['confirmado', 'entregado', 'recepcionado_operador'].includes(data.x_studio_estado!)}
                 >
                     Eliminar
                 </Button>
@@ -468,18 +453,13 @@ const ReservasDetalle = ({ open, handleClose, dataLinea }) => {
     return (
         <Dialog open={open}
             onClose={handleClose}
-            fullScreen
-            PaperProps={{
-                sx: {
-                    borderRadius: '12px',
-                },
-            }}>
+            fullScreen>
             <DialogTitle>Equipo asignado</DialogTitle>
             <DialogContent>
                 <MaterialReactTable table={table} />
             </DialogContent>
             <DialogActions>
-                <Button onPress={handleClose} color='primary' radius='full'>Listo</Button>
+                <Button onPress={handleClose} color='primary' radius='md' size='sm'>Listo</Button>
             </DialogActions>
         </Dialog>
     );

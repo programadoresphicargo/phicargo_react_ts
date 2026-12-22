@@ -8,7 +8,6 @@ import {
 import { toast } from 'react-toastify';
 import odooApi from '@/api/odoo-api';
 import { Button, Select, SelectItem, Textarea } from '@heroui/react';
-import { useAlmacen } from '../contexto/contexto';
 import { Controller, useForm } from 'react-hook-form';
 
 type Cancelacion = {
@@ -39,7 +38,6 @@ const CancelarSolicitudDialog: React.FC<Props> = ({
     });
 
     const [loading, setLoading] = useState(false);
-    const { fetchData } = useAlmacen();
 
     const handleCancel = async (data: Cancelacion) => {
         setLoading(true);
@@ -47,7 +45,6 @@ const CancelarSolicitudDialog: React.FC<Props> = ({
             const response = await odooApi.patch(`/tms_travel/solicitudes_equipo/cancelar/${id_solicitud}`, data);
             if (response.data.status === 'success') {
                 toast.success(response.data.message);
-                fetchData?.(id_solicitud);
                 onClose();
             } else {
                 toast.error(response.data.message);

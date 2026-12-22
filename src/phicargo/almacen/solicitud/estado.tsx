@@ -1,10 +1,18 @@
 import { Steps } from 'antd';
 import { useState, useEffect } from 'react';
-import { useAlmacen } from '../contexto/contexto';
+import { Control, useWatch } from 'react-hook-form';
+import { SolicitudEquipo } from './types/type';
 
-const EstadoSolicitud = () => {
+interface Props {
+    control: Control<SolicitudEquipo>;
+}
 
-    const { data } = useAlmacen();
+const EstadoSolicitud = ({ control }: Props) => {
+
+    const data = useWatch({
+        control,
+    });
+
     const [current, setCurrent] = useState<number>(0);
 
     const stepsMap: Record<string, number> = {
@@ -16,7 +24,7 @@ const EstadoSolicitud = () => {
     };
 
     useEffect(() => {
-        setCurrent(stepsMap[data?.x_studio_estado] ?? 0);
+        setCurrent(stepsMap[data.x_studio_estado!] ?? 0);
     }, [data?.x_studio_estado]);
 
     return (

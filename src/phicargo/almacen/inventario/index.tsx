@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { AlmacenProvider } from '../contexto/contexto';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
 import TabPanel from '@mui/lab/TabPanel';
@@ -37,7 +36,7 @@ const Almacen = () => {
     }, [session]);
 
     return (
-        <AlmacenProvider>
+        <>
             <CustomNavbar pages={pages}></CustomNavbar>
             <TabContext value={value}>
                 <Box sx={{ width: '100%' }}>
@@ -67,7 +66,7 @@ const Almacen = () => {
                     </TabPanel>
                 </Box>
             </TabContext>
-        </AlmacenProvider>
+        </>
     );
 };
 

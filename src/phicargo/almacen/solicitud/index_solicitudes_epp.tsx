@@ -1,5 +1,4 @@
 import React from 'react';
-import { AlmacenProvider } from '../contexto/contexto';
 import Solicitudes from './solicitudes';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
@@ -22,31 +21,28 @@ const Almacen = () => {
 
     return (
         <>
-            <AlmacenProvider>
-                <CustomNavbar pages={pages}></CustomNavbar>
-                <Box sx={{ width: '100%' }}>
-                    <TabContext value={value}>
-                        <Box sx={{ borderColor: 'divider', backgroundColor: '#002887', color: 'white' }}>
-                            <TabList
-                                visibleScrollbar
-                                onChange={handleChange}
-                                textColor="inherit"
-                                sx={{
-                                    '& .MuiTabs-indicator': {
-                                        backgroundColor: 'white',
-                                        height: '3px',
-                                    }
-                                }}>
-                                <Tab label="Solicitudes para viaje" value="1" sx={{ fontFamily: 'Inter' }} />
-                                <Tab label="Asignaciones" value="2" sx={{ fontFamily: 'Inter' }} />
-                            </TabList>
-                        </Box>
-                        <TabPanel value="1" sx={{ padding: 0, margin: 0 }}><Solicitudes x_tipo={'epp'} vista={'solicitudes'}></Solicitudes></TabPanel>
-                        <TabPanel value="2" sx={{ padding: 0, margin: 0 }}><Solicitudes x_tipo={'epp'} vista={'asignaciones'}></Solicitudes></TabPanel>
-                    </TabContext>
-                </Box>
-
-            </AlmacenProvider>
+            <CustomNavbar pages={pages}></CustomNavbar>
+            <Box sx={{ width: '100%' }}>
+                <TabContext value={value}>
+                    <Box sx={{ borderColor: 'divider', backgroundColor: '#002887', color: 'white' }}>
+                        <TabList
+                            visibleScrollbar
+                            onChange={handleChange}
+                            textColor="inherit"
+                            sx={{
+                                '& .MuiTabs-indicator': {
+                                    backgroundColor: 'white',
+                                    height: '3px',
+                                }
+                            }}>
+                            <Tab label="Solicitudes para viaje" value="1" sx={{ fontFamily: 'Inter' }} />
+                            <Tab label="Asignaciones" value="2" sx={{ fontFamily: 'Inter' }} />
+                        </TabList>
+                    </Box>
+                    <TabPanel value="1" sx={{ padding: 0, margin: 0 }}><Solicitudes x_tipo={'epp'} vista={'solicitudes'}></Solicitudes></TabPanel>
+                    <TabPanel value="2" sx={{ padding: 0, margin: 0 }}><Solicitudes x_tipo={'epp'} vista={'asignaciones'}></Solicitudes></TabPanel>
+                </TabContext>
+            </Box>
         </>
     );
 };
