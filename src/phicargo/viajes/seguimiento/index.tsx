@@ -511,16 +511,7 @@ export default function Seguimiento() {
                         </Card>
                     </Grid>
 
-                    <Card className="mt-3">
-                        <CardHeader>
-                            <Chip color="secondary">
-                                Contenedores
-                            </Chip>
-                        </CardHeader>
-                        <CardBody>
-                            <Contenedores></Contenedores>
-                        </CardBody>
-                    </Card>
+                    <Contenedores id_viaje={id_viaje}></Contenedores>
 
                     <Grid size={12}>
                         <Card className="mt-3">

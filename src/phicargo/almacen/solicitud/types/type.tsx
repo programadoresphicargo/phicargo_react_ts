@@ -50,6 +50,7 @@ export type SolicitudEquipo = {
  es_asignacion: boolean;
  x_motivo_cancelacion: string;
  x_comentarios_cancelacion: string;
+ travel_id?: number;
  mails: any[];
  lineas: LineaSolicitud[]
  reservas: ReservasUnidad[]

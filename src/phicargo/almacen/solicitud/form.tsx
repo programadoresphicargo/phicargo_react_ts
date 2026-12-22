@@ -25,6 +25,7 @@ import { useForm } from "react-hook-form";
 import { TextInput, TextareaInput } from "@/components/inputs";
 import { SelectEmpleado } from "@/phicargo/descuentos/components/select_empleados";
 import { useGetSolicitud } from "./hook/useGetSolcitiud";
+import Contenedores from "@/phicargo/viajes/contenedores/contenedores";
 
 type Props = {
     id_solicitud: number | null,
@@ -94,6 +95,7 @@ const SolicitudForm = ({ id_solicitud, open, handleClose, vista, x_tipo }: Props
     const x_motivo_cancelacion = watch("x_motivo_cancelacion");
     const x_comentarios_cancelacion = watch("x_comentarios_cancelacion");
     const mails = watch("mails");
+    const travel_id = watch("travel_id");
 
     const handleSave = async (data: SolicitudEquipo) => {
         setSaving(true);
@@ -491,11 +493,16 @@ const SolicitudForm = ({ id_solicitud, open, handleClose, vista, x_tipo }: Props
                                 </CardBody>
                             </Card>
 
+                            {travel_id && (
+                                <Contenedores id_viaje={travel_id}></Contenedores>
+                            )}
+
                             <Card className="mt-4">
                                 <CardBody>
                                     <EPPSolicitados tipo={x_tipo} control={control} setValue={setValue} modoEdicion={modoEdicion}></EPPSolicitados>
                                 </CardBody>
                             </Card>
+
                         </Grid>
 
                         <Grid item xs={12} md={3}>
