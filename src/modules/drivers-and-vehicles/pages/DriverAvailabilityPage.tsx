@@ -72,6 +72,9 @@ const exportConf: ExportConfig<Driver> = {
     { accessorFn: (data) => data.licenseId, header: 'LICENCIA' },
     { accessorFn: (data) => data.licenseType, header: 'TIPO LICENCIA' },
     { accessorFn: (data) => data.modality, header: 'MODALIDAD' },
+    { accessorFn: (data) => data.aduanaControl, header: 'R CONTROL' },
+    { accessorFn: (data) => data.aduanaGafete, header: 'GAFETE ÚNICO' },
+    { accessorFn: (data) => data.aduanaGafeteInicio, header: 'G.U. INICIO' },
     { accessorFn: (data) => data.licenseExpiration?.format('DD/MM/YYYY'), header: 'FECHA DE EXPIRACIÓN' },
     {
       accessorFn: (data) => {
