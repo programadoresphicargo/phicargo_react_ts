@@ -6,7 +6,6 @@ import LastTravels from './last_travels';
 import IncidentsShift from './IncidentsShift';
 import { Popover, PopoverTrigger, PopoverContent } from "@heroui/react";
 import dayjs from 'dayjs';
-import { Row } from 'rsuite';
 
 type KmData = {
   total_km: number | null;
