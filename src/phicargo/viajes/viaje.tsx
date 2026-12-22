@@ -17,7 +17,6 @@ import { useJourneyDialogs } from './seguimiento/funciones';
 import PlantaViaje from "./plantas/tabla";
 import Seguimiento from "./seguimiento";
 import SolicitudesEquipoViaje from "./solicitudes/tabla";
-import { AlmacenProvider } from "../almacen/contexto/contexto";
 import SolicitudesLlantasViajesIndex from "./llantas/index_solicitudes_llantas";
 import ManiobrasViajes from "./maniobras/control";
 import { copiarHTML } from "./cuenta_espejo/cuenta_espejo";
@@ -179,9 +178,7 @@ const Viaje: React.FC<ViajeProps> = ({
 
           <TabPanel value="7" sx={{ padding: 0 }}>
             {value === "7" && (
-              <AlmacenProvider>
-                <SolicitudesEquipoViaje />
-              </AlmacenProvider>
+              <SolicitudesEquipoViaje />
             )}
           </TabPanel>
 
