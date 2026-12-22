@@ -247,7 +247,7 @@ const TablaUnidades = ({ }) => {
         table={table}
       />
 
-      <SolicitudForm id_solicitud={id_solicitud} open={open} handleClose={handleClose} x_tipo={"epp"} setID={setIDSolicitud} vista={'solicitudes'} travel_id={null}></SolicitudForm>
+      <SolicitudForm id_solicitud={id_solicitud} open={open} handleClose={handleClose} x_tipo={"epp"} vista={'solicitudes'}></SolicitudForm>
 
     </>
   );
