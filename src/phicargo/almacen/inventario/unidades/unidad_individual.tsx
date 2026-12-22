@@ -26,7 +26,7 @@ type Historial = {
   nombre: string;
 };
 
-type UnidadType = {
+export type UnidadType = {
   id_unidad: number;
   x_name: string;
   historial: Historial[];

@@ -1,5 +1,6 @@
 import {
   MRT_Cell,
+  MRT_ColumnDef,
   MaterialReactTable,
   useMaterialReactTable,
 } from 'material-react-table';
@@ -14,7 +15,7 @@ import { NumberInput } from "@heroui/react";
 import { toast } from 'react-toastify';
 import Grid from '@mui/material/Grid';
 import HistorialStock from '../historial';
-import Unidad from './unidad_individual';
+import Unidad, { UnidadType } from './unidad_individual';
 import { useAuthContext } from '@/modules/auth/hooks';
 import { Producto } from '../tabla_productos';
 
@@ -57,7 +58,7 @@ const UnidadesProductos = ({ dataProducto, fetchData }: { dataProducto: Producto
     }
   };
 
-  const columns = useMemo(
+  const columns = useMemo<MRT_ColumnDef<UnidadType>[]>(
     () => [
       {
         accessorKey: 'id_unidad',
