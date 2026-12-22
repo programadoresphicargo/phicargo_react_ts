@@ -51,6 +51,7 @@ export interface Shift extends ShiftBase {
   registerUser: UserBasic;
   travel: ShiftTravelInfo | null;
   permisos: DriverUnavailabilityBase[];
+  maintenance_id: number | null;
 }
 
 export type ShiftSimple = Pick<Shift, 'id' | 'shift' | 'arrivalAt' | 'driver'>;

@@ -6,6 +6,7 @@ import LastTravels from './last_travels';
 import IncidentsShift from './IncidentsShift';
 import { Popover, PopoverTrigger, PopoverContent } from "@heroui/react";
 import dayjs from 'dayjs';
+import { Row } from 'rsuite';
 
 type KmData = {
   total_km: number | null;
@@ -117,11 +118,23 @@ export const useShiftColumns = (
       {
         accessorFn: (row) => row.vehicle.name,
         header: 'Unidad',
-        Cell: ({ cell }) => (
-          <span className="text-sm font-semibold text-blue-600">
-            {cell.getValue<string>()}
-          </span>
-        ),
+        Cell: ({ row }) => {
+          const vehicle = row.original.vehicle.name;
+          const maintenance_id = row.original.maintenance_id;
+          if (maintenance_id) {
+            return (
+              <span className="text-sm font-semibold text-danger-600">
+                {vehicle} <i className="bi bi-wrench"></i>
+              </span>
+            );
+          } else {
+            return (
+              <span className="text-sm font-semibold text-primary-600">
+                {vehicle}
+              </span>
+            );
+          }
+        },
       },
       {
         accessorFn: (row) => row.arrivalAt.format('DD/MM/YYYY hh:mm A'),

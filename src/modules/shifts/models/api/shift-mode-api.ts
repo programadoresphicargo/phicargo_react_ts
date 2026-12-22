@@ -51,6 +51,7 @@ export interface ShiftApi extends ShiftBaseApi {
   register_user: UserBasicApi;
   travel: ShiftTravelInfoApi | null;
   permisos: DriverUnavailableApi[];
+  maintenance_id: number | null;
 }
 
 export type ShiftSimpleApi = Pick<ShiftApi, 'id' | 'shift' | 'arrival_at' | 'driver'>;

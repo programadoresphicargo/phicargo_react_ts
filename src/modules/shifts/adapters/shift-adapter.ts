@@ -102,6 +102,7 @@ export const shiftToLocal = (shift: ShiftApi): Shift => ({
   travel: shift.travel ? travelInfoToLocal(shift.travel) : null,
   has_recent_incident: shift.has_recent_incident,
   cp_assigned: shift.cp_assigned,
+  maintenance_id: shift.maintenance_id,
   permisos: (shift.permisos || []).map((p) => ({
     startDate: dayjs(p.start_date),
     endDate: dayjs(p.end_date),
