@@ -159,7 +159,8 @@ const ShiftsPage = () => {
           </Button>
 
           <Button
-            variant="solid"
+            variant="bordered"
+            className="text-white"
             radius="md"
             size="sm"
             startContent={<HiQueueList />}
@@ -169,6 +170,8 @@ const ShiftsPage = () => {
           </Button>
 
           <Button
+            variant="bordered"
+            className="text-white"
             color="default"
             radius="md"
             size="sm"
@@ -179,6 +182,8 @@ const ShiftsPage = () => {
           </Button>
 
           <Button
+            variant="bordered"
+            className="text-white"
             color="default"
             radius="md"
             size="sm"
@@ -189,8 +194,8 @@ const ShiftsPage = () => {
           </Button>
 
           <Button
-            variant="flat"
-            color="secondary"
+            variant="bordered"
+            className="text-white"
             radius="md"
             size="sm"
             onPress={() => setOpen(true)}
