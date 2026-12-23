@@ -479,16 +479,36 @@ const SolicitudForm = ({ id_solicitud, open, handleClose, vista, x_tipo }: Props
                                         )}
 
                                         {vista == 'asignaciones' && (<>
-                                            <Grid item xs={12} sm={6}>
+                                            <Grid item xs={6} sm={6}>
                                                 <SelectEmpleado control={control} name="x_operador_id" label="Empleado" readOnly={!modoEdicion} rules={{ required: true }}></SelectEmpleado>
+                                            </Grid>
+                                            <Grid item xs={6} sm={6}>
+                                                <TextInput control={control} name="x_tipo" label="Tipo de solicitud" variant="flat" readOnly={!modoEdicion}></TextInput>
                                             </Grid>
                                         </>
                                         )}
 
+                                    </Grid>
+                                </CardBody>
+                            </Card>
+
+                            <Card className="mt-3">
+                                <CardHeader style={{
+                                    background: 'linear-gradient(90deg, #0b2149, #002887)',
+                                    color: 'white',
+                                    fontWeight: 'bold'
+                                }}>
+                                    Equipo asignado para viaje
+                                </CardHeader>
+                                <CardBody>
+                                    <Grid container spacing={2}>
                                         <Grid item xs={12} sm={6}>
-                                            <TextInput control={control} name="x_tipo" label="Tipo de solicitud" variant="flat" readOnly={!modoEdicion}></TextInput>
+                                            <TextInput control={control} name="trailer1" label="Remolque 1" variant="flat" readOnly={true}></TextInput>
                                         </Grid>
 
+                                        <Grid item xs={12} sm={6}>
+                                            <TextInput control={control} name="trailer2" label="Remolque 2" variant="flat" readOnly={true}></TextInput>
+                                        </Grid>
                                     </Grid>
                                 </CardBody>
                             </Card>

@@ -52,6 +52,8 @@ export type SolicitudEquipo = {
  x_comentarios_cancelacion: string;
  travel_id?: number;
  mails: any[];
- lineas: LineaSolicitud[]
- reservas: ReservasUnidad[]
+ lineas: LineaSolicitud[];
+ reservas: ReservasUnidad[];
+ trailer1?: string;
+ trailer2?: string;
 }
