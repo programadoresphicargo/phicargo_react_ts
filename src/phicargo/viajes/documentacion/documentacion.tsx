@@ -168,96 +168,126 @@ const Documentacion = ({ }) => {
         overflow: 'hidden',
       },
     },
+
     renderTopToolbarCustomActions: () => (
       <Box
         sx={{
           display: 'flex',
-          gap: '16px',
-          padding: '8px',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          width: '100%',
+          gap: 2,
           flexWrap: 'wrap',
+          px: 1,
+          py: 0.5,
         }}
       >
+        {/* Título */}
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <Box
+            sx={{
+              width: 4,
+              height: 28,
+              borderRadius: 2,
+              bgcolor: '#1d4ed8',
+            }}
+          />
 
-        <h1
-          className="tracking-tight font-semibold lg:text-3xl bg-gradient-to-r from-[#0b2149] to-[#002887] text-transparent bg-clip-text"
+          <Box>
+            <h1 className="text-lg font-bold tracking-tight text-slate-800">
+              Documentación
+            </h1>
+            <span className="text-xs text-slate-500">
+              Gestión de documentos del viaje
+            </span>
+          </Box>
+        </Box>
+
+        {/* Acciones */}
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            flexWrap: 'wrap',
+          }}
         >
-          Documentación
-        </h1>
+          <Button
+            color="primary"
+            radius="md"
+            size="sm"
+            onPress={handleClickOpen}
+            startContent={<i className="bi bi-plus-lg text-xs" />}
+          >
+            Nuevo documento
+          </Button>
 
-        <Button
-          color='primary'
-          radius="md"
-          size="sm"
-          onPress={handleClickOpen}>
-          Nuevo documento
-        </Button>
+          <Box
+            sx={{
+              width: '1px',
+              height: 26,
+              bgcolor: '#e2e8f0',
+              mx: 0.5,
+            }}
+          />
 
-        <Button
-          radius="md"
-          showAnchorIcon
-          as={Link}
-          color="danger"
-          onPress={() => OpenArchive(`/checklist/pdf/${id_viaje}`)}
-          variant="solid"
-          size="sm"
-        >
-          Checklist de viaje
-        </Button>
+          <Button
+            radius="md"
+            size="sm"
+            variant="flat"
+            color="default"
+            startContent={<i className="bi bi-clipboard-check text-sm" />}
+            onPress={() => OpenArchive(`/checklist/pdf/${id_viaje}`)}
+          >
+            Checklist
+          </Button>
 
-        <Button
-          radius="md"
-          showAnchorIcon
-          as={Link}
-          isExternal={true}
-          className="text-white"
-          color="warning"
-          onPress={() => OpenArchive(`/checklist/18puntos/pdf/${id_viaje}`)}
-          variant="solid"
-          size="sm"
-        >
-          Inspección vigilancia
-        </Button>
+          <Button
+            radius="md"
+            size="sm"
+            variant="flat"
+            color="warning"
+            startContent={<i className="bi bi-shield-check text-sm" />}
+            onPress={() => OpenArchive(`/checklist/18puntos/pdf/${id_viaje}`)}
+          >
+            Inspección vigilancia
+          </Button>
 
-        <Button
-          radius="md"
-          showAnchorIcon
-          as={Link}
-          isExternal={true}
-          color="secondary"
-          onPress={() => OpenArchive(`/tms_travel/revision_ocular/bitacoras/pdf/${id_viaje}`)}
-          variant="solid"
-          size="sm"
-        >
-          Revision ocular
-        </Button>
+          <Button
+            radius="md"
+            size="sm"
+            variant="flat"
+            color="secondary"
+            startContent={<i className="bi bi-eye text-sm" />}
+            onPress={() => OpenArchive(`/tms_travel/revision_ocular/bitacoras/pdf/${id_viaje}`)}
+          >
+            Revisión ocular
+          </Button>
 
-        <Button
-          radius="md"
-          showAnchorIcon
-          as={Link}
-          isExternal={true}
-          color="success"
-          className='text-white'
-          onPress={() => OpenArchive(`/tms_travel/horas_servicio/pdf/${id_viaje}`)}
-          variant="solid"
-          size="sm"
-        >
-          Horas de servicio
-        </Button>
+          <Button
+            radius="md"
+            size="sm"
+            variant="flat"
+            color="success"
+            startContent={<i className="bi bi-clock-history text-sm" />}
+            onPress={() => OpenArchive(`/tms_travel/horas_servicio/pdf/${id_viaje}`)}
+          >
+            Horas de servicio
+          </Button>
 
-        <Button
-          radius="md"
-          color="danger"
-          className='text-white'
-          variant="solid"
-          onPress={() => setOpenCorte(true)}
-          size="sm"
-        >
-          Corte parcial estadías
-        </Button>
-
-      </Box >
-    )
+          <Button
+            radius="md"
+            size="sm"
+            variant="flat"
+            color="danger"
+            startContent={<i className="bi bi-calculator text-sm" />}
+            onPress={() => setOpenCorte(true)}
+          >
+            Corte parcial
+          </Button>
+        </Box>
+      </Box>
+    ),
   });
 
   const [open, setOpen] = React.useState(false);
@@ -289,9 +319,7 @@ const Documentacion = ({ }) => {
   };
   return (
     <>
-      <div className='card p-2 rounded'>
-        <MaterialReactTable table={table} />
-      </div>
+      <MaterialReactTable table={table} />
 
       <Dialog
         open={open}

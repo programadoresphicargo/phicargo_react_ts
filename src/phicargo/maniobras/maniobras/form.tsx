@@ -131,10 +131,13 @@ const Formulariomaniobra: React.FC<Props> = ({
 
     const getDrivers = async () => {
         const response = await odooApi.get<Driver[]>('/drivers/');
-        return response.data.map(item => ({
-            key: Number(item.id),
-            label: item.name,
-        }));
+        return [
+            { key: 486, label: 'PERM/OP-03' },
+            ...response.data.map(item => ({
+                key: Number(item.id),
+                label: item.name,
+            })),
+        ];
     };
 
     const getTerminales = async () => {
