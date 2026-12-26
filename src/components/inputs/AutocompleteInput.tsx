@@ -26,6 +26,7 @@ export const AutocompleteInput = <T extends FieldValues>(
     placeholder,
     isLoading,
     searchInput,
+    readOnly = false,
     setSearchInput,
     isVirtualized,
     size
@@ -68,6 +69,7 @@ export const AutocompleteInput = <T extends FieldValues>(
             onSelectionChange={(key) => onChange(handleSelectChange(key as string))}
             isInvalid={fieldState.invalid}
             errorMessage={fieldState.error ? fieldState.error.message : null}
+            isReadOnly={readOnly}
           >
             {(item) => (
               <AutocompleteItem key={item.key} className="capitalize">

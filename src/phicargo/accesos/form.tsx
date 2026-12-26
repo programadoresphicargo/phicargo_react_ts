@@ -676,6 +676,7 @@ const AccesoForm = ({ id_acceso, onClose }: { id_acceso: number | null, onClose:
                                         render={({ field, fieldState }) => (
                                             <DatePicker
                                                 label="Fecha entrada"
+                                                isReadOnly={disabledForm}
                                                 variant={disabledForm ? 'flat' : 'bordered'}
                                                 value={
                                                     field.value
@@ -715,6 +716,7 @@ const AccesoForm = ({ id_acceso, onClose }: { id_acceso: number | null, onClose:
                                         render={({ field, fieldState }) => (
                                             <DatePicker
                                                 label="Fecha salida"
+                                                isReadOnly={disabledForm}
                                                 variant={disabledForm ? 'flat' : 'bordered'}
                                                 value={
                                                     field.value
@@ -788,6 +790,7 @@ const AccesoForm = ({ id_acceso, onClose }: { id_acceso: number | null, onClose:
                                                 control={control}
                                                 label="Empresa visitada"
                                                 name="id_empresa_visitada"
+                                                readOnly={disabledForm}
                                                 variant={disabledForm ? 'flat' : 'bordered'}
                                                 items={empresas_visitadas}
                                                 size="md"
@@ -808,6 +811,7 @@ const AccesoForm = ({ id_acceso, onClose }: { id_acceso: number | null, onClose:
                                                 control={control}
                                                 label="Áreas a visitar"
                                                 name="areas"
+                                                readOnly={disabledForm}
                                                 items={areas}
                                                 variant={disabledForm ? 'flat' : 'bordered'}
                                                 size="md"
