@@ -802,7 +802,7 @@ const AccesoForm = ({ id_acceso, onClose }: { id_acceso: number | null, onClose:
                                                 name="personal_visita"
                                                 label="Nombre(s) del personal a visitar"
                                                 variant={disabledForm ? 'flat' : 'bordered'}
-                                                readOnly={disabledForm}
+                                                isReadOnly={disabledForm}
                                                 rules={{ required: 'Campo obligatorio' }}
                                             />
                                         </Grid>
@@ -860,6 +860,7 @@ const AccesoForm = ({ id_acceso, onClose }: { id_acceso: number | null, onClose:
                                             name="mercancia_ingresada"
                                             placeholder="Ingresar descripción"
                                             variant={disabledForm ? 'flat' : 'bordered'}
+                                            isReadOnly={disabledForm}
                                             rules={{
                                                 required: 'Campo obligatorio'
                                             }}
@@ -894,6 +895,7 @@ const AccesoForm = ({ id_acceso, onClose }: { id_acceso: number | null, onClose:
                                             control={control}
                                             label="Descripción"
                                             name="mercancia_egresada"
+                                            isReadOnly={disabledForm}
                                             placeholder="Ingresar descripción"
                                             variant={disabledForm ? 'flat' : 'bordered'}
                                             rules={{
