@@ -70,13 +70,16 @@ const SelectedVisitantesTable = ({ id_empresa }: Props) => {
                             <TableCell>{visitor.nombre_visitante.toUpperCase()}</TableCell>
                             <TableCell>
                                 <Button
-                                    size='sm'
-                                    color={disabledForm ? "default" : "primary"}
+                                    isIconOnly
+                                    size="sm"
+                                    variant="light"
+                                    color="danger"
                                     isDisabled={disabledForm}
                                     onPress={() => EliminarVisitanteAcceso(visitor.id_visitante)}
-                                    radius='full'
+                                    radius="full"
+                                    title="Eliminar visitante"
                                 >
-                                    <i className="bi bi-x-circle"></i>
+                                    <i className="bi bi-trash3 text-sm"></i>
                                 </Button>
                             </TableCell>
                         </TableRow>
