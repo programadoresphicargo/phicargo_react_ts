@@ -1,5 +1,9 @@
-export type Empresa = {
+export type EmpresaVisitante = {
  id_empresa: number;
+ empresa: string;
+}
+
+export type EmpresaVisitanteCreate = {
  empresa: string;
 }
 

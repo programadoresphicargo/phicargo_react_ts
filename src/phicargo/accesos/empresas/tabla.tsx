@@ -3,19 +3,19 @@ import {
   MaterialReactTable,
   useMaterialReactTable,
 } from 'material-react-table';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import AppBar from '@mui/material/AppBar';
 import { Button } from '@heroui/react';
 import Dialog from '@mui/material/Dialog';
 import FormEmpresa from './form';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
-import odooApi from '@/api/odoo-api';
 import { Box } from '@mui/material';
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
-import { Empresa } from '../types/types';
 import { UseFormSetValue } from 'react-hook-form';
 import { Acceso } from '../form';
+import { EmpresaVisitante } from '../types/types';
+import { useEmpresasVisitantes } from './hooks/useEmpresas';
 
 type Props = {
   open: boolean,
@@ -29,8 +29,6 @@ const ListadoEmpresas: React.FC<Props> = ({
   setValue
 }) => {
 
-  const [data, setData] = useState<Empresa[]>([]);
-  const [isLoading, setLoading] = useState(false);
   const [openFormulario, setOpenForm] = useState(false);
 
   const handleClickOpenForm = () => {
@@ -38,38 +36,22 @@ const ListadoEmpresas: React.FC<Props> = ({
   };
 
   const handleCloseForm = () => {
-    fetchData();
     setOpenForm(false);
   };
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const response = await odooApi.get('/empresas_visitantes/');
-      setData(response.data);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error al obtener los datos:', error);
-    }
-  };
-
-  useEffect(() => {
-    if (open) {
-      fetchData();
-    }
-  }, [open]);
+  const { data = [], isFetching } = useEmpresasVisitantes();
 
   const columns = useMemo(
     () => [
       {
         accessorKey: 'empresa',
-        header: 'Nombre de la empresa',
-        Cell: ({ cell }: { cell: MRT_Cell<Empresa> }) => cell.getValue<string>()?.toUpperCase(),
+        header: 'Empresa',
+        Cell: ({ cell }: { cell: MRT_Cell<EmpresaVisitante> }) => cell.getValue<string>()?.toUpperCase(),
       },
       {
         accessorKey: 'fecha_creacion',
         header: 'Creación',
-        Cell: ({ cell }: { cell: MRT_Cell<Empresa> }) => cell.getValue<string>()?.toUpperCase(),
+        Cell: ({ cell }: { cell: MRT_Cell<EmpresaVisitante> }) => cell.getValue<string>()?.toUpperCase(),
       },
     ],
     [],
@@ -82,7 +64,7 @@ const ListadoEmpresas: React.FC<Props> = ({
     enableGlobalFilter: true,
     enableFilters: true,
     localization: MRT_Localization_ES,
-    state: { showProgressBars: isLoading },
+    state: { showProgressBars: isFetching },
     enableColumnPinning: true,
     enableStickyHeader: true,
     columnResizeMode: "onEnd",
@@ -147,7 +129,7 @@ const ListadoEmpresas: React.FC<Props> = ({
           flexWrap: 'wrap',
         }}
       >
-        <Button color='primary' onPress={handleClickOpenForm} radius='md' size='sm'>Nueva</Button>
+        <Button color='primary' onPress={handleClickOpenForm} radius='md'>Nueva empresa</Button>
       </Box>
     ),
   });
@@ -158,7 +140,7 @@ const ListadoEmpresas: React.FC<Props> = ({
       open={open}
       onClose={handleClose}
       fullWidth
-      maxWidth="lg"
+      maxWidth="md"
     >
       <AppBar
         sx={{

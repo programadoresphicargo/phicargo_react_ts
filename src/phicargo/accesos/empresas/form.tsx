@@ -1,15 +1,12 @@
-import { useState } from 'react';
-
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-
-import odooApi from '@/api/odoo-api';
-
 import { toast } from 'react-toastify';
-
 import { Button, Input } from '@heroui/react';
+import { EmpresaVisitanteCreate } from '../types/types';
+import { Controller, useForm } from 'react-hook-form';
+import { useCreateEmpresaVisitante } from './hooks/useCreateEmpresaVisitante';
 
 type Props = {
     open: boolean;
@@ -20,24 +17,21 @@ const FormEmpresa: React.FC<Props> = ({
     open,
     handleClose,
 }) => {
-    const [nombreEmpresa, setNombreEmpresa] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
 
-    const handleChange = (
-        e: React.ChangeEvent<HTMLInputElement>,
-    ) => {
-        const inputValue = e.target.value;
+    const {
+        handleSubmit,
+        control,
+        reset,
+    } = useForm<EmpresaVisitanteCreate>({
+        defaultValues: {
+            empresa: '',
+        },
+    });
 
-        // Permite letras, acentos, ñ, ü y espacios
-        if (
-            /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]*$/.test(inputValue)
-        ) {
-            setNombreEmpresa(inputValue);
-        }
-    };
+    const mutation = useCreateEmpresaVisitante();
 
-    const añadirEmpresa = async () => {
-        const nombre = nombreEmpresa.trim();
+    const añadirEmpresa = async (data: EmpresaVisitanteCreate) => {
+        const nombre = data.empresa.trim();
 
         if (!nombre) {
             toast.error(
@@ -53,48 +47,16 @@ const FormEmpresa: React.FC<Props> = ({
             return;
         }
 
-        try {
-            setIsLoading(true);
-
-            const response = await odooApi.post(
-                '/empresas_visitantes/',
-                {
-                    empresa: nombre,
-                },
-            );
-
-            if (response.data.status === 'success') {
-                toast.success(
-                    response.data.message ||
-                    'Empresa registrada correctamente.',
-                );
-
-                setNombreEmpresa('');
+        mutation.mutate(data, {
+            onSuccess: () => {
+                reset();
                 handleClose();
-            } else {
-                toast.error(
-                    response.data.message ||
-                    'No fue posible registrar la empresa.',
-                );
-            }
-        } catch (error: any) {
-            if (error.response?.data?.detail) {
-                toast.error(error.response.data.detail);
-            } else {
-                toast.error(
-                    'Error al conectar con el servidor: ' +
-                    error.message,
-                );
-            }
-        } finally {
-            setIsLoading(false);
-        }
+            },
+        });
     };
 
     const handleDialogClose = () => {
-        if (isLoading) return;
-
-        setNombreEmpresa('');
+        if (mutation.isPending) return;
         handleClose();
     };
 
@@ -166,22 +128,38 @@ const FormEmpresa: React.FC<Props> = ({
                         </div>
 
                         {/* INPUT */}
-                        <Input
-                            autoFocus
-                            isRequired
-                            id="nombre_empresa"
-                            name="nombre_empresa"
-                            label="Nombre de la empresa"
-                            placeholder="Ej. Transportes del Golfo"
-                            variant="bordered"
-                            value={nombreEmpresa}
-                            onChange={handleChange}
-                            maxLength={150}
-                            isDisabled={isLoading}
-                            classNames={{
-                                label: 'text-xs font-medium text-slate-600',
-                                input: 'text-sm',
+                        <Controller
+                            name="empresa"
+                            control={control}
+                            rules={{
+                                required: 'El nombre de la empresa es obligatorio',
+                                maxLength: {
+                                    value: 150,
+                                    message: 'Máximo 150 caracteres',
+                                },
                             }}
+                            render={({ field, fieldState }) => (
+                                <Input
+                                    autoFocus
+                                    isRequired
+                                    id="nombre_empresa"
+                                    name={field.name}
+                                    label="Nombre de la empresa"
+                                    placeholder="Ej. Transportes del Golfo"
+                                    variant="bordered"
+                                    value={field.value ?? ''}
+                                    onValueChange={field.onChange}
+                                    onBlur={field.onBlur}
+                                    maxLength={150}
+                                    isDisabled={mutation.isPending}
+                                    isInvalid={!!fieldState.error}
+                                    errorMessage={fieldState.error?.message}
+                                    classNames={{
+                                        label: 'text-xs font-medium text-slate-600',
+                                        input: 'text-sm',
+                                    }}
+                                />
+                            )}
                         />
 
                         {/* AYUDA */}
@@ -208,7 +186,7 @@ const FormEmpresa: React.FC<Props> = ({
                         variant="bordered"
                         radius="md"
                         onPress={handleDialogClose}
-                        isDisabled={isLoading}
+                        isDisabled={mutation.isPending}
                         className="border-slate-300 bg-white text-slate-600"
                     >
                         Cancelar
@@ -217,16 +195,16 @@ const FormEmpresa: React.FC<Props> = ({
                     <Button
                         color="primary"
                         radius="md"
-                        onPress={añadirEmpresa}
-                        isLoading={isLoading}
+                        onPress={() => handleSubmit(añadirEmpresa)()}
+                        isLoading={mutation.isPending}
                         className="bg-[#002887] font-medium"
                         startContent={
-                            !isLoading ? (
+                            !mutation.isPending ? (
                                 <i className="bi bi-building-add" />
                             ) : undefined
                         }
                     >
-                        Registrar empresa
+                        {mutation.isPending ? 'Guardando...' : 'Guardar'}
                     </Button>
                 </div>
             </DialogActions>

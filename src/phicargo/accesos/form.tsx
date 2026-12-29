@@ -23,8 +23,8 @@ import SelectedEmpleadosTable from "./empleados/empleados_seleccionados";
 import SelectedVisitantesTable from "./visitantes/visitantes";
 import { AutocompleteInput, TextInput, TextareaInput } from "@/components/inputs";
 import { Controller, useForm } from "react-hook-form";
-import { Empresa } from "./types/types";
 import HistorialCambios from "../almacen/solicitud/cambios/epps";
+import { EmpresaVisitante } from "./types/types";
 
 type TipoSalida = {
     id_tipo_salida: number;
@@ -256,7 +256,7 @@ const AccesoForm = ({ id_acceso, onClose }: { id_acceso: number | null, onClose:
     }, [id_acceso]);
 
     const fetchEmpresasVisitada = () => {
-        odooApi.get<Empresa[]>('/empresas/get_empresas/')
+        odooApi.get<EmpresaVisitante[]>('/empresas/get_empresas/')
             .then(response => {
                 const data = response.data.map(item => ({
                     key: item.id_empresa,
