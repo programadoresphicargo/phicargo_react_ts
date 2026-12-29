@@ -762,6 +762,7 @@ const AccesoForm = ({ id_acceso, onClose }: { id_acceso: number | null, onClose:
                                             control={control}
                                             label="Empresa"
                                             name="empresa"
+                                            variant={disabledForm ? 'flat' : 'bordered'}
                                         />
                                     </Box>
                                 </Grid>
