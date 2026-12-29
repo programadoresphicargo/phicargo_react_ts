@@ -1,14 +1,12 @@
-import { useState } from 'react';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-
-import odooApi from '@/api/odoo-api';
-
 import { toast } from 'react-toastify';
-
 import { Button, Input } from '@heroui/react';
+import { useCreateVisitante } from './hooks/useCreateVisitante';
+import { VisitanteCreate } from '../types/types';
+import { Controller, useForm } from 'react-hook-form';
 
 interface FormVisitanteProps {
     open: boolean;
@@ -21,20 +19,22 @@ export default function FormVisitante({
     handleClose,
     id_empresa,
 }: FormVisitanteProps) {
-    const [nombreVisitante, setNombreVisitante] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value;
+    const mutation = useCreateVisitante();
 
-        // Permite letras, acentos, ñ y espacios
-        if (/^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]*$/.test(value)) {
-            setNombreVisitante(value);
-        }
-    };
+    const {
+        handleSubmit,
+        control,
+        reset,
+    } = useForm<VisitanteCreate>({
+        defaultValues: {
+            id_empresa: id_empresa,
+            nombre_visitante: ''
+        },
+    });
 
-    const registrarNuevoVisitante = async () => {
-        const nombre = nombreVisitante.trim();
+    const createVisitante = async (data: VisitanteCreate) => {
+        const nombre = data.nombre_visitante.trim();
 
         if (!nombre) {
             toast.error('El nombre del visitante no puede estar vacío.');
@@ -46,48 +46,17 @@ export default function FormVisitante({
             return;
         }
 
-        const dataToSend = {
-            id_empresa,
-            nombre_visitante: nombre,
-        };
-
-        try {
-            setIsLoading(true);
-
-            const response = await odooApi.post(
-                '/visitantes/',
-                dataToSend,
-            );
-
-            if (response.data.status === 'success') {
-                toast.success(
-                    response.data.message || 'Visitante registrado correctamente.',
-                );
-
-                setNombreVisitante('');
+        mutation.mutate(data, {
+            onSuccess: () => {
+                reset();
                 handleClose();
-            } else {
-                toast.error(
-                    response.data.message || 'No fue posible registrar al visitante.',
-                );
-            }
-        } catch (error: any) {
-            if (error.response?.data?.detail) {
-                toast.error(error.response.data.detail);
-            } else {
-                toast.error(
-                    'Error al conectar con el servidor: ' + error.message,
-                );
-            }
-        } finally {
-            setIsLoading(false);
-        }
+            },
+        });
     };
 
     const handleDialogClose = () => {
-        if (isLoading) return;
-
-        setNombreVisitante('');
+        if (mutation.isPending) return;
+        reset();
         handleClose();
     };
 
@@ -154,22 +123,45 @@ export default function FormVisitante({
                             </div>
                         </div>
 
-                        <Input
-                            autoFocus
-                            isRequired
-                            id="nombre_visitante"
+                        <Controller
                             name="nombre_visitante"
-                            label="Nombre completo"
-                            placeholder="Ej. Juan Pérez García"
-                            variant="bordered"
-                            value={nombreVisitante}
-                            onChange={handleChange}
-                            maxLength={150}
-                            isDisabled={isLoading}
-                            classNames={{
-                                label: 'text-xs font-medium text-slate-600',
-                                input: 'text-sm',
+                            control={control}
+                            rules={{
+                                required: 'El nombre es obligatorio',
+                                maxLength: {
+                                    value: 150,
+                                    message: 'Máximo 150 caracteres',
+                                },
+                                minLength: {
+                                    value: 3,
+                                    message: 'Ingresa al menos 3 caracteres',
+                                },
+                                pattern: {
+                                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]*$/,
+                                    message: 'Solo se permiten letras, acentos, ñ y espacios.',
+                                },
                             }}
+                            render={({ field, fieldState }) => (
+                                <Input
+                                    autoFocus
+                                    isRequired
+                                    id="nombre_visitante"
+                                    value={field.value ?? ''}
+                                    onValueChange={field.onChange}
+                                    onBlur={field.onBlur}
+                                    label="Nombre completo"
+                                    placeholder="Ej. Juan Pérez García"
+                                    variant="bordered"
+                                    maxLength={150}
+                                    isDisabled={mutation.isPending}
+                                    isInvalid={!!fieldState.error}
+                                    errorMessage={fieldState.error?.message}
+                                    classNames={{
+                                        label: 'text-xs font-medium text-slate-600',
+                                        input: 'text-sm',
+                                    }}
+                                />
+                            )}
                         />
 
                         <div className="mt-2 flex items-center gap-2">
@@ -195,7 +187,7 @@ export default function FormVisitante({
                         variant="bordered"
                         radius="md"
                         onPress={handleDialogClose}
-                        isDisabled={isLoading}
+                        isDisabled={mutation.isPending}
                         className="border-slate-300 bg-white text-slate-600"
                     >
                         Cancelar
@@ -204,11 +196,11 @@ export default function FormVisitante({
                     <Button
                         color="primary"
                         radius="md"
-                        onPress={registrarNuevoVisitante}
-                        isLoading={isLoading}
+                        onPress={() => handleSubmit(createVisitante)()}
+                        isLoading={mutation.isPending}
                         className="bg-[#002887] font-medium"
                         startContent={
-                            !isLoading ? (
+                            !mutation.isPending ? (
                                 <i className="bi bi-person-plus" />
                             ) : undefined
                         }

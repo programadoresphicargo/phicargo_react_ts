@@ -12,10 +12,9 @@ import Dialog from '@mui/material/Dialog';
 import FormEmpresa from './form';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
-import odooApi from '@/api/odoo-api';
-import { toast } from 'react-toastify';
 import { Box } from '@mui/material';
 import { Visitante } from '../types/types';
+import { useVisitantes } from './hooks/useVisitantes';
 
 type Props = {
   open: boolean;
@@ -25,8 +24,7 @@ type Props = {
 
 const ListadoVisitantes: React.FC<Props> = ({ open, handleClose, id_empresa }) => {
 
-  const [isLoading, setLoading] = useState(false);
-  const { AñadirVisitanteAcceso, visitantesDisponibles, setVisitantesDisponibles } = useAcceso();
+  const { AñadirVisitanteAcceso, setVisitantesDisponibles } = useAcceso();
   const [openFormulario, setOpenForm] = useState(false);
 
   const handleClickOpenForm = () => {
@@ -34,27 +32,14 @@ const ListadoVisitantes: React.FC<Props> = ({ open, handleClose, id_empresa }) =
   };
 
   const handleCloseForm = () => {
-    fetchVisitantes();
     setOpenForm(false);
   };
 
-  const fetchVisitantes = async () => {
-    try {
-      setLoading(true);
-      let response = await odooApi.get('/visitantes/empresas/' + id_empresa);
-      setVisitantesDisponibles(response.data);
-    } catch (error: any) {
-      toast.error("Error al obtener visitantes: " + error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { data = [], isFetching } = useVisitantes(id_empresa);
 
   useEffect(() => {
-    if (id_empresa && open) {
-      fetchVisitantes();
-    }
-  }, [id_empresa, open]);
+    setVisitantesDisponibles(data);
+  }, [data]);
 
   const columns = useMemo(
     () => [
@@ -73,12 +58,12 @@ const ListadoVisitantes: React.FC<Props> = ({ open, handleClose, id_empresa }) =
 
   const table = useMaterialReactTable({
     columns,
-    data: visitantesDisponibles,
+    data,
     enableGrouping: true,
     enableGlobalFilter: true,
     enableFilters: true,
     localization: MRT_Localization_ES,
-    state: { showProgressBars: isLoading },
+    state: { showProgressBars: isFetching },
     enableColumnPinning: true,
     enableStickyHeader: true,
     columnResizeMode: "onEnd",

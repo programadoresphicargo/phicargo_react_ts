@@ -19,11 +19,15 @@ export type Vehiculo = {
  utilitario: boolean;
 }
 
-export type Visitante =
- {
-  id_visitante: number,
-  nombre_visitante: string;
- }
+export type Visitante = {
+ id_visitante: number,
+ nombre_visitante: string;
+}
+
+export type VisitanteCreate = {
+ id_empresa: number,
+ nombre_visitante: string;
+}
 
 export type Empleado =
  {

@@ -132,10 +132,18 @@ const FormEmpresa: React.FC<Props> = ({
                             name="empresa"
                             control={control}
                             rules={{
-                                required: 'El nombre de la empresa es obligatorio',
+                                required: 'El nombre es obligatorio',
                                 maxLength: {
                                     value: 150,
                                     message: 'Máximo 150 caracteres',
+                                },
+                                minLength: {
+                                    value: 3,
+                                    message: 'Ingresa al menos 3 caracteres',
+                                },
+                                pattern: {
+                                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]*$/,
+                                    message: 'Solo se permiten letras, acentos, ñ y espacios.',
                                 },
                             }}
                             render={({ field, fieldState }) => (
