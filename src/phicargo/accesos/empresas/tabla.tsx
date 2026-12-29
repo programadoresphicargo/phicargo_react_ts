@@ -129,8 +129,8 @@ const ListadoEmpresas: React.FC<Props> = ({
           flexWrap: 'wrap',
         }}
       >
-        <Button color='primary' onPress={handleClickOpenForm} radius='md'>Nueva empresa</Button>
-        <Button color='success' onPress={() => refetch()} radius='md' className='text-white'>Recargar</Button>
+        <Button color='primary' onPress={handleClickOpenForm} radius='md' size='sm'>Nueva empresa</Button>
+        <Button color='success' onPress={() => refetch()} radius='md' className='text-white' size='sm'>Recargar</Button>
       </Box>
     ),
   });
@@ -154,7 +154,7 @@ const ListadoEmpresas: React.FC<Props> = ({
           <Typography sx={{ ml: 2, flex: 1, fontFamily: 'Inter' }} variant="h6" component="div">
             Registro de empresas
           </Typography>
-          <Button autoFocus onClick={handleClose} radius='md' size='sm' variant="faded">
+          <Button autoFocus onClick={handleClose} radius='md' size='sm' variant='bordered' className='text-white'>
             Cerrar
           </Button>
         </Toolbar>
