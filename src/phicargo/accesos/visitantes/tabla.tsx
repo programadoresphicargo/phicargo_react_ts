@@ -148,7 +148,7 @@ const ListadoVisitantes: React.FC<Props> = ({ open, handleClose, id_empresa }) =
           <Typography sx={{ ml: 2, flex: 1, fontFamily: 'inter' }} variant="h6" component="div">
             Registro de visitantes
           </Typography>
-          <Button autoFocus onPress={handleClose} size='sm' radius='md' variant='bordered'>
+          <Button autoFocus onPress={handleClose} size='sm' radius='md' variant='bordered' className='text-white'>
             Cerrar
           </Button>
         </Toolbar>
