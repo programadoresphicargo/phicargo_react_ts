@@ -39,7 +39,7 @@ const ListadoEmpresas: React.FC<Props> = ({
     setOpenForm(false);
   };
 
-  const { data = [], isFetching } = useEmpresasVisitantes();
+  const { data = [], isFetching, refetch } = useEmpresasVisitantes();
 
   const columns = useMemo(
     () => [
@@ -130,6 +130,7 @@ const ListadoEmpresas: React.FC<Props> = ({
         }}
       >
         <Button color='primary' onPress={handleClickOpenForm} radius='md'>Nueva empresa</Button>
+        <Button color='success' onPress={() => refetch()} radius='md' className='text-white'>Recargar</Button>
       </Box>
     ),
   });
