@@ -8,7 +8,7 @@ export const useUpdateVehiculoVisitante = () => {
  return useMutation({
   mutationFn: updateVehiculoVisitante,
   onSuccess: (response) => {
-   toast.success(response.data.message);
+   toast.success(response.message);
    queryClient.invalidateQueries({
     queryKey: ['vehiculos_visitantes'],
    });

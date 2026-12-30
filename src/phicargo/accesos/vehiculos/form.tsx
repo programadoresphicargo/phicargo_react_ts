@@ -370,7 +370,6 @@ const VehiculoForm: React.FC<Props> = ({
                         />
                     </div>
                 </Grid>
-
             </Grid>
         </Box>
     );
