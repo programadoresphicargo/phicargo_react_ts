@@ -1,5 +1,5 @@
 import odooApi from "@/api/odoo-api";
-import { Acceso, EmpresaVisitante, EmpresaVisitanteCreate, Visitante, VisitanteCreate } from "../types/types";
+import { Acceso, EmpresaVisitante, EmpresaVisitanteCreate, VehiculoVisitante, Visitante, VisitanteCreate } from "../types/types";
 
 export const getAccesos = async (tipo: string): Promise<Acceso[]> => {
  const { data } = await odooApi.get<Acceso[]>(`/accesos/tipo_acceso/${tipo}`);
@@ -24,4 +24,9 @@ export const getVisitantes = async (id_empresa: number): Promise<Visitante[]> =>
 export const createVisitante = async (data: VisitanteCreate) => {
  const response = await odooApi.post(`/visitantes/`, data);
  return response.data;
+}
+
+export const getVehiculosVisitantes = async (): Promise<VehiculoVisitante[]> => {
+ const { data } = await odooApi.get<VehiculoVisitante[]>(`/vehiculos_visitantes/`);
+ return data;
 }

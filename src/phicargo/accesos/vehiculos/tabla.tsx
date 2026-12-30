@@ -3,19 +3,16 @@ import {
   MaterialReactTable,
   useMaterialReactTable,
 } from 'material-react-table';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { useAcceso } from '../context/context';
 import Box from '@mui/material/Box';
 import { Button, Chip } from "@heroui/react";
 import Dialog from '@mui/material/Dialog';
 import { DialogContent } from '@mui/material';
 import VehiculoForm from './form';
-import odooApi from '@/api/odoo-api';
 import { MRT_Localization_ES } from 'material-react-table/locales/es';
-
-type Vehiculo = {
-  id_vehiculo: number
-}
+import { useVehiculosVisitantes } from './hook/useAccess';
+import { VehiculoVisitante } from '../types/types';
 
 type Props = {
   onClose: () => void,
@@ -27,13 +24,11 @@ const RegistroVehiculos: React.FC<Props> = ({
 
   const { AñadirVehiculo } = useAcceso();
   const [open, setOpen] = React.useState(false);
-  const [data, setData] = useState<Vehiculo[]>([]);
-  const [isLoading, setLoading] = useState(false);
   const [VehicleID, setVehicleID] = React.useState<number | null>(null);
 
   const handleClose = () => {
     setOpen(false);
-    fetchData();
+    refetch();
   };
 
   const NuevoVehiculo = () => {
@@ -41,20 +36,7 @@ const RegistroVehiculos: React.FC<Props> = ({
     setVehicleID(null);
   };
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const response = await odooApi.get('/vehiculos_visitantes/');
-      setData(response.data);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error al obtener los datos:', error);
-    }
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, []);
+  const { data = [], refetch, isFetching } = useVehiculosVisitantes();
 
   const columns = useMemo(
     () => [
@@ -81,7 +63,7 @@ const RegistroVehiculos: React.FC<Props> = ({
       {
         accessorKey: 'utilitario',
         header: 'Utilitario',
-        Cell: ({ cell }: { cell: MRT_Cell<Vehiculo> }) => {
+        Cell: ({ cell }: { cell: MRT_Cell<VehiculoVisitante> }) => {
           var valor = cell.getValue<boolean>();
           if (!valor) return;
           return (
@@ -117,7 +99,7 @@ const RegistroVehiculos: React.FC<Props> = ({
     enableGrouping: true,
     enableGlobalFilter: true,
     enableFilters: true,
-    state: { showProgressBars: isLoading },
+    state: { showProgressBars: isFetching },
     enableColumnPinning: true,
     enableStickyHeader: true,
     columnResizeMode: "onEnd",

@@ -7,8 +7,19 @@ export type EmpresaVisitanteCreate = {
  empresa: string;
 }
 
-export type Vehiculo = {
- id_vehiculo?: number;
+export type VehiculoVisitante = {
+ id_vehiculo: number;
+ marca: string;
+ modelo: string;
+ placas: string;
+ tipo_vehiculo: string;
+ color: string;
+ contenedor1: string;
+ contenedor2: string;
+ utilitario: boolean;
+}
+
+export type VehiculoVisitanteCreate = {
  marca: string;
  modelo: string;
  placas: string;

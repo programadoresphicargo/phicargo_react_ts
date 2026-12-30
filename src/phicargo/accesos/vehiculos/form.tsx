@@ -5,7 +5,7 @@ import { toast } from 'react-toastify';
 import { useEffect, useState } from "react";
 import { Select, SelectItem } from "@heroui/react";
 import { Controller, useForm } from "react-hook-form";
-import { Vehiculo } from "../types/types";
+import { VehiculoVisitanteCreate } from "../types/types";
 
 type Props = {
     open: boolean,
@@ -25,7 +25,7 @@ const VehiculoForm: React.FC<Props> = ({
         control,
         handleSubmit,
         reset,
-    } = useForm<Vehiculo>({
+    } = useForm<VehiculoVisitanteCreate>({
         defaultValues: {
             marca: "",
             modelo: "",
@@ -64,7 +64,7 @@ const VehiculoForm: React.FC<Props> = ({
         }
     }, [open, id_vehiculo]);
 
-    const registrar_vehiculo = async (data: Vehiculo) => {
+    const registrar_vehiculo = async (data: VehiculoVisitanteCreate) => {
 
         try {
             setLoading(true);
