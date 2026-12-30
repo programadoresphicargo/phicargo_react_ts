@@ -5,7 +5,7 @@ import {
 
 import {
  Empleado,
- Vehiculo,
+ VehiculoVisitante,
  Visitante
 } from "../types/types";
 
@@ -75,18 +75,18 @@ type AccesoContextType = {
  // VEHÍCULOS
  // =========================
 
- vehiculosOriginales: Vehiculo[];
+ vehiculosOriginales: VehiculoVisitante[];
 
  setVehiculosOriginales:
  React.Dispatch<
-  React.SetStateAction<Vehiculo[]>
+  React.SetStateAction<VehiculoVisitante[]>
  >;
 
- vehiculosActuales: Vehiculo[];
+ vehiculosActuales: VehiculoVisitante[];
 
  setVehiculosActuales:
  React.Dispatch<
-  React.SetStateAction<Vehiculo[]>
+  React.SetStateAction<VehiculoVisitante[]>
  >;
 
  AñadirVehiculo:
