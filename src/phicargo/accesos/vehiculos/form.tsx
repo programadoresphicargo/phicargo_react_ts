@@ -1,11 +1,12 @@
 import { Box, Grid } from "@mui/material";
 import { Button, Checkbox, Input, Progress } from "@heroui/react";
 import odooApi from '@/api/odoo-api';
-import { toast } from 'react-toastify';
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Select, SelectItem } from "@heroui/react";
 import { Controller, useForm } from "react-hook-form";
 import { VehiculoVisitanteCreate } from "../types/types";
+import { useCreateVehiculoVisitante } from "./hook/useCreateVehiculoVisitante";
+import { useUpdateVehiculoVisitante } from "./hook/useUpdateVehiculoVisitante copy";
 
 type Props = {
     open: boolean,
@@ -18,8 +19,6 @@ const VehiculoForm: React.FC<Props> = ({
     onClose,
     id_vehiculo
 }) => {
-
-    const [isLoading, setLoading] = useState(false);
 
     const {
         control,
@@ -64,38 +63,27 @@ const VehiculoForm: React.FC<Props> = ({
         }
     }, [open, id_vehiculo]);
 
+    const mutationCreate = useCreateVehiculoVisitante();
+    const mutationUpdate = useUpdateVehiculoVisitante();
+    const isPending = mutationCreate.isPending || mutationUpdate.isPending;
+
     const registrar_vehiculo = async (data: VehiculoVisitanteCreate) => {
-
-        try {
-            setLoading(true);
-            let response;
-
-            if (id_vehiculo) {
-                response = await odooApi.patch("/vehiculos_visitantes/", data);
-            } else {
-                response = await odooApi.post("/vehiculos_visitantes/", data);
-            }
-
-            if (response.data.status === 'success') {
-                toast.success(response.data.mensaje);
-                onClose();
-            } else {
-                toast.error(response.data.message);
-            }
-        } catch (error: any) {
-            if (error.response?.data?.detail) {
-                toast.error(error.response.data.detail);
-            } else {
-                toast.error(
-                    "Error al conectar con el servidor: " + error.message
-                );
-            }
-        } finally {
-            setLoading(false);
+        if (id_vehiculo) {
+            mutationUpdate.mutate(data, {
+                onSuccess: () => {
+                    reset();
+                    onClose();
+                },
+            });
+        } else {
+            mutationCreate.mutate(data, {
+                onSuccess: () => {
+                    reset();
+                    onClose();
+                },
+            });
         }
     };
-
-
 
     return (
         <Box className="w-full">
@@ -124,12 +112,12 @@ const VehiculoForm: React.FC<Props> = ({
                         <Button
                             color="primary"
                             onPress={() => handleSubmit(registrar_vehiculo)()}
-                            isLoading={isLoading}
-                            isDisabled={isLoading}
+                            isLoading={isPending}
+                            isDisabled={isPending}
                             radius="lg"
                             className="bg-blue-700 px-6 font-semibold text-white shadow-sm hover:bg-blue-800"
                             startContent={
-                                !isLoading && (
+                                !isPending && (
                                     <i className={`bi ${id_vehiculo ? "bi-arrow-repeat" : "bi-floppy"} text-base`}></i>
                                 )
                             }
@@ -140,7 +128,7 @@ const VehiculoForm: React.FC<Props> = ({
                 </Grid>
 
                 {/* INDICADOR DE CARGA */}
-                {isLoading && (
+                {isPending && (
                     <Grid item xs={12}>
                         <Progress
                             aria-label="Guardando información"
