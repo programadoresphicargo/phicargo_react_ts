@@ -7,7 +7,7 @@ import { AccesoContext } from "./context";
 
 import {
     Empleado,
-    Vehiculo,
+    VehiculoVisitante,
     Visitante
 } from "../types/types";
 
@@ -154,12 +154,12 @@ const AccesoProvider = ({
     const [
         vehiculosOriginales,
         setVehiculosOriginales
-    ] = useState<Vehiculo[]>([]);
+    ] = useState<VehiculoVisitante[]>([]);
 
     const [
         vehiculosActuales,
         setVehiculosActuales
-    ] = useState<Vehiculo[]>([]);
+    ] = useState<VehiculoVisitante[]>([]);
 
     const AñadirVehiculo = async (
         id_vehiculo: number
@@ -175,7 +175,7 @@ const AccesoProvider = ({
 
             const data = response.data;
 
-            const nuevoVehiculo: Vehiculo = {
+            const nuevoVehiculo: VehiculoVisitante = {
                 id_vehiculo: data.id_vehiculo,
                 marca: data.marca,
                 modelo: data.modelo,
