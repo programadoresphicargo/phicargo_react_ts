@@ -175,7 +175,7 @@ const RegistroVehiculos: React.FC<Props> = ({
     },
     muiTableContainerProps: {
       sx: {
-        maxHeight: 'calc(100vh - 250px)',
+        maxHeight: 'calc(100vh - 200px)',
       },
     },
     renderTopToolbarCustomActions: () => (
